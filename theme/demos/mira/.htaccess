@@ -1,0 +1,6 @@
+# Single-page app: unknown paths load the app, which routes them.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^ index.html [L]
+</IfModule>

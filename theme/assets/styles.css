@@ -414,6 +414,26 @@ main, .site-footer { position: relative; z-index: 1; }
 }
 .service:nth-child(2) .service-icon { background: var(--ai-soft); color: var(--ai); }
 
+/* ---------- Work (concept projects) ---------- */
+/* The header has room for this link only above 1000px; below 900px it is in the menu. */
+@media (min-width: 901px) and (max-width: 999px) { .nav .nav-work { display: none; } }
+.work-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.25rem; }
+.work-card { grid-column: span 2; display: flex; flex-direction: column; padding: 0; overflow: hidden; color: inherit; text-decoration: none; transition: border-color .3s ease, transform .3s ease; }
+.work-card:nth-child(-n+2) { grid-column: span 3; }
+.work-card img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; background: var(--border); border-bottom: 1px solid var(--border); }
+.work-kind { margin: 1.25rem 1.5rem 0; font: 600 .78rem/1 var(--font-body); text-transform: uppercase; letter-spacing: .08em; color: var(--accent); }
+.work-card h3 { margin: .55rem 1.5rem .4rem; }
+.work-card p { margin: 0 1.5rem; font-size: .95rem; }
+.work-open { margin: auto 1.5rem 1.4rem; padding-top: 1rem; font-weight: 600; color: var(--accent); }
+.work-open span { display: inline-block; transition: transform .3s ease; }
+.work-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+.work-card:hover .work-open span { transform: translateX(3px); }
+.work-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.work-all { margin: 1.75rem 0 0; }
+.work-all a { font-weight: 600; color: var(--accent); }
+@media (max-width: 1000px) { .work-grid { grid-template-columns: 1fr 1fr; } .work-card, .work-card:nth-child(-n+2) { grid-column: auto; } }
+@media (prefers-reduced-motion: reduce) { .work-card, .work-card:hover { transform: none; } }
+
 /* Principles */
 .principles { margin-top: 3rem; }
 .principles-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
@@ -955,6 +975,9 @@ main, .site-footer { position: relative; z-index: 1; }
   .snap-row[hidden] { display: none; }
   .cycle.snap-row { margin-bottom: 1rem; }
   .quality-grid.snap-row > * { flex-basis: 88%; }
+  .work-grid.snap-row > * { flex-basis: 82%; }
+  .card.work-card { padding: 0; }
+  .work-kind, .work-card h3, .work-card p, .work-open { margin-inline: 1.2rem; }
 
   /* Position dots under each row (added by main.js) */
   .snap-dots { display: flex; justify-content: center; gap: 6px; margin-top: -4px; }

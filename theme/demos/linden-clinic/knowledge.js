@@ -1,0 +1,148 @@
+// Linden Clinic knowledge base — the single source of truth for the assistant.
+// Loaded as a plain script in the browser (demo mode + "What Mira knows" section)
+// and imported for its side effect by api/chat.js (live mode with Claude).
+// Each passage is written in the assistant's voice so it can be quoted as-is.
+globalThis.CLINIC_KB = {
+  clinic: {
+    name: 'Linden Clinic',
+    assistant: 'Mira',
+    phone: '(512) 555-0118',
+    nurseLine: '(512) 555-0190',
+    address: '48 Linden Avenue, Austin, TX 78704',
+    timezone: 'America/Chicago',
+    // Sunday first; null = closed
+    hours: [null, [8, 19], [8, 19], [8, 19], [8, 19], [8, 19], [9, 14]],
+  },
+
+  docs: [
+    { id: 'visit', title: 'Hours & location' },
+    { id: 'services', title: 'Services & prices' },
+    { id: 'insurance', title: 'Insurance & billing' },
+    { id: 'team', title: 'Our doctors' },
+    { id: 'prepare', title: 'Preparing for your visit' },
+    { id: 'policies', title: 'Policies & records' },
+  ],
+
+  passages: [
+    // --- Hours & location
+    { doc: 'visit', q: 'What are your opening hours?',
+      k: 'hours open opening close closing closed time today weekend saturday sunday evening when',
+      text: 'We’re open **Monday to Friday, 8am–7pm**, and **Saturday, 9am–2pm**. We’re closed on Sundays and on public holidays.' },
+    { doc: 'visit', q: 'Where is the clinic?',
+      k: 'address location where located find directions map street clinic building',
+      text: 'You’ll find us at **48 Linden Avenue, Austin, TX 78704** — the brick building on the corner of Linden and South 5th, ground floor.' },
+    { doc: 'visit', q: 'Is there parking?',
+      k: 'parking park car garage bus transit bike where',
+      text: 'Parking is **free** in the lot behind the building (enter from South 5th). The 803 bus stops right outside, and there are bike racks by the front door.' },
+    { doc: 'visit', q: 'Is the clinic wheelchair accessible?',
+      k: 'wheelchair accessible accessibility disabled ramp elevator step',
+      text: 'The clinic is fully **step-free**: ramp at the entrance, wide doors, and an accessible restroom. If you need extra help on arrival, tell us when you book and someone will meet you at the door.' },
+    { doc: 'visit', q: "What's your phone number?",
+      k: 'phone call number contact email reach front desk',
+      text: 'You can reach the front desk at **(512) 555-0118** during opening hours, or email hello@lindenclinic.example. We answer emails within one business day.' },
+    { doc: 'visit', q: 'Do you take walk-ins?',
+      k: 'walk walk-in same day without appointment urgent today drop',
+      text: 'We keep a few **same-day slots** each morning, released at 8am. Walk-ins are welcome, but booked patients are seen first — booking ahead is the surest way to be seen.' },
+
+    // --- Services & prices
+    { doc: 'services', q: 'What services do you offer?',
+      k: 'services offer treat do provide speciality specialties care kind what',
+      text: 'We offer **family medicine, pediatrics, dentistry, dermatology**, an on-site **lab** for blood tests, vaccinations, and **telehealth** video visits.' },
+    { doc: 'services', q: 'How much is a general check-up?',
+      k: 'price cost much fee check-up checkup physical general annual exam self-pay adult',
+      text: 'A general check-up is **$120** self-pay (about 30 minutes with a family doctor). With insurance, you’ll usually pay only your plan’s copay.' },
+    { doc: 'services', q: 'How much is a dental cleaning?',
+      k: 'dental dentist teeth tooth cleaning hygienist price cost much whitening filling x-ray',
+      text: 'A dental cleaning with exam is **$135**. X-rays are $60 if needed, and fillings start at $180. We’ll always confirm the cost with you before any treatment.' },
+    { doc: 'services', q: 'How much is a pediatric visit?',
+      k: 'pediatric child children kid kids baby infant price cost much well-child',
+      text: 'A pediatric visit is **$110**. Well-child check-ups and routine childhood vaccinations are covered in full by most insurance plans.' },
+    { doc: 'services', q: 'How much is a dermatology consultation?',
+      k: 'dermatology skin dermatologist mole acne rash price cost much consult',
+      text: 'A dermatology consultation is **$160** (20–30 minutes). Mole checks and minor procedures are quoted separately after the consult.' },
+    { doc: 'services', q: 'How much is a blood test?',
+      k: 'blood test lab panel bloodwork price cost much cholesterol long',
+      text: 'Blood tests are done in our on-site lab, from **$45** for a basic panel. Results are usually ready in **2–3 business days** and appear in your patient portal.' },
+    { doc: 'services', q: 'Do you do flu shots?',
+      k: 'vaccine vaccination flu shot covid immunization travel jab price',
+      text: 'Flu shots are **$35** (free with most insurance) and take about ten minutes — no doctor’s visit needed. We also offer routine and travel vaccinations.' },
+    { doc: 'services', q: 'Do you offer telehealth?',
+      k: 'telehealth video online virtual remote call appointment price cost',
+      text: 'Telehealth video visits are **$75** and work well for follow-ups, prescription reviews and minor concerns. You’ll get a secure link by text message 15 minutes before your slot.' },
+
+    // --- Insurance & billing
+    { doc: 'insurance', q: 'Which insurance do you accept?',
+      k: 'insurance accept take plan cover covered network aetna cigna blue cross bcbs united unitedhealthcare medicare humana',
+      text: 'We’re in-network with **Aetna, Blue Cross Blue Shield, Cigna, UnitedHealthcare and Medicare**. If your plan isn’t listed, you can still be seen at our self-pay rates and we’ll give you an itemized receipt to claim back.' },
+    { doc: 'insurance', q: 'Do you take Medicaid?',
+      k: 'medicaid chip',
+      text: 'We’re **not currently enrolled with Medicaid or CHIP**. The front desk can point you to nearby clinics that are — call (512) 555-0118.' },
+    { doc: 'insurance', q: 'What payment methods do you accept?',
+      k: 'pay payment method methods card cash bill billing invoice installment hsa fsa copay',
+      text: 'We take all major cards, HSA/FSA cards and cash. Copays are due at check-in. For bills over $300 we can set up an interest-free **payment plan** — just ask the front desk.' },
+    { doc: 'insurance', q: "What if I don't have insurance?",
+      k: 'without uninsured self-pay discount afford',
+      text: 'No insurance? No problem. Self-pay prices are fixed and listed up front, and paying on the day gets you **10% off** any visit.' },
+
+    // --- Team
+    { doc: 'team', q: 'Who is the family doctor?',
+      k: 'doctor doctors who team staff physician provider family medicine marsh gp',
+      text: '**Dr. Elena Marsh** leads family medicine — adult check-ups, chronic conditions and preventive care. She sees patients Monday to Thursday.' },
+    { doc: 'team', q: 'Who is the pediatrician?',
+      k: 'who pediatrician pediatric child kids doctor okafor',
+      text: '**Dr. Samuel Okafor** is our pediatrician, seeing newborns through teens. He’s in Monday, Wednesday, Friday and Saturday mornings.' },
+    { doc: 'team', q: 'Who is the dentist?',
+      k: 'who dentist dental doctor kim teeth',
+      text: '**Dr. Hana Kim** runs the dental practice: cleanings, fillings and cosmetic consults, Tuesday to Friday.' },
+    { doc: 'team', q: 'Who is the dermatologist?',
+      k: 'who dermatologist dermatology skin doctor ortega',
+      text: '**Dr. Luis Ortega** is our dermatologist, in clinic on Tuesdays and Thursdays.' },
+    { doc: 'team', q: 'Do you speak Spanish?',
+      k: 'language languages spanish speak interpreter translator english',
+      text: 'Our team speaks **English and Spanish**. For other languages we arrange a phone interpreter at no charge — let us know when you book.' },
+
+    // --- Preparing
+    { doc: 'prepare', q: 'What should I bring to my first visit?',
+      k: 'bring first new patient visit need documents id card arrive early forms register',
+      text: 'For your first visit, bring a **photo ID, your insurance card and a list of current medications**. Please arrive **15 minutes early** to complete registration — or do it ahead of time in the patient portal.' },
+    { doc: 'prepare', q: 'Do I need to fast before a blood test?',
+      k: 'fast fasting eat drink before blood test food water',
+      text: 'For most blood panels, **don’t eat for 8–10 hours beforehand** — water is fine. If you’re only having a specific test, the booking confirmation will say whether fasting is needed.' },
+    { doc: 'prepare', q: "What do I bring for my child's visit?",
+      k: 'child bring kid pediatric vaccination record parent guardian minor',
+      text: 'For children’s visits, bring their **vaccination record**. Patients under 18 need a parent or legal guardian present.' },
+
+    // --- Policies
+    { doc: 'policies', q: "What's your cancellation policy?",
+      k: 'cancel cancellation reschedule change move late missed no-show fee policy',
+      text: 'You can cancel or reschedule free of charge up to **24 hours** before your appointment. Later cancellations and no-shows are charged a **$40** fee.' },
+    { doc: 'policies', q: "What if I'm running late?",
+      k: 'late running delay minutes arrive',
+      text: 'If you’re running late, call us. We hold appointments for **10 minutes**; after that we may need to rebook you so other patients aren’t kept waiting.' },
+    { doc: 'policies', q: 'How do I get a prescription refill?',
+      k: 'prescription refill medication renew pharmacy repeat',
+      text: 'Request prescription refills through the patient portal or by calling the front desk. Allow **2 business days** — we send them straight to your pharmacy.' },
+    { doc: 'policies', q: 'How do I get my test results?',
+      k: 'results result test records portal medical record copy access login',
+      text: 'Test results and visit summaries appear in your **patient portal**. You can request a full copy of your medical records at the front desk; it takes up to 5 business days.' },
+    { doc: 'policies', q: "What if I need help when you're closed?",
+      k: 'afterhours closed night nurse line advice help emergency',
+      text: 'When the clinic is closed, our **nurse line at (512) 555-0190** is staffed 24/7 for advice on whether something can wait. For emergencies, always call **911**.' },
+  ],
+
+  services: [
+    { id: 'checkup', label: 'General check-up', mins: 30, price: 120, doctors: ['marsh'] },
+    { id: 'pediatric', label: 'Pediatric visit', mins: 30, price: 110, doctors: ['okafor'] },
+    { id: 'dental', label: 'Dental cleaning', mins: 45, price: 135, doctors: ['kim'] },
+    { id: 'derm', label: 'Dermatology consult', mins: 30, price: 160, doctors: ['ortega'] },
+    { id: 'telehealth', label: 'Telehealth visit', mins: 20, price: 75, doctors: ['marsh', 'okafor'] },
+  ],
+
+  // days: 0 = Sunday … 6 = Saturday
+  doctors: {
+    marsh: { name: 'Dr. Elena Marsh', role: 'Family medicine', days: [1, 2, 3, 4] },
+    okafor: { name: 'Dr. Samuel Okafor', role: 'Pediatrics', days: [1, 3, 5, 6] },
+    kim: { name: 'Dr. Hana Kim', role: 'Dentistry', days: [2, 3, 4, 5] },
+    ortega: { name: 'Dr. Luis Ortega', role: 'Dermatology', days: [2, 4] },
+  },
+};

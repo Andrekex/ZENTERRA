@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ledgerline — invoices to clean data (concept project)</title>
+  <meta name="description" content="Concept project by Zenterra IT: drop an invoice or receipt, get structured data back, checked in code, ready for your accounts.">
+  <meta name="theme-color" content="#f5f4ef">
+  <!-- Where the live function runs. Empty = same origin (/api/extract). -->
+  <meta name="ledgerline-api" content="">
+  <link rel="stylesheet" href="../fonts/fonts-8e65648739.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="#" aria-label="Ledgerline home"><span class="mark" aria-hidden="true">≡</span> Ledgerline</a>
+      <span class="badge" id="mode" title="How documents are read">Demo mode</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="intro">
+      <h1>Invoices in. Clean, checked data out.</h1>
+      <p>Drop an invoice or receipt in any language. AI reads it, <strong>code checks every sum</strong>, and you approve the result before it goes into your accounts or CRM.</p>
+    </section>
+
+    <div class="grid">
+      <!-- 1. Document -->
+      <section class="panel" aria-labelledby="doc-h">
+        <h2 id="doc-h"><span class="step">1</span> Choose a document</h2>
+        <div class="samples" id="samples" role="list"></div>
+
+        <label class="drop" id="drop" for="file">
+          <input type="file" id="file" accept="application/pdf,image/png,image/jpeg,image/webp" hidden>
+          <span class="drop-title">Or drop your own PDF or photo here</span>
+          <span class="drop-note" id="drop-note">PDF, PNG or JPEG, up to 3 MB.</span>
+        </label>
+
+        <figure class="preview" id="preview" hidden>
+          <img id="preview-img" alt="">
+          <div class="pdf" id="preview-pdf" hidden>PDF</div>
+          <figcaption id="preview-cap"></figcaption>
+        </figure>
+
+        <button class="btn primary" id="extract" disabled>Extract data</button>
+        <p class="fine" id="privacy">Demo mode uses pre-read sample results. Nothing leaves your browser.</p>
+      </section>
+
+      <!-- 2. Data + 3. Checks -->
+      <section class="panel" aria-labelledby="data-h">
+        <h2 id="data-h"><span class="step">2</span> Review the data</h2>
+
+        <div class="empty" id="empty">
+          <p>Pick a sample document and press <strong>Extract data</strong>. Try the US freight invoice: it has a mistake in it.</p>
+        </div>
+
+        <ol class="progress" id="progress" hidden aria-live="polite">
+          <li>Reading the document</li>
+          <li>Finding supplier, dates and totals</li>
+          <li>Reading line items</li>
+          <li>Checking the sums in code</li>
+        </ol>
+
+        <p class="error" id="error" role="alert" hidden></p>
+
+        <form id="form" hidden autocomplete="off">
+          <div class="meta" id="doc-meta"></div>
+          <div class="fields">
+            <label>Supplier <input data-path="supplier.name"></label>
+            <label>Supplier tax ID <input data-path="supplier.tax_id"></label>
+            <label>Customer <input data-path="customer.name"></label>
+            <label>Invoice number <input data-path="invoice_number"></label>
+            <label>Issue date <input data-path="issue_date" placeholder="YYYY-MM-DD"></label>
+            <label>Due date <input data-path="due_date" placeholder="YYYY-MM-DD"></label>
+            <label>Currency <input data-path="currency" maxlength="3"></label>
+            <label>Payment terms <input data-path="payment_terms"></label>
+          </div>
+
+          <div class="table-wrap">
+            <table class="lines">
+              <thead><tr><th>Description</th><th class="n">Qty</th><th class="n">Unit price</th><th class="n">Amount</th><th><span class="sr">Remove</span></th></tr></thead>
+              <tbody id="lines"></tbody>
+            </table>
+          </div>
+          <button type="button" class="link" id="add-line">+ Add line</button>
+
+          <div class="totals">
+            <label>Subtotal <input data-path="subtotal" data-num inputmode="decimal"></label>
+            <label>Tax rate % <input data-path="tax_rate" data-num inputmode="decimal"></label>
+            <label>Tax <input data-path="tax_amount" data-num inputmode="decimal"></label>
+            <label class="total">Total <input data-path="total" data-num inputmode="decimal"></label>
+          </div>
+
+          <h2 class="checks-h"><span class="step">3</span> Checks</h2>
+          <ul class="checks" id="checks" aria-live="polite"></ul>
+
+          <div class="actions">
+            <button type="button" class="btn primary" id="approve">Approve &amp; save</button>
+            <button type="button" class="btn" id="csv">Download CSV</button>
+            <button type="button" class="btn" id="json">Copy JSON</button>
+          </div>
+          <p class="fine">Edit any field: the checks re-run as you type. In a real setup, “Approve” sends the record to your accounting system or CRM.</p>
+        </form>
+      </section>
+    </div>
+
+    <section class="panel history" aria-labelledby="hist-h">
+      <div class="history-head">
+        <h2 id="hist-h">Approved documents</h2>
+        <button type="button" class="link" id="clear">Clear</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Supplier</th><th>Number</th><th>Issued</th><th class="n">Total</th><th>Checks</th></tr></thead>
+          <tbody id="history"></tbody>
+        </table>
+      </div>
+      <p class="fine" id="history-empty">Nothing approved yet. Stored only in this browser.</p>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>A concept project by <a href="https://zenterrait.com">Zenterra IT</a>. The companies on the sample documents are fictional.</p>
+    <p>Reads with Claude · checks in plain code · you approve.</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="checks.js"></script>
+  <script src="samples/samples.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

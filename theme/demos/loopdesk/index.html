@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loopdesk — Turn customer feedback into a roadmap</title>
+  <meta name="description" content="Loopdesk collects feedback from every channel, groups it into themes with AI, and shows your team what to build next.">
+  <meta name="theme-color" content="#07070c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%237c5cff'/%3E%3Cpath d='M11 16a5 5 0 1 0 5-5h6' stroke='white' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../fonts/fonts-8e65648739.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="bg" aria-hidden="true"><div class="bg__grid"></div><div class="bg__aurora"></div></div>
+
+  <header class="nav" id="nav">
+    <a class="logo" href="#top" aria-label="Loopdesk home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="url(#lg)"/><path d="M11 16a5 5 0 1 0 5-5h6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><defs><linearGradient id="lg" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#9b84ff"/><stop offset="1" stop-color="#5b3df5"/></linearGradient></defs></svg>
+      Loopdesk
+    </a>
+    <nav class="nav__links" id="navLinks" aria-label="Primary">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav__cta">
+      <a class="nav__signin" href="#cta">Sign in</a>
+      <a class="btn btn--sm" href="#cta">Start free</a>
+      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <a class="announce" href="#features" data-reveal>
+        <span>New</span> AI themes now group feedback in 14 languages
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <h1 class="hero__title" data-reveal>Every customer voice.<br><span class="grad">One clear roadmap.</span></h1>
+      <p class="hero__sub" data-reveal>Loopdesk pulls feedback from support, sales calls and reviews into one place, groups it into themes, and shows your team what to build next — and why.</p>
+      <div class="hero__actions" data-reveal>
+        <a class="btn btn--glow" href="#cta">Start free <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn btn--ghost" href="#how"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7-4.5z" fill="currentColor"/></svg> See how it works</a>
+      </div>
+      <p class="hero__fine" data-reveal>Free for up to 3 teammates · No credit card</p>
+
+      <!-- Product mock -->
+      <div class="stage" id="stage">
+        <div class="app" id="app" role="img" aria-label="Loopdesk dashboard showing a feedback inbox, AI-grouped themes and roadmap impact">
+          <div class="app__bar"><i></i><i></i><i></i><span>app.loopdesk.example / acme / insights</span></div>
+          <div class="app__body" aria-hidden="true">
+            <aside class="app__side">
+              <b>Workspace</b>
+              <span class="on"><i class="ic ic--inbox"></i>Inbox <em id="inboxCount">128</em></span>
+              <span><i class="ic ic--themes"></i>Themes</span>
+              <span><i class="ic ic--road"></i>Roadmap</span>
+              <span><i class="ic ic--people"></i>Customers</span>
+              <b>Sources</b>
+              <span><i class="src src--chat"></i>Support chat</span>
+              <span><i class="src src--call"></i>Sales calls</span>
+              <span><i class="src src--mail"></i>Email</span>
+              <span><i class="src src--star"></i>Reviews</span>
+            </aside>
+            <div class="app__col app__col--inbox">
+              <header><h3>Inbox</h3><span class="live"><i></i>Live</span></header>
+              <ul class="feed" id="feed"></ul>
+            </div>
+            <div class="app__col app__col--themes">
+              <header><h3>Themes this week</h3><span class="chip">AI grouped</span></header>
+              <ul class="themes" id="themes"></ul>
+              <div class="impact">
+                <header><h3>Requests → shipped</h3><span class="up">+38%</span></header>
+                <svg viewBox="0 0 300 90" preserveAspectRatio="none">
+                  <defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7c5cff" stop-opacity=".45"/><stop offset="1" stop-color="#7c5cff" stop-opacity="0"/></linearGradient></defs>
+                  <path class="impact__area" d="M0 78C30 74 45 66 70 62S110 70 135 52s40-8 65-22 55-10 70-18 20-6 30-8V90H0Z" fill="url(#area)"/>
+                  <path class="impact__line" pathLength="1" d="M0 78C30 74 45 66 70 62S110 70 135 52s40-8 65-22 55-10 70-18 20-6 30-8" fill="none" stroke="#a48fff" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="float float--a" aria-hidden="true"><i class="float__ic">✦</i><div><b>New theme detected</b><span>“Export to CSV” · 23 mentions</span></div></div>
+        <div class="float float--b" aria-hidden="true"><i class="float__ic float__ic--ok">✓</i><div><b>Shipped: Dark mode</b><span>212 customers notified</span></div></div>
+      </div>
+    </section>
+
+    <!-- LOGOS -->
+    <section class="logos" aria-label="Teams using Loopdesk">
+      <p>Product teams at these (entirely fictional) companies ship with Loopdesk</p>
+      <div class="logos__mask">
+        <div class="logos__track" aria-hidden="true">
+          <span>◐ Halcyon</span><span>▲ Brightloop</span><span>◆ Monolite</span><span>● Parcelo</span><span>✳ Quillon</span><span>◈ Stackwell</span><span>⬡ Fernway</span><span>◑ Orbitly</span>
+          <span>◐ Halcyon</span><span>▲ Brightloop</span><span>◆ Monolite</span><span>● Parcelo</span><span>✳ Quillon</span><span>◈ Stackwell</span><span>⬡ Fernway</span><span>◑ Orbitly</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section" id="features">
+      <header class="head">
+        <p class="eyebrow" data-reveal>Features</p>
+        <h2 data-reveal>From scattered comments to a decision you can defend.</h2>
+      </header>
+      <div class="bento">
+        <article class="tile tile--lg" data-reveal data-spot>
+          <div class="viz viz--funnel" aria-hidden="true">
+            <div class="pills"><span><i class="src src--chat"></i>Chat</span><span><i class="src src--call"></i>Calls</span><span><i class="src src--mail"></i>Email</span><span><i class="src src--star"></i>Reviews</span></div>
+            <svg viewBox="0 0 400 70" preserveAspectRatio="none"><path d="M50 0C50 40 200 30 200 70M150 0C150 36 200 34 200 70M250 0C250 36 200 34 200 70M350 0C350 40 200 30 200 70" fill="none" stroke="url(#wire)" stroke-width="1.5" stroke-dasharray="4 6"/><defs><linearGradient id="wire" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7c5cff" stop-opacity=".2"/><stop offset="1" stop-color="#7c5cff"/></linearGradient></defs></svg>
+            <div class="hub">One inbox</div>
+          </div>
+          <h3>Every channel, one inbox</h3>
+          <p>Connect support chat, call transcripts, email and app reviews. Feedback lands in one searchable stream, tagged with the customer and their plan.</p>
+        </article>
+        <article class="tile tile--lg" data-reveal data-spot>
+          <div class="viz viz--cluster" aria-hidden="true">
+            <span style="--x:8%;--y:16%;--d:0s">slow export</span><span style="--x:46%;--y:6%;--d:.4s">CSV please</span><span style="--x:66%;--y:34%;--d:.8s">export to sheets</span><span style="--x:14%;--y:56%;--d:1.2s">can't download data</span><span style="--x:50%;--y:66%;--d:1.6s">need bulk export</span>
+            <b>Data export <em>23</em></b>
+          </div>
+          <h3>AI finds the themes</h3>
+          <p>Five people asking for the same thing in five different ways become one theme, with every quote linked underneath.</p>
+        </article>
+        <article class="tile" data-reveal data-spot>
+          <div class="viz viz--score" aria-hidden="true">
+            <div class="ring" style="--p:86"><span data-count="86">0</span></div>
+            <ul><li><i style="--w:92%"></i>Revenue at stake</li><li><i style="--w:74%"></i>Mentions</li><li><i style="--w:40%"></i>Effort</li></ul>
+          </div>
+          <h3>Priority you can explain</h3>
+          <p>A score built from revenue, frequency and effort — with the inputs on show.</p>
+        </article>
+        <article class="tile" data-reveal data-spot>
+          <div class="viz viz--board" aria-hidden="true">
+            <div><b>Next</b><i></i><i class="mover"></i></div><div><b>Building</b><i></i></div><div><b>Shipped</b><i></i><i></i></div>
+          </div>
+          <h3>A roadmap that updates itself</h3>
+          <p>Link themes to roadmap items. Status syncs both ways with your issue tracker.</p>
+        </article>
+        <article class="tile" data-reveal data-spot>
+          <div class="viz viz--notify" aria-hidden="true">
+            <div class="toast"><i>✓</i><div><b>Dark mode is live</b><span>You asked for this in March.</span></div></div>
+            <div class="avatars"><i></i><i></i><i></i><i></i><span>+208</span></div>
+          </div>
+          <h3>Close the loop</h3>
+          <p>When something ships, everyone who asked for it hears about it. Automatically.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section how" id="how">
+      <header class="head">
+        <p class="eyebrow" data-reveal>How it works</p>
+        <h2 data-reveal>Set up on Monday. Decide with confidence by Friday.</h2>
+      </header>
+      <div class="steps">
+        <ol class="steps__list" id="stepsList">
+          <li class="is-active" data-step="0"><span>01</span><h3>Connect your sources</h3><p>One-click integrations for the tools your team already uses. Historical feedback is imported, so day one isn't empty.</p></li>
+          <li data-step="1"><span>02</span><h3>Let the themes form</h3><p>Loopdesk reads every message, groups related requests, and attaches the customers and revenue behind each theme.</p></li>
+          <li data-step="2"><span>03</span><h3>Decide and close the loop</h3><p>Push the top themes to your roadmap. When they ship, the people who asked are told — without anyone writing an email.</p></li>
+        </ol>
+        <div class="steps__stage" aria-hidden="true">
+          <div class="panel is-active" data-panel="0">
+            <div class="connect"><span class="ok"><i class="src src--chat"></i>Support chat<em>Connected</em></span><span class="ok"><i class="src src--call"></i>Sales calls<em>Connected</em></span><span class="ok"><i class="src src--mail"></i>Shared inbox<em>Connected</em></span><span><i class="src src--star"></i>App reviews<em>Connect</em></span></div>
+            <p class="panel__foot"><b>4,812</b> past conversations imported</p>
+          </div>
+          <div class="panel" data-panel="1">
+            <ul class="rank"><li><b>Data export</b><i style="--w:88%"></i><em>$41k ARR</em></li><li><b>SSO / SAML</b><i style="--w:71%"></i><em>$36k ARR</em></li><li><b>Mobile app</b><i style="--w:52%"></i><em>$18k ARR</em></li><li><b>Dark mode</b><i style="--w:34%"></i><em>$9k ARR</em></li></ul>
+          </div>
+          <div class="panel" data-panel="2">
+            <div class="ship"><div class="ship__card"><span class="chip chip--ok">Shipped</span><b>Data export</b><p>CSV and Google Sheets export, for every plan.</p></div><div class="ship__mail"><b>To: 23 customers</b><p>“You asked, we built it. Export is live in your workspace today.”</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NUMBERS -->
+    <section class="numbers" aria-label="Loopdesk in numbers">
+      <div data-reveal><b><span data-count="4.2" data-decimals="1">0</span>M</b><p>pieces of feedback sorted every month</p></div>
+      <div data-reveal><b><span data-count="11">0</span> hrs</b><p>saved per product manager, per week</p></div>
+      <div data-reveal><b><span data-count="94">0</span>%</b><p>of requests matched to a theme automatically</p></div>
+      <div data-reveal><b><span data-count="5">0</span> min</b><p>from sign-up to your first connected source</p></div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="section" id="pricing">
+      <header class="head head--center">
+        <p class="eyebrow" data-reveal>Pricing</p>
+        <h2 data-reveal>Simple plans. Feedback is unlimited on all of them.</h2>
+        <div class="toggle" data-reveal role="group" aria-label="Billing period">
+          <button type="button" class="is-on" data-bill="monthly" aria-pressed="true">Monthly</button>
+          <button type="button" data-bill="yearly" aria-pressed="false">Yearly <span>−20%</span></button>
+          <i class="toggle__pill" aria-hidden="true"></i>
+        </div>
+      </header>
+      <div class="plans">
+        <article class="plan" data-reveal data-spot>
+          <h3>Starter</h3><p class="plan__for">For teams finding their first signal.</p>
+          <p class="price"><b>$0</b></p><p class="price__note">Free forever</p>
+          <a class="btn btn--ghost btn--block" href="#cta">Start free</a>
+          <ul><li>Up to 3 teammates</li><li>2 feedback sources</li><li>AI themes, refreshed weekly</li><li>Public roadmap page</li></ul>
+        </article>
+        <article class="plan plan--pop" data-reveal data-spot>
+          <span class="plan__badge">Most popular</span>
+          <h3>Team</h3><p class="plan__for">For product teams who ship every week.</p>
+          <p class="price"><b>$<span data-price data-monthly="49" data-yearly="39">49</span></b><span>/ editor / month</span></p><p class="price__note" data-note data-monthly="Billed monthly" data-yearly="Billed yearly — save $120 per editor">Billed monthly</p>
+          <a class="btn btn--glow btn--block" href="#cta">Start 14-day trial</a>
+          <ul><li>Unlimited viewers</li><li>All feedback sources</li><li>Real-time AI themes</li><li>Priority scores with revenue data</li><li>Two-way issue tracker sync</li><li>Close-the-loop emails</li></ul>
+        </article>
+        <article class="plan" data-reveal data-spot>
+          <h3>Scale</h3><p class="plan__for">For companies with many products and teams.</p>
+          <p class="price"><b>$<span data-price data-monthly="129" data-yearly="103">129</span></b><span>/ editor / month</span></p><p class="price__note" data-note data-monthly="Billed monthly" data-yearly="Billed yearly — save $312 per editor">Billed monthly</p>
+          <a class="btn btn--ghost btn--block" href="#cta">Talk to sales</a>
+          <ul><li>Everything in Team</li><li>SSO / SAML and audit log</li><li>Multiple workspaces</li><li>Custom AI theme rules</li><li>Dedicated success manager</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- QUOTES -->
+    <section class="section quotes" aria-label="What customers say">
+      <figure class="quote" data-reveal data-spot><blockquote>“We stopped arguing about what customers want. We open Loopdesk and it's just… there, with the revenue next to it.”</blockquote><figcaption><i style="--h:265"></i><span><b>Naomi Reyes</b>VP Product, Halcyon</span></figcaption></figure>
+      <figure class="quote" data-reveal data-spot><blockquote>“The close-the-loop emails alone paid for it. Customers reply to say thank you. That never used to happen.”</blockquote><figcaption><i style="--h:190"></i><span><b>Tomás Lind</b>Head of CX, Parcelo</span></figcaption></figure>
+      <figure class="quote" data-reveal data-spot><blockquote>“I used to spend Fridays tagging tickets in a spreadsheet. Now I spend them talking to customers.”</blockquote><figcaption><i style="--h:330"></i><span><b>Imani Brooks</b>Product Manager, Fernway</span></figcaption></figure>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section faq" id="faq">
+      <header class="head">
+        <p class="eyebrow" data-reveal>FAQ</p>
+        <h2 data-reveal>Questions, answered.</h2>
+      </header>
+      <div class="faq__list" data-reveal>
+        <details open><summary>How long does setup take?</summary><div><p>Most teams connect their first source in about five minutes. Historical feedback imports in the background, and the first themes appear within the hour.</p></div></details>
+        <details><summary>Which tools does Loopdesk connect to?</summary><div><p>Support desks, shared inboxes, call recorders, app stores and review sites, plus an API and email forwarding for everything else. Roadmap status syncs two ways with popular issue trackers.</p></div></details>
+        <details><summary>Is our customers' data used to train AI models?</summary><div><p>No. Feedback is processed to build your themes and nothing else. It is never used to train models, and you can delete it at any time.</p></div></details>
+        <details><summary>What counts as an editor?</summary><div><p>Anyone who triages feedback or edits the roadmap. Viewers — the rest of the company — are always free and unlimited on paid plans.</p></div></details>
+        <details><summary>Can we cancel any time?</summary><div><p>Yes. Monthly plans cancel at the end of the month; yearly plans are refunded pro rata for unused months.</p></div></details>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta" id="cta">
+      <div class="cta__glow" aria-hidden="true"></div>
+      <h2 data-reveal>Build what your customers <span class="grad">actually asked for.</span></h2>
+      <p data-reveal>Start free. Connect a source. See your first themes today.</p>
+      <form class="cta__form" id="ctaForm" data-reveal novalidate>
+        <label class="sr" for="email">Work email</label>
+        <input id="email" type="email" placeholder="you@company.com" autocomplete="email" required>
+        <button class="btn btn--glow" type="submit">Get started</button>
+        <p class="cta__msg" id="ctaMsg" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="logo" href="#top">Loopdesk</a>
+    <nav aria-label="Footer"><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#top">Changelog</a><a href="#top">Privacy</a></nav>
+    <p>© 2026 Loopdesk — a fictional product. Companies, people, quotes and figures on this page are invented for the demo.</p>
+  </footer>
+
+  <a class="concept" href="https://zenterrait.com" target="_blank" rel="noopener">
+    <span class="concept__tag">Concept project</span>
+    <span>Designed & built by <b>Zenterra</b></span>
+  </a>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kiln Coffee Roasters — Specialty coffee & bakery, Portland</title>
+  <meta name="description" content="Kiln is a small-batch coffee roastery and bakery in Portland. Single-origin coffee roasted in-house, sourdough baked every morning.">
+  <meta name="theme-color" content="#f3ede2">
+  <meta property="og:title" content="Kiln Coffee Roasters">
+  <meta property="og:description" content="Small-batch coffee, fired slow. Roastery & bakery in Portland.">
+  <meta property="og:image" content="assets/hero.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23c4552d'/%3E%3Cpath d='M11 8v16M11 16l9-8M11 16l9 8' stroke='%23f3ede2' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preload" as="image" href="assets/hero.jpg">
+  <link rel="stylesheet" href="../fonts/fonts-215fe7dd06.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" id="nav">
+    <a class="nav__logo" href="#top" aria-label="Kiln Coffee Roasters, home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="currentColor"/><path d="M11 8v16M11 16l9-8M11 16l9 8" stroke="var(--cream)" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>
+      <span>Kiln</span>
+    </a>
+    <nav class="nav__links" id="navLinks" aria-label="Primary">
+      <a href="#story">Story</a>
+      <a href="#menu">Menu</a>
+      <a href="#beans">Beans</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <div class="nav__right">
+      <button class="bag" id="bag" type="button" aria-label="Bag, 0 items">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z M9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        <span class="bag__count" id="bagCount">0</span>
+      </button>
+      <a class="btn btn--dark nav__cta" href="#visit">Order ahead</a>
+      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="hero__copy">
+        <p class="hero__status" id="status"><span class="dot"></span><span id="statusText">Open daily from 7am</span></p>
+        <h1 class="hero__title" aria-label="Coffee, fired slow.">
+          <span class="line"><span>Coffee,</span></span>
+          <span class="line"><span><em>fired</em> slow.</span></span>
+        </h1>
+        <p class="hero__lede" data-reveal>A small-batch roastery and bakery on Alder Street. We roast three days a week, bake every morning, and never rush either.</p>
+        <div class="hero__actions" data-reveal>
+          <a class="btn btn--accent" href="#menu">See the menu <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="link" href="#visit">Find us</a>
+        </div>
+      </div>
+      <div class="hero__media">
+        <div class="hero__img" data-parallax="0.12"><img src="assets/hero.jpg" alt="Barista pouring hot water over a pour-over coffee dripper" width="2000" height="1333" fetchpriority="high"></div>
+        <svg class="hero__badge" viewBox="0 0 200 200" aria-hidden="true">
+          <defs><path id="circ" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0"/></defs>
+          <circle cx="100" cy="100" r="100" fill="var(--accent)"/>
+          <text><textPath href="#circ" textLength="470">Roasted in-house · Baked at dawn · Since 2016 ·</textPath></text>
+          <path d="M100 70c-14 0-24 13-24 30s10 30 24 30 24-13 24-30-10-30-24-30Zm0 8c4 9-8 14-4 24s8 10 4 20" fill="none" stroke="var(--cream)" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <ul class="hero__meta" data-reveal>
+        <li><span>01</span> Single-origin, roasted Mon · Wed · Fri</li>
+        <li><span>02</span> Sourdough & pastry out of the oven by 7</li>
+        <li><span>03</span> 214 Alder Street, Portland</li>
+      </ul>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Single origin</span><i></i><span>Small batch</span><i></i><span>Sourdough daily</span><i></i><span>Oat by default</span><i></i><span>Dogs welcome</span><i></i>
+        <span>Single origin</span><i></i><span>Small batch</span><i></i><span>Sourdough daily</span><i></i><span>Oat by default</span><i></i><span>Dogs welcome</span><i></i>
+      </div>
+    </div>
+
+    <!-- STORY -->
+    <section class="story" id="story">
+      <div class="story__media">
+        <figure class="story__img story__img--a" data-parallax="0.08"><img src="assets/counter.jpg" alt="The Kiln counter with espresso machine and shelves" width="1400" height="788" loading="lazy"></figure>
+        <figure class="story__img story__img--b" data-parallax="-0.1"><img src="assets/lattes.jpg" alt="Two lattes with latte art on a wooden table" width="1000" height="1500" loading="lazy"></figure>
+      </div>
+      <div class="story__copy">
+        <p class="eyebrow" data-reveal>Our story</p>
+        <h2 class="h2" data-split>We started with one secondhand roaster and a stubborn idea.</h2>
+        <p data-reveal>That coffee tastes better when nobody is in a hurry. Nine years on, the roaster is bigger and the idea hasn't changed: buy directly from farms we've visited, roast light enough to taste the place, and serve it next to bread that took two days to make.</p>
+        <p data-reveal>No syrup wall. No loyalty app. Just a short menu done properly.</p>
+        <dl class="stats" data-reveal>
+          <div><dt data-count="12">0</dt><dd>partner farms, visited in person</dd></div>
+          <div><dt data-count="48" data-suffix="h">0</dt><dd>longest wait between roast and your cup</dd></div>
+          <div><dt data-count="340">0</dt><dd>loaves out of the oven each week</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- MENU -->
+    <section class="menu" id="menu">
+      <div class="menu__head">
+        <p class="eyebrow" data-reveal>The menu</p>
+        <h2 class="h2" data-split>Short on purpose.</h2>
+        <div class="tabs" role="tablist" aria-label="Menu sections">
+          <button role="tab" aria-selected="true" aria-controls="menuPanel" data-tab="coffee" id="tab-coffee">Coffee</button>
+          <button role="tab" aria-selected="false" aria-controls="menuPanel" data-tab="other" id="tab-other" tabindex="-1">Not coffee</button>
+          <button role="tab" aria-selected="false" aria-controls="menuPanel" data-tab="bakery" id="tab-bakery" tabindex="-1">Bakery</button>
+          <span class="tabs__pill" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="menu__body">
+        <div class="menu__panel" id="menuPanel" role="tabpanel" aria-labelledby="tab-coffee"><ul class="menu__list" id="menuList"></ul>
+          <p class="menu__note">Oat, whole or almond — same price. Decaf available for everything.</p>
+        </div>
+        <figure class="menu__img" id="menuImg">
+          <img src="assets/portafilter.jpg" alt="" width="1000" height="1500" loading="lazy">
+          <figcaption id="menuCap">Pulled on a 1987 La Marzocco we refuse to retire.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- BEANS -->
+    <section class="beans" id="beans">
+      <div class="beans__head">
+        <div>
+          <p class="eyebrow" data-reveal>Take some home</p>
+          <h2 class="h2" data-split>This week off the roaster.</h2>
+        </div>
+        <p class="beans__lede" data-reveal>250g bags, roasted to order and shipped within 48 hours. Free local pickup at the counter.</p>
+      </div>
+      <div class="beans__grid">
+        <article class="bean" data-reveal data-tilt>
+          <div class="bean__art bean__art--1"><span>Nº 14</span><b>Guji</b></div>
+          <div class="bean__body">
+            <p class="bean__origin">Ethiopia · Washed</p>
+            <h3>Guji Hambela</h3>
+            <p class="bean__notes">Bergamot, apricot, jasmine</p>
+            <div class="roast" role="img" aria-label="Roast level: light"><span>Roast</span><i class="on"></i><i></i><i></i><i></i><i></i><span>Light</span></div>
+            <div class="bean__foot"><strong>$19</strong><button class="btn btn--line add" type="button" data-name="Guji Hambela">Add to bag</button></div>
+          </div>
+        </article>
+        <article class="bean" data-reveal data-tilt>
+          <div class="bean__art bean__art--2"><span>Nº 08</span><b>Huila</b></div>
+          <div class="bean__body">
+            <p class="bean__origin">Colombia · Honey</p>
+            <h3>Huila La Plata</h3>
+            <p class="bean__notes">Brown sugar, red apple, cocoa</p>
+            <div class="roast" role="img" aria-label="Roast level: medium"><span>Roast</span><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><span>Medium</span></div>
+            <div class="bean__foot"><strong>$17</strong><button class="btn btn--line add" type="button" data-name="Huila La Plata">Add to bag</button></div>
+          </div>
+        </article>
+        <article class="bean" data-reveal data-tilt>
+          <div class="bean__art bean__art--3"><span>Nº 21</span><b>Kiln</b></div>
+          <div class="bean__body">
+            <p class="bean__origin">House blend · Espresso</p>
+            <h3>Kiln Fire</h3>
+            <p class="bean__notes">Dark chocolate, hazelnut, molasses</p>
+            <div class="roast" role="img" aria-label="Roast level: medium-dark"><span>Roast</span><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><span>Med-dark</span></div>
+            <div class="bean__foot"><strong>$16</strong><button class="btn btn--line add" type="button" data-name="Kiln Fire">Add to bag</button></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- GALLERY (pinned horizontal scroll) -->
+    <section class="gallery" id="gallery" aria-label="Inside Kiln">
+      <div class="gallery__sticky">
+        <div class="gallery__track" id="galleryTrack">
+          <div class="gallery__intro">
+            <p class="eyebrow">Inside Kiln</p>
+            <h2 class="h2">A room built for staying a while.</h2>
+            <p class="gallery__hint">Keep scrolling <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+          </div>
+          <figure class="g g--wide"><img src="assets/room.jpg" alt="Café interior with long wooden tables" width="1400" height="933" loading="lazy"><figcaption>The long table · seats fourteen</figcaption></figure>
+          <figure class="g g--tall"><img src="assets/leaves.jpg" alt="Two lattes seen from above among green leaves" width="1000" height="1500" loading="lazy"><figcaption>Flat whites, twice</figcaption></figure>
+          <figure class="g g--wide"><img src="assets/board.jpg" alt="Ground coffee, beans and a latte on wooden boards" width="1200" height="800" loading="lazy"><figcaption>Bean to cup, on one board</figcaption></figure>
+          <figure class="g g--tall"><img src="assets/cup.jpg" alt="A cup of black coffee on a wooden table" width="1000" height="1500" loading="lazy"><figcaption>Batch brew, bottomless till 10</figcaption></figure>
+          <figure class="g g--wide"><img src="assets/bread.jpg" alt="Seeded sourdough loaves" width="1200" height="798" loading="lazy"><figcaption>Seeded rye · Thursdays only</figcaption></figure>
+          <figure class="g g--wide"><img src="assets/cheers.jpg" alt="Three people holding coffee cups together" width="1200" height="800" loading="lazy"><figcaption>Bring someone</figcaption></figure>
+        </div>
+        <div class="gallery__bar" aria-hidden="true"><span id="galleryBar"></span></div>
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section class="quotes" aria-label="What regulars say">
+      <figure class="quote" data-reveal>
+        <blockquote>“The only place I'll drink filter coffee black. The Guji tastes like someone squeezed an apricot into it.”</blockquote>
+        <figcaption>Marta · regular since 2019</figcaption>
+      </figure>
+      <figure class="quote" data-reveal>
+        <blockquote>“I came for the cardamom bun and stayed four hours. Nobody made me feel like I should leave.”</blockquote>
+        <figcaption>Devon · writes here on Tuesdays</figcaption>
+      </figure>
+      <figure class="quote" data-reveal>
+        <blockquote>“They remember your order and your dog's name. In that order of importance, apparently.”</blockquote>
+        <figcaption>Priya & Biscuit</figcaption>
+      </figure>
+    </section>
+
+    <!-- VISIT -->
+    <section class="visit" id="visit">
+      <div class="visit__copy">
+        <p class="eyebrow" data-reveal>Visit</p>
+        <h2 class="h2" data-split>Come by. We'll put the kettle on.</h2>
+        <address data-reveal>
+          214 Alder Street<br>Portland, OR 97204<br>
+          <a href="tel:+15035550142">(503) 555-0142</a> · <a href="mailto:hello@kilncoffee.example">hello@kilncoffee.example</a>
+        </address>
+        <table class="hours" data-reveal aria-label="Opening hours">
+          <tbody id="hours"></tbody>
+        </table>
+        <div class="visit__actions" data-reveal>
+          <a class="btn btn--accent" href="#visit" id="orderBtn">Order for pickup</a>
+          <a class="link" href="#visit">Get directions</a>
+        </div>
+      </div>
+      <div class="map" data-reveal aria-label="Map showing Kiln on Alder Street" role="img">
+        <svg viewBox="0 0 600 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="600" height="520" fill="var(--map-bg)"/>
+          <path d="M-20 420C120 380 200 470 330 430S520 330 640 360V540H-20Z" fill="var(--map-water)"/>
+          <g stroke="var(--map-road)" stroke-linecap="round" fill="none">
+            <path d="M-20 120H620M-20 250H620M-20 350H420" stroke-width="16"/>
+            <path d="M110 -20V400M260 -20V420M410 -20V390M540 -20V350" stroke-width="16"/>
+            <path d="M-20 30 620 300" stroke-width="10"/>
+            <path d="M-20 185H620M185 -20V410M335 -20V410M475 -20V370" stroke-width="5"/>
+          </g>
+          <g fill="var(--map-block)">
+            <rect x="126" y="134" width="50" height="42" rx="4"/><rect x="194" y="134" width="56" height="42" rx="4"/>
+            <rect x="276" y="198" width="50" height="40" rx="4"/><rect x="426" y="134" width="40" height="42" rx="4"/>
+            <rect x="126" y="264" width="50" height="74" rx="4"/><rect x="344" y="264" width="56" height="74" rx="4"/>
+          </g>
+          <rect x="196" y="262" width="52" height="76" rx="6" fill="var(--map-park)"/>
+          <text x="128" y="244" class="map__label">ALDER ST</text>
+          <text x="272" y="60" class="map__label" transform="rotate(90 272 60)">SW 3RD AVE</text>
+          <path class="map__route" d="M540 30V250H285" fill="none" stroke="var(--accent)" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>
+        </svg>
+        <div class="pin"><span class="pin__pulse"></span><span class="pin__dot"></span><span class="pin__label">Kiln</span></div>
+      </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="news">
+      <h2 class="news__title" data-split>New roasts, first.</h2>
+      <p data-reveal>One email when a new lot lands. That's the whole newsletter.</p>
+      <form class="news__form" id="newsForm" data-reveal novalidate>
+        <label class="sr" for="email">Email address</label>
+        <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+        <button class="btn btn--dark" type="submit">Sign me up</button>
+        <p class="news__msg" id="newsMsg" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__top">
+      <p>Kiln Coffee Roasters<br>214 Alder Street, Portland</p>
+      <nav aria-label="Footer"><a href="#story">Story</a><a href="#menu">Menu</a><a href="#beans">Beans</a><a href="#visit">Visit</a></nav>
+      <nav aria-label="Social"><a href="#top">Instagram</a><a href="#top">Wholesale</a><a href="#top">Careers</a></nav>
+    </div>
+    <p class="footer__word" aria-hidden="true">Kiln</p>
+    <div class="footer__bottom">
+      <span>© 2026 Kiln Coffee Roasters — a fictional brand.</span>
+      <span>Photos: Unsplash</span>
+    </div>
+  </footer>
+
+  <a class="concept" href="https://zenterrait.com" target="_blank" rel="noopener">
+    <span class="concept__tag">Concept project</span>
+    <span>Designed & built by <b>Zenterra</b></span>
+  </a>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js" defer></script>
+</body>
+</html>

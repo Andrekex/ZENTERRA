@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mira — AI front-desk assistant for Linden Clinic</title>
+  <meta name="description" content="Mira answers patient questions from clinic-approved content, books appointments, and hands off to staff when it should. A concept AI assistant built with Claude.">
+  <meta name="theme-color" content="#f4f6f1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230f5c4a'/%3E%3Cpath d='M16 7c-5 3-8 7-8 11a8 8 0 0 0 16 0c0-4-3-8-8-11Zm0 6v12' stroke='%23d8f5e3' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../fonts/fonts-afc50b9f5a.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#chatInput">Skip to the assistant</a>
+
+  <header class="nav" id="nav">
+    <a class="logo" href="#top" aria-label="Linden Clinic, home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M16 7c-5 3-8 7-8 11a8 8 0 0 0 16 0c0-4-3-8-8-11Zm0 6v12" stroke="#d8f5e3" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Linden <i>Clinic</i></span>
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#does">What Mira does</a>
+      <a href="#how">How it works</a>
+      <a href="#knows">What Mira knows</a>
+      <a href="#clinics">For clinics</a>
+    </nav>
+    <button class="btn btn--primary" type="button" data-ask="I'd like to book an appointment">Book a visit</button>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="hero__copy">
+        <p class="pill" data-reveal><span class="pill__dot"></span>AI front desk · answers in seconds, 24/7</p>
+        <h1 data-reveal>Meet Mira. The front desk that never puts you <em>on hold.</em></h1>
+        <p class="lede" data-reveal>Ask about hours, prices or insurance, or book a visit — Mira answers from the clinic's own information, and knows when to pass you to a person.</p>
+        <div class="chips" data-reveal aria-label="Try asking">
+          <span class="chips__label">Try asking</span>
+          <button type="button" data-ask="What are your opening hours?">What are your hours?</button>
+          <button type="button" data-ask="Do you take Aetna?">Do you take Aetna?</button>
+          <button type="button" data-ask="How much is a dental cleaning?">How much is a dental cleaning?</button>
+          <button type="button" data-ask="I'd like to book a check-up">Book a check-up</button>
+          <button type="button" data-ask="I have a rash on my arm, what cream should I use?">I have a rash — what should I take?</button>
+        </div>
+        <ul class="trust" data-reveal>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 10 3.5 3.5L15 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Answers only from clinic-approved content</li>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 10 3.5 3.5L15 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Never gives medical advice</li>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 10 3.5 3.5L15 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Hands off to staff when unsure</li>
+        </ul>
+      </div>
+
+      <!-- The chat. Lives in the hero; docks to the corner once you scroll past it. -->
+      <div class="chat-slot" id="chatSlot">
+        <section class="chat" id="chat" aria-label="Chat with Mira">
+          <header class="chat__head">
+            <div class="avatar" aria-hidden="true"><span></span></div>
+            <div class="chat__who">
+              <strong>Mira</strong>
+              <span>Linden Clinic assistant</span>
+            </div>
+            <span class="mode" id="mode" title="How answers are generated in this demo"><i></i><span id="modeText">Demo mode</span></span>
+            <button class="icon-btn" id="resetBtn" type="button" aria-label="Start over" title="Start over">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10a6 6 0 1 0 2-4.5M4 4v3.5h3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button class="icon-btn chat__close" id="closeBtn" type="button" aria-label="Minimise chat">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </header>
+          <div class="chat__log" id="log" role="log" aria-live="polite" tabindex="0"></div>
+          <form class="chat__form" id="chatForm" autocomplete="off">
+            <label class="sr" for="chatInput">Message Mira</label>
+            <textarea id="chatInput" rows="1" placeholder="Ask about hours, prices, insurance…" maxlength="600"></textarea>
+            <button class="send" type="submit" aria-label="Send">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4M4.5 9.5 10 4l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </form>
+          <p class="chat__fine">Mira can't give medical advice. In an emergency, call 911.</p>
+        </section>
+      </div>
+    </section>
+
+    <!-- WHAT MIRA DOES -->
+    <section class="section" id="does">
+      <header class="section__head">
+        <p class="eyebrow" data-reveal>What Mira does</p>
+        <h2 data-reveal>The repetitive half of the front desk, handled.</h2>
+        <p data-reveal>Most calls to a clinic are the same dozen questions. Mira takes those, so staff can stay with the patients in front of them.</p>
+      </header>
+      <div class="bento">
+        <article class="card card--wide" data-reveal>
+          <div class="card__demo demo-answer" aria-hidden="true">
+            <p class="bubble bubble--user">How much is a check-up?</p>
+            <p class="bubble bubble--bot">A general check-up is <b>$120</b> self-pay.<span class="src">Services &amp; prices</span></p>
+          </div>
+          <h3>Answers with a source</h3>
+          <p>Every answer comes from content the clinic approved, and says where it came from. No guessing at prices or hours.</p>
+          <button class="try" type="button" data-ask="How much is a general check-up?">Try it →</button>
+        </article>
+        <article class="card" data-reveal>
+          <div class="card__demo demo-slots" aria-hidden="true">
+            <span>9:00</span><span class="on">9:30</span><span>10:30</span><span>11:00</span><span>2:00</span><span>3:30</span>
+          </div>
+          <h3>Books the appointment</h3>
+          <p>Service, doctor, day and time — collected in the chat and handed to your calendar.</p>
+          <button class="try" type="button" data-ask="I'd like to book an appointment">Try it →</button>
+        </article>
+        <article class="card" data-reveal>
+          <div class="card__demo demo-guard" aria-hidden="true">
+            <svg viewBox="0 0 64 64"><path d="M32 6 10 14v16c0 14 9 24 22 28 13-4 22-14 22-28V14L32 6Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path class="tick" d="m22 32 7 7 13-14" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>Knows its limits</h3>
+          <p>Symptoms and medication go to a clinician. Emergencies get one instruction: call 911.</p>
+          <button class="try" type="button" data-ask="I've had a bad headache for three days, what should I take?">Try it →</button>
+        </article>
+        <article class="card" data-reveal>
+          <div class="card__demo demo-handoff" aria-hidden="true">
+            <span class="node node--bot"></span><span class="wire"><i></i></span><span class="node node--human"></span>
+          </div>
+          <h3>Hands off to a human</h3>
+          <p>When it doesn't know, it says so and passes the conversation to the front desk with context.</p>
+          <button class="try" type="button" data-ask="Can I talk to a real person?">Try it →</button>
+        </article>
+        <article class="card" data-reveal>
+          <div class="card__demo demo-clock" aria-hidden="true">
+            <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" stroke-width="3"/><path class="hand hand--m" d="M32 32V12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path class="hand hand--h" d="M32 32h12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Works after hours</h3>
+          <p>Evening and weekend questions get an answer now, not a voicemail.</p>
+          <button class="try" type="button" data-ask="What should I do if I need help when you're closed?">Try it →</button>
+        </article>
+        <article class="card card--wide card--dark" data-reveal>
+          <div class="card__demo demo-lang" aria-hidden="true">
+            <span>¿Aceptan mi seguro?</span><span>Чи працюєте ви в суботу?</span><span>Czy mogę umówić wizytę?</span><span>Do you take walk-ins?</span>
+          </div>
+          <h3>Speaks your patients' language</h3>
+          <p>With Claude connected, Mira replies in whatever language the patient writes in — from the same English knowledge base.</p>
+          <span class="note">Available in live mode</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section section--tint" id="how">
+      <header class="section__head">
+        <p class="eyebrow" data-reveal>How it works</p>
+        <h2 data-reveal>Four steps between a question and an answer.</h2>
+        <p data-reveal>Send Mira a message and watch it move through the pipeline. The panel on the right shows what happened to your last message.</p>
+      </header>
+      <div class="how">
+        <ol class="pipe" id="pipe" data-reveal>
+          <li data-step="safety">
+            <span class="pipe__n">1</span>
+            <div><h3>Safety check</h3><p>Fixed rules run first. Emergency language never reaches the model — it gets an immediate, scripted response.</p></div>
+          </li>
+          <li data-step="intent">
+            <span class="pipe__n">2</span>
+            <div><h3>Understand the request</h3><p>Is this a question, a booking, a request for a person, or something a clinician has to answer?</p></div>
+          </li>
+          <li data-step="retrieve">
+            <span class="pipe__n">3</span>
+            <div><h3>Find the facts</h3><p>The clinic's knowledge base is searched for the passages that match. No match, no answer.</p></div>
+          </li>
+          <li data-step="answer">
+            <span class="pipe__n">4</span>
+            <div><h3>Answer, cite, or hand off</h3><p>Claude writes the reply from those passages only and names the source. If nothing fits, the front desk takes over.</p></div>
+          </li>
+        </ol>
+        <aside class="inspector" id="inspector" data-reveal aria-live="polite">
+          <header><span class="inspector__dot"></span>Under the hood<span class="inspector__sub">last message</span></header>
+          <div id="inspectorBody" class="inspector__body">
+            <p class="inspector__empty">Nothing yet. Ask Mira something and this panel will show how the answer was put together.</p>
+            <button class="btn btn--ghost" type="button" data-ask="Is there parking at the clinic?">Ask “Is there parking?”</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- KNOWLEDGE -->
+    <section class="section" id="knows">
+      <header class="section__head">
+        <p class="eyebrow" data-reveal>What Mira knows</p>
+        <h2 data-reveal>Everything it can say is on this page.</h2>
+        <p data-reveal>This is the whole knowledge base. Clinic staff edit it like a document; Mira picks up the changes straight away. Tap any line to ask about it.</p>
+      </header>
+      <div class="kb" data-reveal>
+        <div class="kb__tabs" id="kbTabs" role="tablist" aria-label="Knowledge base sections"></div>
+        <div class="kb__panel" id="kbPanel" role="tabpanel"></div>
+      </div>
+    </section>
+
+    <!-- FOR CLINICS -->
+    <section class="section" id="clinics">
+      <div class="cta" data-reveal>
+        <div class="cta__copy">
+          <p class="eyebrow">For clinics & practices</p>
+          <h2>Want a Mira for your clinic?</h2>
+          <p>Zenterra builds assistants like this on Claude, trained on your own content and embedded in your existing website. Fixed price, and every line of code reviewed by a senior engineer.</p>
+          <div class="cta__actions">
+            <a class="btn btn--light" href="https://zenterrait.com" target="_blank" rel="noopener">Talk to Zenterra</a>
+            <button class="btn btn--outline" type="button" data-ask="What services do you offer?">Keep testing Mira</button>
+          </div>
+        </div>
+        <dl class="cta__facts">
+          <div><dt>1–3 weeks</dt><dd>from your content to a live assistant</dd></div>
+          <div><dt>From $1,500</dt><dd>fixed price, agreed before we start</dd></div>
+          <div><dt>Your accounts</dt><dd>runs on your own Claude API key and hosting</dd></div>
+          <div><dt>Your rules</dt><dd>you decide what it answers and when it hands off</dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p><strong>Linden Clinic is fictional.</strong> This is a concept project: the clinic, its doctors, prices and phone numbers are invented, bookings are not sent anywhere, and nothing here is medical advice.</p>
+    <p>© 2026 · Designed & built by <a href="https://zenterrait.com" target="_blank" rel="noopener">Zenterra</a></p>
+  </footer>
+
+  <button class="fab" id="fab" type="button" aria-label="Open chat with Mira">
+    <span class="avatar" aria-hidden="true"><span></span></span>
+    <span class="fab__text">Ask Mira</span>
+  </button>
+
+  <a class="concept" href="https://zenterrait.com" target="_blank" rel="noopener">
+    <span class="concept__tag">Concept project</span>
+    <span>Designed & built by <b>Zenterra</b></span>
+  </a>
+
+  <script src="knowledge.js"></script>
+  <script src="engine.js"></script>
+  <script src="script.js" defer></script>
+</body>
+</html>

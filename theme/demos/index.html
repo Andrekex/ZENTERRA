@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Concept projects — Zenterra IT</title>
+  <meta name="description" content="Five concept projects by Zenterra IT: a coffee shop website, an AI assistant for a clinic, a SaaS landing page, AI invoice processing and a mobile assistant app. Live demos.">
+  <meta name="theme-color" content="#0c0c0d">
+  <link rel="stylesheet" href="fonts/fonts-a40a00ee1d.css">
+  <link rel="canonical" href="https://zenterrait.com/wp-content/themes/zenterra/demos/">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <style>
+    :root { --bg: #0c0c0d; --panel: #151517; --line: rgba(255,255,255,.1); --text: #f4f4f2; --muted: #9a9a96; --ease: cubic-bezier(.2,.7,.1,1); --pad: clamp(18px, 4vw, 56px); }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 400 17px/1.55 "Geist", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    h1, h2, p, ul { margin: 0; padding: 0; } ul { list-style: none; }
+    :focus-visible { outline: 2px solid #fff; outline-offset: 4px; border-radius: 6px; }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 0 var(--pad); }
+    header { display: flex; justify-content: space-between; align-items: center; padding-block: 24px; font-size: 15px; }
+    .brand { font-weight: 600; font-size: 18px; letter-spacing: -.02em; }
+    header a:last-child { color: var(--muted); transition: color .2s; } header a:last-child:hover { color: var(--text); }
+    .intro { padding-block: clamp(48px, 9vw, 120px) clamp(40px, 6vw, 80px); max-width: 860px; }
+    .tag { display: inline-block; padding: 4px 12px; border-radius: 99px; border: 1px solid var(--line); font-size: 13px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+    h1 { font-size: clamp(40px, 7vw, 84px); line-height: 1; font-weight: 600; letter-spacing: -.045em; margin-top: 22px; text-wrap: balance; }
+    .intro p { color: var(--muted); font-size: clamp(17px, 1.6vw, 20px); margin-top: 22px; max-width: 34em; }
+    .project { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 56px); align-items: center; padding: clamp(16px, 2.4vw, 28px); margin-bottom: 20px; border-radius: 28px; background: var(--panel); border: 1px solid var(--line); transition: border-color .4s, transform .6s var(--ease); opacity: 0; transform: translateY(30px); animation: in .9s var(--ease) forwards; animation-delay: calc(var(--i) * 120ms + 150ms); }
+    @keyframes in { to { opacity: 1; transform: none; } }
+    .project:hover { border-color: rgba(255,255,255,.28); }
+    .shot { display: block; border-radius: 16px; overflow: hidden; aspect-ratio: 16 / 10; background: #000; }
+    .shot img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+    .project:hover .shot img { transform: scale(1.035); }
+    .num { font-size: 13px; color: var(--muted); letter-spacing: .08em; }
+    h2 { font-size: clamp(26px, 3vw, 38px); line-height: 1.08; font-weight: 600; letter-spacing: -.035em; margin-top: 10px; }
+    .project p { color: var(--muted); margin-top: 12px; font-size: 16.5px; }
+    .project ul { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
+    .project li { padding: 4px 11px; border-radius: 99px; background: rgba(255,255,255,.06); font-size: 13.5px; color: #cfcfca; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin-top: 26px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 99px; background: var(--text); color: #0c0c0d; font-weight: 600; font-size: 15px; transition: transform .3s var(--ease); }
+    .btn:hover { transform: translateY(-2px); } .btn span { transition: transform .3s var(--ease); } .btn:hover span { transform: translateX(3px); }
+    .scope { font-size: 14px; color: var(--muted); }
+    footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-block: 40px 56px; color: var(--muted); font-size: 14.5px; }
+    footer a { color: var(--text); text-decoration: underline; text-underline-offset: 4px; }
+    @media (max-width: 860px) { .project { grid-template-columns: 1fr; } .info { padding: 4px 6px 10px; } }
+    @media (prefers-reduced-motion: reduce) { .project { animation: none; opacity: 1; transform: none; } * { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="https://zenterrait.com/">Zenterra IT</a>
+      <a href="https://zenterrait.com/">zenterrait.com</a>
+    </header>
+
+    <section class="intro">
+      <span class="tag">Concept projects</span>
+      <h1>Five builds that show how we work.</h1>
+      <p>These are concept projects: the brands are invented, the design and code are ours. Each one is a live demo you can click through.</p>
+    </section>
+
+    <main>
+      <article class="project" style="--i:0">
+        <a class="shot" href="kiln-coffee/" aria-label="Open the Kiln Coffee Roasters demo"><img src="thumbs/kiln-coffee.jpg" alt="Kiln Coffee Roasters website: large serif headline next to a photo of pour-over coffee" width="960" height="600"></a>
+        <div class="info">
+          <span class="num">01 · WEBSITE</span>
+          <h2>Kiln Coffee Roasters</h2>
+          <p>A website for a specialty coffee shop and bakery. Live opening status, a tabbed menu, a small bean shop and a scroll-driven photo gallery.</p>
+          <ul><li>Company website</li><li>Scroll animation</li><li>Responsive</li><li>No framework, fast</li></ul>
+          <div class="actions"><a class="btn" href="kiln-coffee/">Live demo <span>→</span></a><span class="scope">Similar scope: 1–2 weeks</span></div>
+        </div>
+      </article>
+
+      <article class="project" style="--i:1">
+        <a class="shot" href="linden-clinic/" aria-label="Open the Linden Clinic assistant demo"><img src="thumbs/linden-clinic.jpg" loading="lazy" alt="Linden Clinic page with the Mira chat assistant answering a question about dental cleaning prices" width="960" height="600"></a>
+        <div class="info">
+          <span class="num">02 · AI ASSISTANT</span>
+          <h2>Mira, for Linden Clinic</h2>
+          <p>An AI front-desk assistant. It answers from the clinic's own knowledge base with sources, books appointments, refuses medical advice and hands off to staff.</p>
+          <ul><li>Claude API</li><li>Knowledge-base answers</li><li>Booking flow</li><li>Safety guardrails</li></ul>
+          <div class="actions"><a class="btn" href="linden-clinic/">Live demo <span>→</span></a><span class="scope">Similar scope: 1–3 weeks</span></div>
+        </div>
+      </article>
+
+      <article class="project" style="--i:2">
+        <a class="shot" href="loopdesk/" aria-label="Open the Loopdesk demo"><img src="thumbs/loopdesk.jpg" loading="lazy" alt="Loopdesk landing page: dark hero with gradient headline above a product dashboard" width="960" height="600"></a>
+        <div class="info">
+          <span class="num">03 · LANDING PAGE</span>
+          <h2>Loopdesk</h2>
+          <p>A landing page for a SaaS startup. An animated product dashboard, feature bento, pricing with a monthly/yearly switch, and an FAQ.</p>
+          <ul><li>SaaS landing</li><li>Animated product UI</li><li>Pricing toggle</li><li>Dark theme</li></ul>
+          <div class="actions"><a class="btn" href="loopdesk/">Live demo <span>→</span></a><span class="scope">Similar scope: 3–5 days</span></div>
+        </div>
+      </article>
+      <article class="project" style="--i:3">
+        <a class="shot" href="ledgerline/" aria-label="Open the Ledgerline demo"><img src="thumbs/ledgerline.jpg" loading="lazy" alt="Ledgerline: an invoice next to the data read from it, with a failed check on one line" width="960" height="600"></a>
+        <div class="info">
+          <span class="num">04 · AI AUTOMATION</span>
+          <h2>Ledgerline</h2>
+          <p>Invoices and receipts in any language become structured data. AI reads the document, code checks every sum and date, and a person approves the result before export.</p>
+          <ul><li>Claude API</li><li>Structured outputs</li><li>Checks in code</li><li>CSV / JSON export</li></ul>
+          <div class="actions"><a class="btn" href="ledgerline/">Live demo <span>→</span></a><span class="scope">Similar scope: 2–4 weeks</span></div>
+        </div>
+      </article>
+
+      <article class="project" style="--i:4">
+        <a class="shot" href="mira/" aria-label="Open the Mira mobile demo"><img src="thumbs/mira.jpg" loading="lazy" alt="Mira mobile app on two phones: a vet practice home screen, and the chat answering a price question with its source" width="960" height="600"></a>
+        <div class="info">
+          <span class="num">05 · MOBILE APP</span>
+          <h2>Mira mobile</h2>
+          <p>An iOS and Android app for small businesses, here a vet practice and a travel agency. Bookings with reminders, and an AI chat that answers from the business's own knowledge base, in English and Ukrainian.</p>
+          <ul><li>React Native / Expo</li><li>AI chat with sources</li><li>Booking + reminders</li><li>Safety rules in code</li></ul>
+          <div class="actions"><a class="btn" href="mira/">Open the web version <span>→</span></a><span class="scope">Similar scope: 3–6 weeks</span></div>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      <span>© 2026 Zenterra IT. Concept projects — brands, people and figures shown in the demos are fictional.</span>
+      <a href="https://zenterrait.com/#contact">Start a project</a>
+    </footer>
+  </div>
+</body>
+</html>

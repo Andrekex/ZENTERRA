@@ -141,6 +141,7 @@ const REVEAL = [
   ['.principles h3', 'left'],
   ['.principle', 'tilt'],
   ['.service', ['left', 'up', 'right']],
+  ['.work-card', ['left', 'up', 'right']],
   ['.audiences h3', 'left'],
   ['.chips li', 'pop'],
   ['.stack h3', 'left'],

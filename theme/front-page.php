@@ -175,6 +175,56 @@ get_header();
   </div>
 </section>
 
+<!-- Work -->
+<?php $zt_demos = get_template_directory_uri() . '/demos/'; ?>
+<section class="section" id="work">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow"><?php esc_html_e( 'Concept projects', 'zenterra' ); ?></p>
+      <h2><?php esc_html_e( 'See how we build', 'zenterra' ); ?></h2>
+      <p class="section-lead"><?php esc_html_e( 'Five live demos you can click through. The brands are invented; the design and code are ours.', 'zenterra' ); ?></p>
+    </div>
+    <div class="work-grid snap-row">
+      <a class="card work-card" href="<?php echo esc_url( $zt_demos . 'kiln-coffee/' ); ?>" target="_blank" rel="noopener">
+        <img src="<?php echo esc_url( $zt_demos . 'thumbs/kiln-coffee.jpg' ); ?>" alt="" width="960" height="600" loading="lazy" decoding="async">
+        <span class="work-kind"><?php esc_html_e( 'Website', 'zenterra' ); ?></span>
+        <h3>Kiln Coffee Roasters</h3>
+        <p class="muted"><?php esc_html_e( 'A coffee shop and bakery site with live opening hours, a tabbed menu and a small bean shop.', 'zenterra' ); ?></p>
+        <span class="work-open"><?php esc_html_e( 'Open the demo', 'zenterra' ); ?> <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="card work-card" href="<?php echo esc_url( $zt_demos . 'linden-clinic/' ); ?>" target="_blank" rel="noopener">
+        <img src="<?php echo esc_url( $zt_demos . 'thumbs/linden-clinic.jpg' ); ?>" alt="" width="960" height="600" loading="lazy" decoding="async">
+        <span class="work-kind"><?php esc_html_e( 'AI assistant', 'zenterra' ); ?></span>
+        <h3><?php esc_html_e( 'Mira for Linden Clinic', 'zenterra' ); ?></h3>
+        <p class="muted"><?php esc_html_e( 'A front-desk assistant that answers from the clinic\'s own information, shows its sources, books visits and hands off to staff.', 'zenterra' ); ?></p>
+        <span class="work-open"><?php esc_html_e( 'Open the demo', 'zenterra' ); ?> <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="card work-card" href="<?php echo esc_url( $zt_demos . 'ledgerline/' ); ?>" target="_blank" rel="noopener">
+        <img src="<?php echo esc_url( $zt_demos . 'thumbs/ledgerline.jpg' ); ?>" alt="" width="960" height="600" loading="lazy" decoding="async">
+        <span class="work-kind"><?php esc_html_e( 'AI automation', 'zenterra' ); ?></span>
+        <h3>Ledgerline</h3>
+        <p class="muted"><?php esc_html_e( 'Invoices in any language become structured data. AI reads them, code checks every sum, a person approves.', 'zenterra' ); ?></p>
+        <span class="work-open"><?php esc_html_e( 'Open the demo', 'zenterra' ); ?> <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="card work-card" href="<?php echo esc_url( $zt_demos . 'mira/' ); ?>" target="_blank" rel="noopener">
+        <img src="<?php echo esc_url( $zt_demos . 'thumbs/mira.jpg' ); ?>" alt="" width="960" height="600" loading="lazy" decoding="async">
+        <span class="work-kind"><?php esc_html_e( 'Mobile app', 'zenterra' ); ?></span>
+        <h3><?php esc_html_e( 'Mira mobile', 'zenterra' ); ?></h3>
+        <p class="muted"><?php esc_html_e( 'An iOS and Android app for small businesses: bookings with reminders and an AI chat that answers from the business\'s knowledge base.', 'zenterra' ); ?></p>
+        <span class="work-open"><?php esc_html_e( 'Open the demo', 'zenterra' ); ?> <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="card work-card" href="<?php echo esc_url( $zt_demos . 'loopdesk/' ); ?>" target="_blank" rel="noopener">
+        <img src="<?php echo esc_url( $zt_demos . 'thumbs/loopdesk.jpg' ); ?>" alt="" width="960" height="600" loading="lazy" decoding="async">
+        <span class="work-kind"><?php esc_html_e( 'Landing page', 'zenterra' ); ?></span>
+        <h3>Loopdesk</h3>
+        <p class="muted"><?php esc_html_e( 'A SaaS landing page with an animated product dashboard, pricing switch and FAQ.', 'zenterra' ); ?></p>
+        <span class="work-open"><?php esc_html_e( 'Open the demo', 'zenterra' ); ?> <span aria-hidden="true">→</span></span>
+      </a>
+    </div>
+    <p class="work-all"><a href="<?php echo esc_url( $zt_demos ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'All concept projects, with typical timelines', 'zenterra' ); ?> <span aria-hidden="true">→</span></a></p>
+  </div>
+</section>
+
 <!-- Pricing -->
 <section class="section" id="pricing">
   <div class="container">

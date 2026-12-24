@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" font-family="Helvetica, Arial, sans-serif">
+<rect width="800" height="1000" fill="#ffffff"/>
+<rect x="0" y="0" width="800" height="10" fill="#b45309"/>
+<text x="48" y="80" font-size="24" font-weight="700" fill="#1f2328">Redline Freight Co.</text>
+<text x="48" y="106" font-size="13" font-weight="400" fill="#57606a">2200 W Fulton St, Chicago, IL 60612, USA</text>
+<text x="48" y="126" font-size="13" font-weight="400" fill="#57606a">EIN 00-0000000</text>
+<text x="752" y="80" font-size="28" font-weight="700" fill="#b45309" text-anchor="end">INVOICE</text>
+<text x="752" y="112" font-size="13" font-weight="400" fill="#1f2328" text-anchor="end">Invoice # RF-88213</text>
+<text x="752" y="132" font-size="13" font-weight="400" fill="#1f2328" text-anchor="end">Invoice date: Jan 12, 2027</text>
+<text x="752" y="152" font-size="13" font-weight="400" fill="#1f2328" text-anchor="end">Due date: Feb 11, 2027</text>
+<text x="48" y="200" font-size="12" font-weight="700" fill="#57606a">Bill to</text>
+<text x="48" y="222" font-size="15" font-weight="600" fill="#1f2328">Northgate Supply LLC</text>
+<rect x="48" y="370" width="704" height="34" fill="#b45309"/>
+<text x="60" y="392" font-size="13" font-weight="700" fill="#fff">Service</text>
+<text x="470" y="392" font-size="13" font-weight="700" fill="#fff" text-anchor="end">Qty</text>
+<text x="600" y="392" font-size="13" font-weight="700" fill="#fff" text-anchor="end">Rate</text>
+<text x="740" y="392" font-size="13" font-weight="700" fill="#fff" text-anchor="end">Amount</text>
+<rect x="48" y="410" width="704" height="32" fill="#f6f7f8"/>
+<text x="60" y="430" font-size="13" font-weight="400" fill="#1f2328">Pallet transport, Chicago to Denver</text>
+<text x="470" y="430" font-size="13" font-weight="400" fill="#1f2328" text-anchor="end">4</text>
+<text x="600" y="430" font-size="13" font-weight="400" fill="#1f2328" text-anchor="end">$312.50</text>
+<text x="740" y="430" font-size="13" font-weight="400" fill="#1f2328" text-anchor="end">$1,250.00</text>
+<text x="60" y="462" font-size="13" font-weight="400" fill="#1f2328">Liftgate service</text>
+<text x="470" y="462" font-size="13" font-weight="400" fill="#1f2328" text-anchor="end">4</text>
+<text x="600" y="462" font-size="13" font-weight="400" fill="#1f2328" text-anchor="end">$45.00</text>
+<text x="740" y="462" font-size="13" font-weight="400" fill="#1f2328" text-anchor="end">$180.00</text>
+<rect x="48" y="474" width="704" height="32" fill="#f6f7f8"/>
+<text x="60" y="494" font-size="13" font-weight="400" fill="#1f2328">Fuel surcharge</text>
+<text x="470" y="494" font-size="13" font-weight="400" fill="#1f2328" text-anchor="end">1</text>
+<text x="600" y="494" font-size="13" font-weight="400" fill="#1f2328" text-anchor="end">$96.40</text>
+<text x="740" y="494" font-size="13" font-weight="400" fill="#1f2328" text-anchor="end">$96.40</text>
+<text x="60" y="526" font-size="13" font-weight="400" fill="#1f2328">Warehouse storage (days)</text>
+<text x="470" y="526" font-size="13" font-weight="400" fill="#1f2328" text-anchor="end">3</text>
+<text x="600" y="526" font-size="13" font-weight="400" fill="#1f2328" text-anchor="end">$25.00</text>
+<text x="740" y="526" font-size="13" font-weight="400" fill="#1f2328" text-anchor="end">$85.00</text>
+<text x="600" y="586" font-size="13" font-weight="400" fill="#57606a" text-anchor="end">Subtotal</text>
+<text x="740" y="586" font-size="13" font-weight="400" fill="#1f2328" text-anchor="end">$1,611.40</text>
+<text x="600" y="612" font-size="13" font-weight="400" fill="#57606a" text-anchor="end">Sales tax (n/a)</text>
+<text x="740" y="612" font-size="13" font-weight="400" fill="#1f2328" text-anchor="end">$0.00</text>
+<line x1="440" y1="626" x2="752" y2="626" stroke="#d0d7de"/>
+<text x="600" y="648" font-size="15" font-weight="700" fill="#1f2328" text-anchor="end">TOTAL</text>
+<text x="740" y="648" font-size="15" font-weight="700" fill="#1f2328" text-anchor="end">$1,611.40</text>
+<text x="48" y="900" font-size="12" font-weight="400" fill="#57606a">Terms: Net 30. Please reference the invoice number with your payment.</text>
+<text x="48" y="960" font-size="11" font-weight="400" fill="#8c959f">Sample document for a Zenterra IT concept project. Fictional company.</text>
+</svg>

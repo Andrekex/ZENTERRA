@@ -24,6 +24,7 @@
 		<?php zenterra_logo(); ?>
 		<nav class="nav" id="nav" aria-label="<?php esc_attr_e( 'Main', 'zenterra' ); ?>">
 			<a href="<?php echo esc_url( zenterra_section_url( 'services' ) ); ?>"><?php esc_html_e( 'Services', 'zenterra' ); ?></a>
+			<a href="<?php echo esc_url( zenterra_section_url( 'work' ) ); ?>" class="nav-work"><?php esc_html_e( 'Work', 'zenterra' ); ?></a>
 			<a href="<?php echo esc_url( zenterra_section_url( 'pricing' ) ); ?>"><?php esc_html_e( 'Pricing', 'zenterra' ); ?></a>
 			<a href="<?php echo esc_url( zenterra_section_url( 'process' ) ); ?>"><?php esc_html_e( 'Process', 'zenterra' ); ?></a>
 			<a href="<?php echo esc_url( zenterra_section_url( 'agencies' ) ); ?>"><?php esc_html_e( 'For agencies', 'zenterra' ); ?></a>
