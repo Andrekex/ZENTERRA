@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="robots" content="noindex">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Northfield Homes — estate agency (concept project)</title>
-  <meta name="description" content="A concept estate-agency site: property search with filters, listing details and a mortgage calculator. Built by Zenterra IT.">
+  <title>Northfield Homes: search on a map, compare homes, real monthly cost (concept project)</title>
+  <meta name="description" content="A concept estate-agency site: homes to buy and rent on a map, side-by-side comparison, stamp duty and monthly cost, affordability, instant valuation and viewing slots. Built by Zenterra IT.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231e3a5f'/%3E%3Cpath d='M7 16l9-8 9 8v9H7z' fill='%23f2c14e'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../fonts/fonts-ee296c2214.css">
   <link rel="stylesheet" href="styles.css">
@@ -13,56 +13,133 @@
 <body>
   <header class="header">
     <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1e3a5f"/><path d="M7 16l9-8 9 8v9H7z" fill="#f2c14e"/></svg>Northfield Homes</a>
-    <nav aria-label="Main"><a href="#search">Buy</a><a href="#search">Rent</a><a href="#valuation">Sell</a></nav>
-    <a class="btn btn--sm" href="#valuation">Free valuation</a>
+    <nav aria-label="Main"><a href="#homes" data-mode="buy">Buy</a><a href="#homes" data-mode="rent">Rent</a><a href="#valuation">Sell</a><a href="#budget">Budget</a><a href="#areas">Areas</a><a href="#faq">FAQ</a></nav>
+    <a class="btn btn--sm btn--soft" href="#mine">My homes <span class="badge" id="mine-count">0</span></a>
   </header>
 
   <main id="top">
     <section class="hero">
-      <h1>Find a home you’ll want to stay in.</h1>
-      <p class="lead">Houses and flats across Riverside, Old Town and Hillcrest, with honest photos, floor areas and running costs on every listing.</p>
-      <form class="search" id="search-form" role="search">
-        <label class="sr" for="q">Area or street</label>
-        <input id="q" placeholder="Area or street, e.g. Riverside">
-        <label class="sr" for="type">Type</label>
-        <select id="type"><option value="">Any type</option><option value="House">House</option><option value="Flat">Flat</option></select>
-        <label class="sr" for="beds">Bedrooms</label>
-        <select id="beds"><option value="0">Any beds</option><option value="1">1+ beds</option><option value="2">2+ beds</option><option value="3">3+ beds</option><option value="4">4+ beds</option></select>
-        <button class="btn" type="submit">Search</button>
-      </form>
+      <div class="hero__text">
+        <h1>Find a home you’ll want to stay in.</h1>
+        <p class="lead">Houses and flats across Riverside, Old Town and Hillcrest, with floor plans and the real monthly cost on every listing.</p>
+        <form class="search" id="search-form" role="search">
+          <div class="seg" id="mode" role="group" aria-label="Buy or rent"></div>
+          <label class="sr" for="q">Area or street</label>
+          <input id="q" placeholder="Area or street, e.g. Riverside" list="places" autocomplete="off">
+          <datalist id="places"></datalist>
+          <button class="btn" type="submit">Search</button>
+        </form>
+      </div>
+      <svg class="skyline" viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true" id="skyline"></svg>
     </section>
 
-    <section class="section" id="search">
+    <section class="section" id="homes">
       <div class="bar">
-        <h2 id="result-title">All homes for sale</h2>
+        <h2 id="result-title" aria-live="polite">Homes for sale</h2>
         <div class="bar__tools">
-          <label for="max">Up to <b id="max-label">£900k</b></label>
-          <input type="range" id="max" min="150000" max="900000" step="25000" value="900000">
+          <div class="seg seg--sm" id="view" role="group" aria-label="View"></div>
           <label class="sr" for="sort">Sort</label>
-          <select id="sort"><option value="new">Newest</option><option value="low">Lowest price</option><option value="high">Highest price</option></select>
+          <select id="sort"><option value="new">Newest first</option><option value="low">Lowest price</option><option value="high">Highest price</option><option value="value">Best value per m²</option></select>
         </div>
       </div>
-      <ul class="listings" id="listings"></ul>
+      <div class="filters">
+        <div><label for="type">Type</label><select id="type"><option value="">House or flat</option><option value="House">House</option><option value="Flat">Flat</option></select></div>
+        <div><label for="beds">Bedrooms</label><select id="beds"><option value="0">Any</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select></div>
+        <div class="filters__price"><label for="max">Up to <b id="max-label"></b></label><input type="range" id="max"></div>
+        <div class="filters__chips" id="features" role="group" aria-label="Must have"></div>
+        <p class="filters__foot"><button type="button" class="link" id="reset">Clear filters</button><button type="button" class="link" id="share">Copy link to this search</button></p>
+      </div>
+      <div class="results" id="results">
+        <div class="map" id="map" hidden></div>
+        <ul class="listings" id="listings"></ul>
+      </div>
     </section>
 
-    <section class="section valuation" id="valuation">
+    <section class="section" id="budget">
+      <div class="panel budget">
+        <form id="budget-form">
+          <h2>What could I afford?</h2>
+          <p class="muted">A quick guide based on what lenders usually offer: up to 4.5 times your yearly income.</p>
+          <div class="fields">
+            <div><label for="a-income">Your income a year, £</label><input id="a-income" type="number" inputmode="numeric" min="0" step="1000" value="46000"></div>
+            <div><label for="a-second">Partner’s income, £</label><input id="a-second" type="number" inputmode="numeric" min="0" step="1000" value="0"></div>
+            <div><label for="a-deposit">Deposit saved, £</label><input id="a-deposit" type="number" inputmode="numeric" min="0" step="1000" value="45000"></div>
+            <div><label for="a-debt">Loans and cards a month, £</label><input id="a-debt" type="number" inputmode="numeric" min="0" step="10" value="120"></div>
+          </div>
+        </form>
+        <div class="budget__out" aria-live="polite">
+          <p>Homes up to about</p>
+          <p class="huge" id="a-max"></p>
+          <ul class="rows" id="a-rows"></ul>
+          <button class="btn btn--gold" type="button" id="a-show">Show me these homes</button>
+          <p class="small">An illustration, not financial advice.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="areas">
+      <h2>Three areas, honestly</h2>
+      <ul class="areas" id="area-list"></ul>
+    </section>
+
+    <section class="valuation" id="valuation">
       <div>
-        <h2>Thinking of selling?</h2>
-        <p class="lead">Tell us about your home and get a free, no-obligation valuation from a local agent within 24 hours.</p>
+        <h2>What is my home worth?</h2>
+        <p class="lead">Get a first estimate now, from the homes we have on sale in your area. An agent then visits and gives you a firm figure, free.</p>
+        <div class="estimate" aria-live="polite"><p>Likely asking price</p><p class="huge" id="v-range"></p><p class="small" id="v-note"></p></div>
       </div>
       <form id="val-form" class="val" novalidate>
-        <label for="v-postcode">Postcode</label><input id="v-postcode" placeholder="NF1 2AB" required>
-        <label for="v-email">Email</label><input id="v-email" type="email" placeholder="you@example.com" required>
-        <p class="error" id="v-error" role="alert"></p>
-        <button class="btn" type="submit">Request valuation</button>
+        <div><label for="v-area">Area</label><select id="v-area"></select></div>
+        <div><label for="v-type">Type</label><select id="v-type"><option>House</option><option>Flat</option></select></div>
+        <div class="val__wide"><label for="v-size">Floor area <b id="v-size-label"></b></label><input id="v-size" type="range" min="30" max="220" step="5" value="95"></div>
+        <div class="val__wide"><span class="lbl" id="v-cond-label">Condition</span><div class="seg" id="v-cond" role="group" aria-labelledby="v-cond-label"></div></div>
+        <div><label for="v-postcode">Postcode</label><input id="v-postcode" placeholder="NF1 2AB" autocomplete="postal-code" required></div>
+        <div><label for="v-email">Email</label><input id="v-email" type="email" placeholder="you@example.com" autocomplete="email" required></div>
+        <p class="error val__wide" id="v-error" role="alert"></p>
+        <button class="btn btn--gold val__wide" type="submit">Book a free agent visit</button>
       </form>
+    </section>
+
+    <section class="section" id="selling">
+      <h2>How selling with us works</h2>
+      <ol class="steps">
+        <li><b>1</b><h3>Visit and price</h3><p>An agent sees the home, shows you what similar ones sold for and agrees a price with you.</p></li>
+        <li><b>2</b><h3>Plan and photos</h3><p>We measure, draw the floor plan and take photos in daylight. You approve everything before it goes live.</p></li>
+        <li><b>3</b><h3>Viewings</h3><p>Buyers pick a slot online. You see who is coming, and their feedback the same evening.</p></li>
+        <li><b>4</b><h3>Offer to keys</h3><p>We check the buyer’s funds, then chase solicitors every week until completion.</p></li>
+      </ol>
+      <p class="fee">1.2% + VAT when it sells. Nothing if it doesn’t.</p>
+    </section>
+
+    <section class="section" id="mine">
+      <h2>My homes</h2>
+      <div class="mine" id="mine-box"></div>
+    </section>
+
+    <section class="section" id="faq">
+      <h2>Questions</h2>
+      <div class="faq">
+        <details><summary>What is included in the monthly cost?</summary><p>The mortgage or rent, council tax, a typical energy bill for the home’s EPC rating and any service charge. Move the sliders in a listing to match your own deposit and rate.</p></details>
+        <details><summary>Do I need a mortgage offer before a viewing?</summary><p>No. Sellers do ask for an agreement in principle before they accept an offer, so it helps to have one ready.</p></details>
+        <details><summary>What do I need to rent?</summary><p>Photo ID, proof of income of about 30 times the monthly rent over a year, and a landlord or employer reference. The deposit is five weeks’ rent.</p></details>
+        <details><summary>Can I bring my dog?</summary><p>Use the “Pets welcome” filter. For other rentals, ask us: many landlords say yes once they have met you.</p></details>
+        <details><summary>Where are my saved homes stored?</summary><p>In this browser only. Copy the link to your search to send it to someone else.</p></details>
+      </div>
+    </section>
+
+    <section class="section contact">
+      <div><h2>Talk to a person</h2><p class="muted">2 Example Square, Old Town, Northfield</p></div>
+      <p><a class="btn" href="tel:+441632960000">01632 960 000</a></p>
+      <p class="muted">Monday to Friday 9:00–18:00<br>Saturday 10:00–16:00</p>
     </section>
   </main>
 
+  <div class="tray" id="tray" hidden><span id="tray-text"></span><button class="btn btn--gold btn--sm" type="button" id="tray-open">Compare</button><button class="tray__x" type="button" id="tray-clear" aria-label="Clear comparison">×</button></div>
   <dialog class="modal" id="listing-dialog" aria-labelledby="d-title"></dialog>
+  <dialog class="modal modal--wide" id="compare-dialog" aria-labelledby="c-title"></dialog>
 
-  <footer class="footer">© 2026 Northfield Homes is a fictional agency. Properties, prices and areas are invented for this concept project.</footer>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <footer class="footer">© 2026 Northfield Homes is a fictional agency. Properties, prices, places and phone number are invented for this concept project.</footer>
+  <div class="toast" id="toast" popover="manual" role="status" aria-live="polite"></div>
   <a class="concept" href="https://zenterrait.com" target="_blank" rel="noopener"><span class="concept__tag">Concept project</span><span>Designed &amp; built by <b>Zenterra</b></span></a>
   <script src="script.js" defer></script>
 </body>

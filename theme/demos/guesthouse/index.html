@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="robots" content="noindex">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Смерекова хата — садиба в Карпатах (концепт-проєкт)</title>
-  <meta name="description" content="Концепт сайту садиби в Карпатах: номери, календар вільних дат, розрахунок вартості й заявка на бронювання. Розробка Zenterra IT.">
+  <title>Смерекова хата — садиба в Карпатах: вільні дати, доповнення, план відпочинку (концепт-проєкт)</title>
+  <meta name="description" content="Концепт сайту садиби в Карпатах: пошук вільних номерів, календар із цінами, чан і вечері до бронювання, план відпочинку, список речей і маршрут. Розробка Zenterra IT.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23234a3a'/%3E%3Cpath d='M16 5l8 13h-5l5 8H8l5-8H8z' fill='%23e9dcc3'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../fonts/fonts-5143f742fd.css">
   <link rel="stylesheet" href="styles.css">
@@ -13,36 +13,57 @@
 <body>
   <header class="hero" id="top">
     <svg class="hero__scene" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d9b5"/><stop offset="1" stop-color="#e9b98f"/></linearGradient></defs>
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient>
+        <radialGradient id="glow"><stop offset="0" stop-color="#ffce7a" stop-opacity=".75"/><stop offset="1" stop-color="#ffce7a" stop-opacity="0"/></radialGradient>
+      </defs>
       <rect width="1440" height="640" fill="url(#sky)"/>
-      <circle cx="1080" cy="210" r="70" fill="#fbecd3"/>
-      <path d="M0 380 L220 230 L380 330 L560 190 L760 340 L940 220 L1140 350 L1300 250 L1440 320 V640 H0Z" fill="#8a9a87"/>
-      <path d="M0 450 L160 340 L330 430 L520 300 L700 440 L880 330 L1080 450 L1260 350 L1440 430 V640 H0Z" fill="#4f6b5a"/>
-      <g fill="#234a3a" id="trees"></g>
-      <path d="M0 560 Q360 500 720 545 T1440 530 V640 H0Z" fill="#1b3a2e"/>
-      <g transform="translate(640 455)"><path d="M0 60 L70 10 L140 60Z" fill="#6b3f2a"/><rect x="14" y="58" width="112" height="56" fill="#a9744f"/><rect x="58" y="78" width="24" height="36" fill="#3b2518"/><rect x="26" y="72" width="20" height="18" fill="#ffd98a"/><rect x="94" y="72" width="20" height="18" fill="#ffd98a"/></g>
+      <g class="stars" id="stars" fill="#fff"></g>
+      <circle class="sun" cx="1080" cy="180" r="62"/>
+      <path class="h1" d="M0 380 L220 230 L380 330 L560 190 L760 340 L940 220 L1140 350 L1300 250 L1440 320 V640 H0Z"/>
+      <path class="cap" d="M560 190 L624 238 L596 232 L572 254 L548 228 L508 238Z M220 230 L276 265 L244 262 L222 280 L196 256 L170 264Z M940 220 L992 257 L962 250 L940 272 L918 248 L890 256Z M1300 250 L1360 280 L1326 276 L1302 292 L1282 274 L1256 280Z"/>
+      <path class="h2" d="M0 450 L160 340 L330 430 L520 300 L700 440 L880 330 L1080 450 L1260 350 L1440 430 V640 H0Z"/>
+      <g class="trees" id="trees"></g>
+      <path class="ground" d="M0 560 Q360 500 720 545 T1440 530 V640 H0Z"/>
+      <circle class="lamp" cx="1010" cy="545" r="170" fill="url(#glow)"/>
+      <g transform="translate(930 440) scale(1.15)">
+        <g class="smoke" fill="#fff"><circle cx="103" cy="4" r="7"/><circle cx="103" cy="4" r="9"/><circle cx="103" cy="4" r="11"/></g>
+        <rect x="96" y="8" width="14" height="30" fill="#5a3322"/><path d="M0 60 L70 10 L140 60Z" fill="#6b3f2a"/><path class="roofsnow" d="M-4 62 L70 8 L144 62 L128 58 L112 62 L94 52 L70 24 L44 52 L26 62 L12 57Z"/>
+        <rect x="14" y="58" width="112" height="56" fill="#a9744f"/><g stroke="#8d5e3f" stroke-width="1.5"><path d="M14 72h112M14 86h112M14 100h112"/></g>
+        <rect x="58" y="78" width="24" height="36" fill="#3b2518"/><rect class="win" x="26" y="72" width="20" height="18"/><rect class="win" x="94" y="72" width="20" height="18"/>
+        <g transform="translate(160 88)"><ellipse cx="24" cy="6" rx="24" ry="7" fill="#7fb4bd"/><path d="M0 6v14c0 9 48 9 48 0V6c0 9-48 9-48 0Z" fill="#7a4a30"/><g class="steam" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M14 -4q5-7 0-14"/><path d="M26 -6q5-7 0-14"/><path d="M37 -4q5-7 0-14"/></g></g>
+      </g>
     </svg>
+    <div class="snow" id="snow" aria-hidden="true"></div>
     <nav class="nav" aria-label="Меню">
       <a class="logo" href="#top">Смерекова хата</a>
-      <div><a href="#rooms">Номери</a><a href="#book">Бронювання</a><a href="#around">Поруч</a></div>
+      <div><a href="#rooms">Номери</a><a href="#book">Бронювання</a><a href="#plan">План відпочинку</a><a href="#road">Як доїхати</a><a href="#faq">Питання</a></div>
+      <button class="mode" id="mode" type="button" aria-pressed="false">Вечір</button>
     </nav>
     <div class="hero__text">
       <p class="eyebrow">Садиба в Карпатах · 900 м над рівнем моря</p>
-      <h1>Тиша, чани й ранкова кава з видом на гори</h1>
-      <a class="btn" href="#book">Перевірити вільні дати</a>
+      <h1>Тиша, чан і ранкова кава з видом на гори</h1>
     </div>
   </header>
 
   <main>
+    <form class="find" id="find" novalidate>
+      <div><label for="s-from">Заїзд</label><input id="s-from" type="date" required></div>
+      <div><label for="s-nights">Ночей</label><select id="s-nights"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>10</option></select></div>
+      <div><label for="s-guests">Гостей</label><select id="s-guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+      <button class="btn" type="submit">Знайти вільний номер</button>
+    </form>
+
     <section class="section" id="rooms">
-      <h2>Номери</h2>
+      <div class="head-row"><h2>Номери</h2><p class="muted" id="find-note" aria-live="polite">Вкажіть дати вище, і ми покажемо, що вільно та скільки коштує весь відпочинок.</p></div>
       <ul class="rooms" id="rooms-list"></ul>
+      <details class="compare"><summary>Порівняти номери</summary><div class="table-wrap" tabindex="0" role="region" aria-label="Порівняння номерів"><table id="compare"></table></div></details>
     </section>
 
     <section class="section book" id="book">
       <div>
         <h2>Бронювання</h2>
-        <p class="muted">Оберіть номер і дати заїзду та виїзду в календарі. Мінімум 2 ночі.</p>
+        <p class="muted">Оберіть заїзд і виїзд у календарі. Під датою ціна за ніч у тисячах гривень. Мінімум 2 ночі.</p>
         <div class="picker">
           <label for="room">Номер</label>
           <select id="room"></select>
@@ -52,38 +73,89 @@
         <div class="cal">
           <div class="cal__head">
             <button type="button" id="prev" aria-label="Попередній місяць">‹</button>
-            <b id="month-label"></b>
+            <b id="month-label" aria-live="polite"></b>
             <button type="button" id="next" aria-label="Наступний місяць">›</button>
           </div>
-          <div class="cal__grid" id="cal" role="grid" aria-label="Календар"></div>
+          <div class="cal__grid" id="cal" role="group" aria-label="Календар"></div>
           <p class="cal__legend"><span class="lg lg--free"></span>вільно <span class="lg lg--busy"></span>зайнято <span class="lg lg--pick"></span>ваші дати</p>
         </div>
+        <h3 class="extras-title">Додати до відпочинку</h3>
+        <ul class="extras" id="extras"></ul>
       </div>
-      <aside class="quote" aria-live="polite">
+      <aside class="quote">
         <h3>Ваше бронювання</h3>
-        <div id="quote"><p class="muted">Оберіть дату заїзду в календарі.</p></div>
+        <div id="quote" aria-live="polite"></div>
         <form id="book-form" novalidate>
           <label for="b-name">Ім’я</label><input id="b-name" autocomplete="name" required>
-          <label for="b-phone">Телефон</label><input id="b-phone" type="tel" placeholder="+380 67 123 45 67" required>
+          <label for="b-phone">Телефон</label><input id="b-phone" type="tel" autocomplete="tel" placeholder="+380 67 123 45 67" required>
           <p class="error" id="b-error" role="alert"></p>
-          <button class="btn btn--block" type="submit">Надіслати заявку</button>
-          <p class="muted small">Передоплата не потрібна: ми зателефонуємо, щоб підтвердити.</p>
+          <button class="btn btn--block" type="submit">Забронювати</button>
+          <p class="muted small">Передоплата не потрібна: ми зателефонуємо, щоб підтвердити. Скасування безкоштовне за 3 дні до заїзду.</p>
         </form>
+        <div id="mine"></div>
       </aside>
+    </section>
+
+    <section class="section" id="plan">
+      <h2>План відпочинку</h2>
+      <p class="muted intro">Скажіть, з ким і коли їдете, а ми складемо два дні й список речей.</p>
+      <div class="plan-tools">
+        <div class="seg" id="p-season" role="group" aria-label="Сезон"></div>
+        <div class="seg" id="p-mood" role="group" aria-label="Настрій"></div>
+      </div>
+      <div class="planner">
+        <div class="daysplan" id="days" aria-live="polite"></div>
+        <div class="pack">
+          <h3>Що взяти <span class="muted small" id="pack-count"></span></h3>
+          <ul id="pack"></ul>
+        </div>
+      </div>
     </section>
 
     <section class="section" id="around">
       <h2>Що поруч</h2>
       <ul class="around">
-        <li><b>15 хв</b>пішки до водоспаду</li>
+        <li><b>15 хв</b>пішки до водоспаду, стежка підійде й дітям</li>
         <li><b>4 км</b>до гірськолижного підйомника</li>
-        <li><b>2 чани</b>на подвір’ї, гріємо щовечора</li>
-        <li><b>Сніданки</b>з місцевих продуктів, включені</li>
+        <li><b>2 чани</b>на подвір’ї, гріємо щовечора дровами</li>
+        <li><b>Сніданок</b>включено: сир, яйця, мед і випічка від сусідів</li>
+        <li><b>Wi‑Fi і генератор</b>світло й інтернет є, навіть коли в селі їх немає</li>
+        <li><b>Парковка</b>на 6 авто, взимку чистимо дорогу до воріт</li>
       </ul>
+    </section>
+
+    <section class="section road" id="road">
+      <div>
+        <h2>Як доїхати</h2>
+        <div class="seg" id="from" role="group" aria-label="Звідки їдете"></div>
+        <ol class="route" id="route" aria-live="polite"></ol>
+      </div>
+      <div class="info">
+        <h3>Добре знати</h3>
+        <ul>
+          <li><span>Заїзд</span><b>з 14:00</b></li>
+          <li><span>Виїзд</span><b>до 11:00</b></li>
+          <li><span>Тиша</span><b>з 22:00 до 8:00</b></li>
+          <li><span>Діти до 6 років</span><b>безкоштовно</b></li>
+          <li><span>Оплата</span><b>карткою або готівкою</b></li>
+          <li><span>Телефон</span><b><a href="tel:+380340000000">+380 34 000 00 00</a></b></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <h2>Питання</h2>
+      <div class="faq">
+        <details><summary>Чи можна з собакою?</summary><p>Так, у будь-який номер. Додайте «З улюбленцем» до бронювання: приготуємо миску й підстилку. Двір огороджений.</p></details>
+        <details><summary>Як замовити чан?</summary><p>Додайте його до бронювання або скажіть нам до 14:00 того ж дня: вода гріється близько чотирьох годин. В окремій хатинці чан свій, і він входить у ціну.</p></details>
+        <details><summary>Чи доїде взимку звичайне авто?</summary><p>До села дорога чищена. Останні 600 метрів угору бувають слизькі, тож потрібна зимова гума. Якщо не ризикуєте, зустрінемо вас унизу.</p></details>
+        <details><summary>Чому ціни різні в різні дні?</summary><p>У п’ятницю й суботу ніч дорожча на 15%, на різдвяні свята на 40%, у липні й серпні на 15%. Від 5 ночей діє знижка 10%, від 7 ночей 15%.</p></details>
+        <details><summary>Що, якщо плани зміняться?</summary><p>За 3 дні до заїзду й раніше скасування безкоштовне прямо на цій сторінці. Пізніше зателефонуйте: спробуємо перенести дати.</p></details>
+      </div>
     </section>
   </main>
 
-  <footer class="footer">© 2026 «Смерекова хата» — вигадана садиба. Ціни та вільні дати створені для концепт-проєкту.</footer>
+  <footer class="footer">© 2026 «Смерекова хата» — вигадана садиба. Ціни, вільні дати й телефон створені для концепт-проєкту.</footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <a class="concept" href="https://zenterrait.com/uk/" target="_blank" rel="noopener"><span class="concept__tag">Концепт-проєкт</span><span>Дизайн і розробка <b>Zenterra</b></span></a>
   <script src="script.js" defer></script>

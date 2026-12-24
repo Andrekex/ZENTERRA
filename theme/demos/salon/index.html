@@ -4,18 +4,45 @@
   <meta charset="utf-8">
   <meta name="robots" content="noindex">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ліра — студія краси у Львові (концепт-проєкт)</title>
-  <meta name="description" content="Концепт сайту студії краси з онлайн-записом: послуги й ціни, майстри, вибір дня та часу. Розробка Zenterra IT.">
+  <title>Ліра — студія краси: візит із кількох послуг, підбір відтінку, сертифікати (концепт-проєкт)</title>
+  <meta name="description" content="Концепт сайту студії краси: прайс за довжиною волосся, примірка відтінку, запис на кілька послуг одним візитом, подарункові сертифікати. Розробка Zenterra IT.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23a8566b'/%3E%3Cpath d='M11 22V10M11 22h10' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../fonts/fonts-0c5480169f.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <!-- One drawing, used twice: colours come from CSS variables on the element that shows it. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="portrait" viewBox="0 0 400 480">
+      <path class="p-back p-long" d="M200 62C122 62 92 122 94 200c2 78-20 140-34 232 30 18 72 20 98 8l84 0c26 12 68 10 98-8-14-92-36-154-34-232 2-78-28-138-106-138Z"/>
+      <path class="p-back p-mid" d="M200 62C122 62 92 122 94 200c1 56-12 98-20 148 26 20 62 20 86 6l80 0c24 14 60 14 86-6-8-50-21-92-20-148 2-78-28-138-106-138Z"/>
+      <path class="p-back p-short" d="M200 62C122 62 90 122 92 196c1 34-4 60-8 86 22 22 52 22 72 8l88 0c20 14 50 14 72-8-4-26-9-52-8-86 2-74-30-134-108-134Z"/>
+      <path class="p-dress" d="M24 480c4-74 62-96 122-112 20 26 88 26 108 0 60 16 118 38 122 112Z"/>
+      <path class="p-skin2" d="M168 270h64v72c0 18-14 34-32 34s-32-16-32-34Z"/>
+      <path class="p-skin" d="M146 368c10-4 18-8 22-16 8 18 56 18 64 0 4 8 12 12 22 16-18 30-90 30-108 0Z"/>
+      <path class="p-skin" d="M136 188c0-56 28-86 64-86s64 30 64 86c0 62-30 112-64 112s-64-50-64-112Z"/>
+      <circle cx="158" cy="232" r="14" fill="#e58f8f" opacity=".28"/><circle cx="242" cy="232" r="14" fill="#e58f8f" opacity=".28"/>
+      <g fill="none" stroke="#4a3035" stroke-width="3" stroke-linecap="round">
+        <path d="M156 206c7 7 19 7 26 0M218 206c7 7 19 7 26 0"/>
+        <path d="M154 186c8-7 20-8 28-3M218 183c8-5 20-4 28 3" stroke-width="3.4" opacity=".75"/>
+        <path d="M200 212c-1 12-5 18-4 22 2 3 6 3 9 1" stroke-width="2.4" opacity=".5"/>
+      </g>
+      <path d="M182 258c6-6 13-6 18-2 5-4 12-4 18 2-5 11-12 15-18 15s-13-4-18-15Z" fill="#b8505f"/>
+      <path class="p-front" d="M124 214C112 128 148 80 204 78c58 0 88 50 74 136-8-34-22-60-46-78-28 28-76 36-108 78Z"/>
+      <path class="p-shine" d="M150 142c14-24 34-36 58-38M140 168c18-26 44-38 76-46M262 150c-6-16-14-28-26-36"/>
+      <circle cx="131" cy="246" r="5" fill="#e3b25a"/><circle cx="269" cy="246" r="5" fill="#e3b25a"/>
+    </symbol>
+  </svg>
+
   <header class="header">
     <a class="logo" href="#top">Ліра<span>студія краси</span></a>
     <nav aria-label="Меню">
       <a href="#services">Послуги</a>
+      <a href="#shade">Відтінок</a>
       <a href="#team">Майстри</a>
+      <a href="#booking">Запис</a>
+      <a href="#gift">Сертифікати</a>
+      <a href="#faq">Питання</a>
       <a href="#contacts">Контакти</a>
     </nav>
     <a class="btn btn--sm" href="#booking">Записатися</a>
@@ -24,24 +51,53 @@
   <main id="top">
     <section class="hero">
       <div class="hero__text">
-        <p class="eyebrow">Львів · щодня з 9:00 до 21:00</p>
+        <p class="eyebrow"><span class="dot" id="open-dot"></span><span id="open-now">Львів · щодня з 9:00 до 21:00</span></p>
         <h1>Час, який ви <em>присвячуєте собі</em></h1>
-        <p class="lead">Стрижки, фарбування, манікюр і догляд за обличчям. Запишіться онлайн за хвилину: оберіть послугу, майстра й зручний час.</p>
+        <p class="lead">Складіть візит із кількох послуг, а ми підберемо майстрів і порядок так, щоб ви не чекали між ними. Ціну й тривалість видно одразу.</p>
         <div class="hero__cta">
-          <a class="btn" href="#booking">Записатися онлайн</a>
-          <a class="btn btn--ghost" href="#services">Ціни на послуги</a>
+          <a class="btn" href="#services">Скласти візит</a>
+          <a class="btn btn--ghost" href="#shade">Приміряти відтінок</a>
         </div>
+        <ul class="facts">
+          <li><b id="next-free">Завтра</b><span>найближче вільне вікно</span></li>
+          <li><b>−10%</b><span>на візит із послуг різних категорій</span></li>
+        </ul>
       </div>
       <div class="hero__art" aria-hidden="true">
-        <span class="blob blob--a"></span><span class="blob blob--b"></span><span class="blob blob--c"></span>
-        <p class="hero__quote">«Краса — це коли вам добре у власному відображенні»</p>
+        <span class="blob blob--a"></span><span class="blob blob--b"></span>
+        <svg class="portrait" data-length="long" style="--hair:#8a4a32;--shine:#b9714f"><use href="#portrait"/></svg>
       </div>
     </section>
 
     <section class="section" id="services">
       <h2>Послуги та ціни</h2>
-      <div class="tabs" role="tablist" aria-label="Категорії послуг" id="tabs"></div>
-      <ul class="prices" id="prices" role="tabpanel"></ul>
+      <p class="muted intro">Натисніть «Додати», щоб скласти візит. Можна до чотирьох послуг за раз.</p>
+      <div class="price-tools">
+        <div class="tabs" role="group" aria-label="Категорії послуг" id="tabs"></div>
+        <div class="length" id="length-box">
+          <span id="length-label">Довжина волосся</span>
+          <div class="seg" id="length" role="group" aria-labelledby="length-label"></div>
+        </div>
+      </div>
+      <ul class="prices" id="prices"></ul>
+    </section>
+
+    <section class="section" id="shade">
+      <div class="shade">
+        <div class="shade__view">
+          <svg class="portrait" id="shade-portrait" role="img" aria-label="Портрет із вибраним відтінком волосся"><use href="#portrait"/></svg>
+        </div>
+        <div class="shade__side">
+          <h2>Приміряйте відтінок</h2>
+          <p class="muted">Оберіть бажаний колір і свій теперішній. Скажемо, скільки це триватиме, скільки коштує і чи потрібне освітлення.</p>
+          <p class="label" id="sw-label">Бажаний відтінок: <b id="shade-name"></b></p>
+          <div class="swatches" id="swatches" role="group" aria-labelledby="sw-label"></div>
+          <p class="label" id="base-label">Зараз волосся</p>
+          <div class="seg" id="base" role="group" aria-labelledby="base-label"></div>
+          <div class="verdict" id="verdict" aria-live="polite"></div>
+          <button class="btn" type="button" id="shade-add">Додати у візит</button>
+        </div>
+      </div>
     </section>
 
     <section class="section" id="team">
@@ -50,27 +106,25 @@
     </section>
 
     <section class="section booking" id="booking">
-      <div class="booking__intro">
-        <h2>Онлайн-запис</h2>
-        <p class="muted">Оберіть послугу, майстра, день і час. Адміністратор підтвердить запис дзвінком.</p>
+      <div class="booking__side">
+        <h2>Ваш візит</h2>
+        <div class="visit" id="visit" aria-live="polite"></div>
+        <div id="my-visits"></div>
       </div>
       <form class="booking__form" id="booking-form" novalidate>
-        <div class="step">
-          <label for="b-service"><b>1</b> Послуга</label>
-          <select id="b-service" required></select>
-        </div>
         <fieldset class="step">
-          <legend><b>2</b> Майстер</legend>
-          <div class="chips" id="b-masters"></div>
+          <legend><b>1</b> Майстри</legend>
+          <div class="prefs" id="b-masters"></div>
         </fieldset>
         <fieldset class="step">
-          <legend><b>3</b> День</legend>
+          <legend><b>2</b> День</legend>
           <div class="chips chips--days" id="b-days"></div>
         </fieldset>
         <fieldset class="step">
-          <legend><b>4</b> Час</legend>
-          <div class="chips" id="b-times"><p class="muted small">Спершу оберіть день.</p></div>
+          <legend><b>3</b> Початок</legend>
+          <div class="chips" id="b-times"></div>
         </fieldset>
+        <div id="b-plan" aria-live="polite"></div>
         <div class="step step--row">
           <div>
             <label for="b-name">Ім’я</label>
@@ -82,9 +136,46 @@
           </div>
         </div>
         <p class="error" id="b-error" role="alert"></p>
-        <div class="summary" id="b-summary" aria-live="polite"></div>
         <button class="btn btn--block" type="submit">Підтвердити запис</button>
+        <p class="muted small">Скасувати чи перенести можна безкоштовно за 3 години до початку.</p>
       </form>
+    </section>
+
+    <section class="section" id="gift">
+      <div class="gift">
+        <form class="gift__form" id="gift-form" novalidate>
+          <h2>Подарунковий сертифікат</h2>
+          <p class="label" id="g-sum">Сума</p>
+          <div class="chips" id="gift-sums" role="group" aria-labelledby="g-sum"></div>
+          <div class="step--row">
+            <div><label for="g-to">Для кого</label><input id="g-to" maxlength="24" placeholder="Напр., Оксані"></div>
+            <div><label for="g-from">Від кого</label><input id="g-from" maxlength="24" placeholder="Напр., від Юлі"></div>
+          </div>
+          <div><label for="g-text">Побажання</label><input id="g-text" maxlength="70" placeholder="Нехай цей день буде лише твоїм"></div>
+          <p class="label" id="g-style">Оформлення</p>
+          <div class="chips" id="gift-styles" role="group" aria-labelledby="g-style"></div>
+          <button class="btn" type="submit">Оформити сертифікат</button>
+        </form>
+        <div class="card" id="gift-card" data-style="rose" aria-live="polite">
+          <p class="card__brand">Ліра</p>
+          <p class="card__sum" id="c-sum"></p>
+          <p class="card__to" id="c-to"></p>
+          <p class="card__text" id="c-text"></p>
+          <p class="card__foot"><span id="c-code">Код зʼявиться після оформлення</span><span id="c-until"></span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <h2>Питання</h2>
+      <div class="faq">
+        <details><summary>Чи можна зробити кілька послуг за один візит?</summary><p>Так, до чотирьох. Сайт сам шукає час, коли потрібні майстри вільні один за одним, і показує порядок. Якщо послуги з різних категорій, діє знижка 10%.</p></details>
+        <details><summary>Чому ціна залежить від довжини волосся?</summary><p>На довге волосся йде більше фарби й часу. Оберіть довжину над прайсом, і ціни та тривалість перерахуються. Остаточну суму майстер підтверджує до початку роботи.</p></details>
+        <details><summary>Що, якщо я запізнюся?</summary><p>До 15 хвилин чекаємо. Якщо більше, можливо, доведеться скоротити візит або перенести останню послугу. Зателефонуйте, і ми щось придумаємо.</p></details>
+        <details><summary>Як підготуватися до фарбування?</summary><p>Не мийте голову в день візиту й не наносьте олійки. Якщо фарбувалися вдома, розкажіть майстру, чим і коли: від цього залежить результат.</p></details>
+        <details><summary>Чи стерильні інструменти?</summary><p>Манікюрні інструменти проходять три етапи обробки, а крафтовий пакет відкриваємо при вас. Пилки й бафи одноразові.</p></details>
+        <details><summary>Скільки діє сертифікат?</summary><p>Шість місяців. Його можна витратити частинами й на будь-які послуги.</p></details>
+      </div>
     </section>
 
     <section class="section contacts" id="contacts">
@@ -92,9 +183,9 @@
         <h2>Контакти</h2>
         <p>вул. Вигадана, 7, Львів</p>
         <p><a href="tel:+380320000000">+380 32 000 00 00</a></p>
-        <p class="muted">Пн–Сб 9:00–21:00 · Нд 10:00–18:00</p>
+        <ul class="hours" id="hours"></ul>
       </div>
-      <div class="map" aria-label="Схема проїзду (ілюстрація)">
+      <div class="map" role="img" aria-label="Схема проїзду (ілюстрація)">
         <span class="map__pin"></span>
       </div>
     </section>
@@ -102,6 +193,7 @@
 
   <footer class="footer">© 2026 «Ліра» — вигадана студія. Імена, ціни й адреса створені для концепт-проєкту.</footer>
 
+  <a class="bar" id="bar" href="#booking" hidden><span id="bar-text"></span><b>Обрати час →</b></a>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <a class="concept" href="https://zenterrait.com/uk/" target="_blank" rel="noopener"><span class="concept__tag">Концепт-проєкт</span><span>Дизайн і розробка <b>Zenterra</b></span></a>
   <script src="script.js" defer></script>

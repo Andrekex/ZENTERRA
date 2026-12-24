@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="robots" content="noindex">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pulse Studio — class timetable and booking (concept project)</title>
-  <meta name="description" content="A concept fitness-studio site: weekly class timetable with filters, spot booking and membership plans. Built by Zenterra IT.">
+  <title>Pulse Studio: pick your spot, plan your week, find the right plan (concept project)</title>
+  <meta name="description" content="A concept fitness-studio site: two-week timetable, booking an exact bike or mat, waitlist, a weekly goal, a class finder and a calculator for the cheapest membership. Built by Zenterra IT.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23d7ff3a'/%3E%3Cpath d='M4 17h6l3-7 5 13 3-6h7' stroke='%23101010' stroke-width='2.6' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../fonts/fonts-7c9bf02fe4.css">
   <link rel="stylesheet" href="styles.css">
@@ -13,43 +13,119 @@
 <body>
   <header class="header">
     <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 17h6l3-7 5 13 3-6h7" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linejoin="round"/></svg>PULSE</a>
-    <nav aria-label="Main"><a href="#timetable">Timetable</a><a href="#plans">Membership</a></nav>
-    <a class="btn btn--sm" href="#plans">First class free</a>
+    <nav aria-label="Main"><a href="#timetable">Timetable</a><a href="#week">My week</a><a href="#finder">Class finder</a><a href="#coaches">Coaches</a><a href="#plans">Membership</a><a href="#faq">FAQ</a></nav>
+    <a class="btn btn--sm" href="#trial">First class free</a>
   </header>
 
   <main id="top">
     <section class="hero">
       <h1><span>Sweat.</span><span>Breathe.</span><span class="hl">Repeat.</span></h1>
       <div class="hero__side">
-        <p class="lead">Small-group classes in a bright studio: strength, cycle, yoga and boxing. Book your spot in two taps; cancel up to 2 hours before.</p>
-        <ul class="stats"><li><b>42</b>classes a week</li><li><b>14</b>people max per class</li><li><b>6:30</b>first class every weekday</li></ul>
+        <svg class="beat" viewBox="0 0 400 90" aria-hidden="true"><path pathLength="100" d="M0 50H90l14-26 20 52 16-38 12 12h58l14-34 22 66 18-44 12 12h124"/></svg>
+        <p class="lead">Small-group classes in a bright studio: strength, cycle, yoga, boxing and HIIT. Choose your exact bike or mat, and cancel free up to 2 hours before.</p>
+        <ul class="stats"><li><b id="s-classes"></b>classes a week</li><li><b id="s-cap"></b>people max per class</li><li><b id="s-first"></b>first class on weekdays</li></ul>
+        <p class="nextup" id="nextup"></p>
       </div>
     </section>
 
-    <div class="ticker" aria-hidden="true"><div>STRENGTH · CYCLE · YOGA · BOXING · HIIT · MOBILITY · STRENGTH · CYCLE · YOGA · BOXING · HIIT · MOBILITY ·</div></div>
+    <div class="ticker" aria-hidden="true"><div>STRENGTH · CYCLE · YOGA · BOXING · HIIT · STRENGTH · CYCLE · YOGA · BOXING · HIIT · STRENGTH · CYCLE · YOGA · BOXING · HIIT · STRENGTH · CYCLE · YOGA · BOXING · HIIT ·&nbsp;</div></div>
 
     <section class="section" id="timetable">
       <div class="tt-head">
-        <h2>This week</h2>
-        <div class="filters" role="group" aria-label="Class type" id="filters"></div>
+        <h2>Timetable</h2>
+        <div class="tt-tools">
+          <div class="filters" role="group" aria-label="Class type" id="filters"></div>
+          <div class="selects">
+            <label class="sr" for="f-coach">Coach</label><select id="f-coach"></select>
+            <label class="sr" for="f-time">Time of day</label><select id="f-time"><option value="">Any time</option><option value="am">Before 12:00</option><option value="mid">12:00–17:00</option><option value="pm">After 17:00</option></select>
+          </div>
+        </div>
       </div>
-      <div class="days" role="tablist" aria-label="Day" id="days"></div>
-      <ul class="classes" id="classes" aria-live="polite"></ul>
-      <p class="muted small" id="my-count"></p>
+      <div class="days" role="group" aria-label="Day" id="days"></div>
+      <ul class="classes" id="classes"></ul>
+    </section>
+
+    <section class="section" id="week">
+      <h2>My week</h2>
+      <div class="week">
+        <div class="goal">
+          <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50"/><circle id="ring" cx="60" cy="60" r="50" pathLength="100"/></svg>
+          <p class="goal__num"><b id="g-done"></b><span id="g-of"></span></p>
+          <div class="goal__set"><span id="g-label">Weekly goal</span><button type="button" data-k="-1" aria-label="Lower the goal">−</button><button type="button" data-k="1" aria-label="Raise the goal">+</button></div>
+        </div>
+        <div class="mine"><p id="g-text" aria-live="polite"></p><ul id="mine"></ul></div>
+      </div>
+    </section>
+
+    <section class="section" id="finder">
+      <div class="finder">
+        <div>
+          <h2>Not sure where to start?</h2>
+          <p class="muted">Three answers, and we’ll pick a class for you.</p>
+          <div id="questions"></div>
+        </div>
+        <div class="match" id="match" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section" id="coaches">
+      <h2>Coaches</h2>
+      <ul class="coaches" id="coach-list"></ul>
     </section>
 
     <section class="section" id="plans">
       <h2>Membership</h2>
-      <ul class="plans">
-        <li class="plan"><h3>Drop-in</h3><p class="plan__price">£14<small>/class</small></p><p class="muted">Pay as you go. No commitment.</p><button class="btn btn--line" type="button" data-plan="Drop-in">Choose</button></li>
-        <li class="plan plan--hot"><span class="plan__tag">Most popular</span><h3>Unlimited</h3><p class="plan__price">£79<small>/month</small></p><p class="muted">Every class, every day. Pause any month.</p><button class="btn" type="button" data-plan="Unlimited">Choose</button></li>
-        <li class="plan"><h3>10-class pack</h3><p class="plan__price">£115</p><p class="muted">Use within 3 months. Share with a friend.</p><button class="btn btn--line" type="button" data-plan="10-class pack">Choose</button></li>
-      </ul>
+      <div class="planner">
+        <div class="planner__ask">
+          <label for="p-week">How often will you come?</label>
+          <p class="planner__num"><b id="p-num"></b><span id="p-unit"></span></p>
+          <input type="range" id="p-week" min="1" max="7" step="1" value="2">
+          <p class="muted" id="p-text" aria-live="polite"></p>
+        </div>
+        <ul class="costs" id="costs"></ul>
+      </div>
+      <ul class="plans" id="plan-list"></ul>
+      <div class="order" id="order" aria-live="polite" hidden></div>
+    </section>
+
+    <section class="section" id="trial">
+      <div class="trial">
+        <div>
+          <h2>First class free</h2>
+          <p>Come once, pay nothing. We’ll lend you gloves or cycling shoes, and the coach will know it’s your first time.</p>
+          <ul class="ticks"><li>Arrive 15 minutes early</li><li>Bring water and trainers</li><li>Showers, towels and lockers are free</li></ul>
+        </div>
+        <form id="trial-form" novalidate>
+          <label for="t-class">Class</label><select id="t-class"></select>
+          <label for="t-name">Name</label><input id="t-name" autocomplete="name" required>
+          <label for="t-email">Email</label><input id="t-email" type="email" autocomplete="email" required>
+          <label for="t-note">Injuries or anything the coach should know (optional)</label><input id="t-note" placeholder="Bad left knee">
+          <p class="error" id="t-error" role="alert"></p>
+          <button class="btn" type="submit">Save my free spot</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <h2>Questions</h2>
+      <div class="faq">
+        <details><summary>I haven’t trained in years. Is that all right?</summary><p>Yes. Every coach gives an easier and a harder version of each exercise. Start with yoga or cycle: you set your own pace there.</p></details>
+        <details><summary>What if I need to cancel?</summary><p>Free up to 2 hours before the class. After that the class counts as used, because someone on the waitlist could have had your spot.</p></details>
+        <details><summary>How does the waitlist work?</summary><p>If a spot frees up, the first person on the list gets it and a message. You can leave the list at any time.</p></details>
+        <details><summary>Can I pause my membership?</summary><p>Unlimited can be paused for any month, twice a year. A class pack doesn’t need pausing: it lasts three months.</p></details>
+        <details><summary>Is there parking?</summary><p>Twelve spaces behind the building, free after 17:00. Bikes can come inside.</p></details>
+      </div>
+    </section>
+
+    <section class="section where">
+      <div><h2>Find us</h2><p class="muted">14 Example Yard, by the old brewery</p></div>
+      <ul class="hours"><li><span>Monday to Friday</span><b>6:15–21:00</b></li><li><span>Saturday and Sunday</span><b>9:00–21:00</b></li><li><span>Phone</span><b><a href="tel:+441632960014">01632 960 014</a></b></li></ul>
     </section>
   </main>
 
-  <footer class="footer">© 2026 Pulse Studio is fictional. Classes, coaches and prices are invented for this concept project.</footer>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog class="modal" id="dialog" aria-labelledby="d-title"></dialog>
+  <footer class="footer">© 2026 Pulse Studio is fictional. Classes, coaches, prices and the address are invented for this concept project.</footer>
+  <div class="toast" id="toast" popover="manual" role="status" aria-live="polite"></div>
   <a class="concept" href="https://zenterrait.com" target="_blank" rel="noopener"><span class="concept__tag">Concept project</span><span>Designed &amp; built by <b>Zenterra</b></span></a>
   <script src="script.js" defer></script>
 </body>

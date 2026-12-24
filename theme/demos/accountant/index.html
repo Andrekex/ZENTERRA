@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="robots" content="noindex">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Clearbook — accounting for small businesses (concept project)</title>
-  <meta name="description" content="A concept accounting-firm site: services, an instant monthly fee calculator and a consultation form. Built by Zenterra IT.">
+  <title>Clearbook: your fee, your tax deadlines and your client area (concept project)</title>
+  <meta name="description" content="A concept accounting-firm site: an instant fee calculator, UK tax deadlines for your business, a tax set-aside calculator, a working client area and call booking. Built by Zenterra IT.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23145a4a'/%3E%3Cpath d='M9 17l5 5 9-11' stroke='white' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../fonts/fonts-26d2782180.css">
   <link rel="stylesheet" href="styles.css">
@@ -13,7 +13,7 @@
 <body>
   <header class="header">
     <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#145a4a"/><path d="M9 17l5 5 9-11" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>Clearbook</a>
-    <nav aria-label="Main"><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+    <nav aria-label="Main"><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#deadlines">Deadlines</a><a href="#tax">Tax to set aside</a><a href="#area">Client area</a><a href="#switch">Switching</a><a href="#faq">FAQ</a></nav>
     <a class="btn btn--sm" href="#contact">Book a free call</a>
   </header>
 
@@ -22,7 +22,7 @@
       <div>
         <h1>Bookkeeping and tax, <em>done before you think of it.</em></h1>
         <p class="lead">For sole traders and small companies. A named accountant, monthly books, VAT and year-end accounts, for one fixed monthly fee.</p>
-        <a class="btn" href="#pricing">See your price in 30 seconds</a>
+        <div class="cta"><a class="btn" href="#pricing">See your price in 30 seconds</a><a class="btn btn--line" href="#deadlines">Check my deadlines</a></div>
       </div>
       <div class="hero__card" aria-hidden="true">
         <p class="muted small">March overview</p>
@@ -61,6 +61,7 @@
           <input type="range" id="staff" min="0" max="25" step="1" value="0">
         </label>
         <label class="check"><input type="checkbox" id="vat" checked> VAT registered</label>
+        <div class="field"><span class="field__label">Add if you need it</span><div class="addons" id="addons"></div></div>
         <label class="check"><input type="checkbox" id="catchup"> I’m behind and need catch-up bookkeeping</label>
       </div>
       <aside class="quote" aria-live="polite">
@@ -72,28 +73,100 @@
       </aside>
     </section>
 
+    <section class="section" id="deadlines">
+      <h2>Your next tax deadlines</h2>
+      <p class="muted intro">Tell us how your business is set up. We’ll list what is due and when, for the UK.</p>
+      <div class="dl">
+        <form class="dl__form" id="dl-form">
+          <div><span class="field__label" id="dl-type-label">Business type</span><div class="seg" id="dl-type" role="group" aria-labelledby="dl-type-label"></div></div>
+          <div id="dl-year-box"><label class="field__label" for="dl-year">Company year ends in</label><select id="dl-year"></select></div>
+          <div><label class="field__label" for="dl-vat">VAT quarters</label><select id="dl-vat"><option value="">Not VAT registered</option><option value="0" selected>End of Mar, Jun, Sep, Dec</option><option value="1">End of Apr, Jul, Oct, Jan</option><option value="2">End of May, Aug, Nov, Feb</option></select></div>
+          <label class="check"><input type="checkbox" id="dl-paye"> I run payroll</label>
+          <label class="check" id="dl-mtd-box"><input type="checkbox" id="dl-mtd"> I’m in Making Tax Digital for Income Tax</label>
+        </form>
+        <div class="dl__out">
+          <ol class="dates" id="dates" aria-live="polite"></ol>
+          <button class="btn btn--line" type="button" id="dl-ics">Add all to my calendar</button>
+          <p class="muted small">Standard dates for a company with a 12-month year. Your first year can differ, and we check yours before we rely on them.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="tax">
+      <h2>How much should I set aside?</h2>
+      <div class="tax">
+        <div>
+          <p class="muted">For sole traders in England, Wales and Northern Ireland, with the 2026/27 rates and no other income.</p>
+          <label class="field"><span class="field__label">Profit this year <b id="t-profit-label"></b></span><input type="range" id="t-profit" min="5000" max="150000" step="1000" value="45000"></label>
+          <div class="split" id="t-split" aria-hidden="true"></div>
+          <ul class="lines lines--dark" id="t-lines"></ul>
+          <p class="tip" id="t-tip" aria-live="polite"></p>
+        </div>
+        <aside class="aside">
+          <p>Put away each month</p>
+          <p class="fee" id="t-month" aria-live="polite"></p>
+          <p class="small" id="t-share"></p>
+          <hr>
+          <label class="field__label" for="m-income">Sales and rent before costs, a year</label>
+          <div class="money"><span>£</span><input id="m-income" type="number" inputmode="numeric" min="0" step="1000" value="52000"></div>
+          <p class="small" id="m-out" aria-live="polite"></p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="area">
+      <h2>Look inside the client area</h2>
+      <p class="muted intro">This one works. Match the receipts, watch the VAT bill go down, then approve the return. Sample data.</p>
+      <div class="app">
+        <div class="app__bar"><b>Hart &amp; Finch Joinery Ltd</b><span id="app-left"></span></div>
+        <div class="app__tabs" id="app-tabs" role="group" aria-label="Client area"></div>
+        <div class="app__body" id="app-body"></div>
+      </div>
+    </section>
+
+    <section class="section" id="sectors">
+      <h2>We know your kind of business</h2>
+      <div class="sectors">
+        <div class="seg seg--col" id="sec-tabs" role="group" aria-label="Business"></div>
+        <div class="sector" id="sector" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section" id="switch">
+      <h2>Switching takes about two weeks</h2>
+      <p class="muted intro">If you start today, this is how it would go.</p>
+      <ol class="steps" id="steps"></ol>
+    </section>
+
     <section class="section" id="faq">
       <h2>Questions</h2>
       <div class="faq">
-        <details><summary>Can I switch from my current accountant?</summary><p>Yes. We contact them for your records and handle the handover; most switches take two weeks.</p></details>
+        <details><summary>Can I switch from my current accountant?</summary><p>Yes, at any point in the year. We write to them for your records and handle the handover, so you don’t need to have the awkward conversation.</p></details>
         <details><summary>Which software do you use?</summary><p>Whatever you already use. If you have nothing yet, we set up cloud bookkeeping and train you in one call.</p></details>
-        <details><summary>Is there a contract?</summary><p>Monthly, with one month’s notice. The price only changes if your business does.</p></details>
+        <details><summary>Is there a contract?</summary><p>Monthly, with one month’s notice. The price only changes if your business does, and we tell you before it does.</p></details>
+        <details><summary>I’m two years behind. Is it too late?</summary><p>No, and you’re not the first. We work out what is missing, file in the right order and ask for penalties to be reduced where there is a good reason.</p></details>
+        <details><summary>Should I become a limited company?</summary><p>It depends on your profit, how much you take out and whether you want the extra paperwork. We run your numbers both ways on the first call.</p></details>
+        <details><summary>Will I speak to the same person?</summary><p>Yes. You get one named accountant and one who covers for them on holiday. Both know your books.</p></details>
       </div>
     </section>
 
     <section class="section contact" id="contact">
-      <div><h2>Book a free 20-minute call</h2><p class="muted">We’ll look at your situation and confirm the price. No obligation.</p></div>
+      <div><h2>Book a free 20-minute call</h2><p class="muted">We’ll look at your situation and confirm the price. No obligation.</p>
+        <ul class="ticks"><li>Bring your last tax return, if you have it</li><li>You’ll talk to the accountant, not to sales</li><li>The price goes to you in writing the same day</li></ul></div>
       <form id="contact-form" novalidate>
+        <span class="lbl" id="c-day-label">Day</span><div class="chips" id="c-days" role="group" aria-labelledby="c-day-label"></div>
+        <span class="lbl" id="c-time-label">Time</span><div class="chips" id="c-times" role="group" aria-labelledby="c-time-label"></div>
         <label for="c-name">Name</label><input id="c-name" autocomplete="name" required>
         <label for="c-email">Email</label><input id="c-email" type="email" autocomplete="email" required>
         <label for="c-msg">Anything we should know?</label><textarea id="c-msg" rows="3"></textarea>
         <p class="error" id="c-error" role="alert"></p>
-        <button class="btn" type="submit">Request a call</button>
+        <button class="btn" type="submit" id="c-send">Book the call</button>
       </form>
+      <div class="done" id="c-done" tabindex="-1" hidden></div>
     </section>
   </main>
 
-  <footer class="footer">© 2026 Clearbook is a fictional firm. Services, prices and figures are invented for this concept project.</footer>
+  <footer class="footer">© 2026 Clearbook is a fictional firm. Its services, prices and clients are invented for this concept project. Tax dates and rates are general information, not advice.</footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <a class="concept" href="https://zenterrait.com" target="_blank" rel="noopener"><span class="concept__tag">Concept project</span><span>Designed &amp; built by <b>Zenterra</b></span></a>
   <script src="script.js" defer></script>

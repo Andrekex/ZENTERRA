@@ -386,7 +386,7 @@ return array(
 			array(
 				'type'  => 'demos',
 				'h2'    => 'Try it: Lira studio',
-				'lead'  => 'A concept site for an invented beauty studio, in Ukrainian. Book a service from start to finish; nothing is sent anywhere.',
+				'lead'  => 'A concept site for an invented beauty studio, in Ukrainian. Put several services into one visit, try on a hair colour and book from start to finish; nothing is sent anywhere.',
 				'items' => array( 'salon' ),
 			),
 			array(
