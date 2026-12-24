@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Loopdesk App — feedback inbox and roadmap (concept project)</title>
+  <meta name="description" content="A working concept of the Loopdesk product: sort customer feedback with AI, plan a roadmap and let customers vote. Built by Zenterra IT.">
+  <meta name="theme-color" content="#07070c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%237c5cff'/%3E%3Cpath d='M11 16a5 5 0 1 0 5-5h6' stroke='white' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../fonts/fonts-8e65648739.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Sign in -->
+  <section class="signin" id="signin" hidden>
+    <div class="signin__card">
+      <a class="logo" href="../loopdesk/" aria-label="Loopdesk product site">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#7c5cff"/><path d="M11 16a5 5 0 1 0 5-5h6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+        Loopdesk
+      </a>
+      <h1>Sign in to your workspace</h1>
+      <p class="muted">Every customer voice, one clear roadmap.</p>
+      <form id="signin-form" novalidate>
+        <label for="signin-email">Work email</label>
+        <input id="signin-email" type="email" autocomplete="email" placeholder="you@company.com" required>
+        <p class="field-error" id="signin-error" role="alert"></p>
+        <button class="btn btn--glow btn--block" type="submit">Email me a sign-in link</button>
+      </form>
+      <div class="divider"><span>or</span></div>
+      <button class="btn btn--ghost btn--block" id="demo-login" type="button">Explore the demo workspace</button>
+      <p class="signin__note">Concept project: no email is sent and nothing leaves your browser. Your changes are kept on this device only.</p>
+    </div>
+  </section>
+
+  <!-- App -->
+  <div class="app" id="app" hidden>
+    <aside class="sidebar">
+      <a class="logo" href="#/inbox" aria-label="Loopdesk inbox">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#7c5cff"/><path d="M11 16a5 5 0 1 0 5-5h6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+        <span>Loopdesk</span>
+      </a>
+      <div class="workspace">
+        <span class="workspace__mark" aria-hidden="true">B</span>
+        <span><b>Brightloom</b><small id="plan-label">Trial · 9 days left</small></span>
+      </div>
+      <nav class="tabs" aria-label="Main">
+        <a href="#/inbox" data-view="inbox"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 11h4l1.5 2.5h3L13 11h4M4.5 4h11L17 11v5H3v-5z"/></svg><span>Inbox</span><em class="count" id="unsorted-count"></em></a>
+        <a href="#/roadmap" data-view="roadmap"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h4v12H3zM8 4h4v8H8zM13 4h4v5h-4z"/></svg><span>Roadmap</span></a>
+        <a href="#/board" data-view="board"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3l2.2 4.5 5 .7-3.6 3.5.9 5L10 14.3l-4.5 2.4.9-5L2.8 8.2l5-.7z"/></svg><span>Public board</span></a>
+        <a href="#/insights" data-view="insights"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17V9M8 17V4M13 17v-6M18 17H2"/></svg><span>Insights</span></a>
+        <a href="#/billing" data-view="billing"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 5.5h15v9h-15zM2.5 8.5h15M5.5 12h3"/></svg><span>Plan</span></a>
+      </nav>
+      <div class="sidebar__foot">
+        <button class="link" id="reset-demo" type="button">Reset demo data</button>
+        <button class="link" id="sign-out" type="button">Sign out</button>
+      </div>
+    </aside>
+
+    <main class="main" id="main" tabindex="-1">
+      <!-- Inbox -->
+      <section class="view" data-view="inbox" hidden>
+        <header class="view__head">
+          <div>
+            <h1>Inbox</h1>
+            <p class="muted">Feedback from email, chat, calls and your widget, in one place.</p>
+          </div>
+          <div class="view__actions">
+            <button class="btn btn--ghost btn--sm" id="add-feedback" type="button">+ Add feedback</button>
+            <button class="btn btn--glow btn--sm" id="ai-sort" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l1.4 3.6 3.6 1.4-3.6 1.4L8 11.5 6.6 7.9 3 6.5l3.6-1.4zM12.5 10.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg> Sort with AI</button>
+          </div>
+        </header>
+
+        <div class="ai-panel" id="ai-panel" hidden aria-live="polite"></div>
+
+        <div class="inbox">
+          <div class="inbox__list">
+            <div class="filters">
+              <input type="search" id="search" placeholder="Search feedback" aria-label="Search feedback">
+              <div class="chips" role="group" aria-label="Filter">
+                <button type="button" class="chip is-on" data-filter="all">All</button>
+                <button type="button" class="chip" data-filter="unsorted">Unsorted</button>
+                <button type="button" class="chip" data-filter="email">Email</button>
+                <button type="button" class="chip" data-filter="chat">Chat</button>
+                <button type="button" class="chip" data-filter="call">Calls</button>
+                <button type="button" class="chip" data-filter="widget">Widget</button>
+              </div>
+            </div>
+            <ul class="feed" id="feed" aria-label="Feedback"></ul>
+          </div>
+          <div class="inbox__detail" id="detail" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- Roadmap -->
+      <section class="view" data-view="roadmap" hidden>
+        <header class="view__head">
+          <div>
+            <h1>Roadmap</h1>
+            <p class="muted">Drag cards between columns. Numbers show who asked and how much revenue is behind each idea.</p>
+          </div>
+          <div class="view__actions">
+            <label class="select-wrap">Sort by
+              <select id="roadmap-sort">
+                <option value="revenue">Revenue asking</option>
+                <option value="votes">Votes</option>
+              </select>
+            </label>
+          </div>
+        </header>
+        <div class="kanban" id="kanban"></div>
+      </section>
+
+      <!-- Public board -->
+      <section class="view" data-view="board" hidden>
+        <header class="view__head">
+          <div>
+            <h1>Public board</h1>
+            <p class="muted">This is what your customers see at feedback.brightloom.example. Vote as a customer would.</p>
+          </div>
+        </header>
+        <div class="board">
+          <form class="board__suggest card" id="suggest-form">
+            <h2>Suggest an idea</h2>
+            <label for="suggest-text" class="sr">Your idea</label>
+            <textarea id="suggest-text" rows="3" placeholder="What would make Brightloom better for you?" required></textarea>
+            <button class="btn btn--sm" type="submit">Send to the team</button>
+            <p class="muted small">It lands in the team's inbox, where AI sorts it.</p>
+          </form>
+          <ol class="board__list" id="board-list"></ol>
+        </div>
+      </section>
+
+      <!-- Insights -->
+      <section class="view" data-view="insights" hidden>
+        <header class="view__head">
+          <div>
+            <h1>Insights</h1>
+            <p class="muted">Last 30 days. Recalculated from your data as you work.</p>
+          </div>
+        </header>
+        <div class="kpis" id="kpis"></div>
+        <div class="charts">
+          <figure class="card chart">
+            <figcaption><h2>Feedback per week</h2></figcaption>
+            <div id="chart-weeks"></div>
+          </figure>
+          <figure class="card chart">
+            <figcaption><h2>Where it comes from</h2></figcaption>
+            <div id="chart-sources"></div>
+          </figure>
+          <figure class="card chart chart--wide">
+            <figcaption><h2>Ideas with the most revenue behind them</h2><p class="muted small">Monthly revenue of the customers who asked</p></figcaption>
+            <div id="chart-revenue"></div>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Billing -->
+      <section class="view" data-view="billing" hidden>
+        <header class="view__head">
+          <div>
+            <h1>Plan</h1>
+            <p class="muted" id="billing-lead">You're on a free trial of Team.</p>
+          </div>
+        </header>
+        <div class="plans" id="plans"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Dialogs -->
+  <dialog class="modal" id="feedback-dialog" aria-labelledby="feedback-dialog-title">
+    <form method="dialog" id="feedback-form">
+      <h2 id="feedback-dialog-title">Add feedback</h2>
+      <label for="fb-text">What did the customer say?</label>
+      <textarea id="fb-text" rows="4" required></textarea>
+      <div class="row">
+        <div>
+          <label for="fb-customer">Customer</label>
+          <input id="fb-customer" required placeholder="Name">
+        </div>
+        <div>
+          <label for="fb-company">Company</label>
+          <input id="fb-company" placeholder="Company">
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label for="fb-source">Source</label>
+          <select id="fb-source">
+            <option value="email">Email</option>
+            <option value="chat">Chat</option>
+            <option value="call">Call notes</option>
+            <option value="widget">Widget</option>
+          </select>
+        </div>
+        <div>
+          <label for="fb-mrr">Monthly revenue ($)</label>
+          <input id="fb-mrr" type="number" min="0" step="1" value="0">
+        </div>
+      </div>
+      <div class="modal__actions">
+        <button class="btn btn--ghost btn--sm" value="cancel" formnovalidate>Cancel</button>
+        <button class="btn btn--glow btn--sm" value="save">Add to inbox</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="checkout-dialog" aria-labelledby="checkout-title">
+    <form method="dialog">
+      <span class="badge-test">Test mode</span>
+      <h2 id="checkout-title">Upgrade to <span id="checkout-plan">Team</span></h2>
+      <p class="muted">In a real build this button opens a hosted checkout (for example Stripe) in test mode, and the plan changes when the payment provider confirms it.</p>
+      <p class="muted">This concept takes no card details and no money. Press the button to see what happens after a successful payment.</p>
+      <div class="modal__actions">
+        <button class="btn btn--ghost btn--sm" value="cancel">Cancel</button>
+        <button class="btn btn--glow btn--sm" value="pay">Simulate a successful payment</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <a class="concept" href="https://zenterrait.com" target="_blank" rel="noopener">
+    <span class="concept__tag">Concept project</span>
+    <span>Designed &amp; built by <b>Zenterra</b></span>
+  </a>
+
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

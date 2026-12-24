@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pebblework — handmade stoneware (concept shop)</title>
+  <meta name="description" content="A concept online shop for a small ceramics studio: filters, product pages, cart and checkout. Built by Zenterra IT.">
+  <meta name="theme-color" content="#f6f1ea">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23b5583a'/%3E%3Cellipse cx='16' cy='17' rx='8' ry='6.5' fill='%23f6f1ea'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../fonts/fonts-3113765b5f.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="header">
+    <a class="logo" href="#/" aria-label="Pebblework home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="16" fill="#b5583a"/><ellipse cx="16" cy="17" rx="8" ry="6.5" fill="#f6f1ea"/></svg>
+      Pebblework
+    </a>
+    <nav class="header__nav" aria-label="Main">
+      <a href="#/shop">Shop</a>
+      <a href="#/shop?c=mug">Mugs</a>
+      <a href="#/shop?c=bowl">Bowls</a>
+      <a href="#/shop?c=vase">Vases</a>
+      <a href="#/#story">Our studio</a>
+    </nav>
+    <div class="header__tools">
+      <label class="search">
+        <span class="sr">Search the shop</span>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13.5 13.5L17 17"/></svg>
+        <input type="search" id="search" placeholder="Search">
+      </label>
+      <a class="icon-btn" href="#/shop?saved=1" aria-label="Saved items" id="saved-link">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16.5s-6-3.6-6-8A3.5 3.5 0 0 1 10 6a3.5 3.5 0 0 1 6 2.5c0 4.4-6 8-6 8z"/></svg>
+        <em class="badge" id="saved-count"></em>
+      </a>
+      <button class="icon-btn" type="button" id="cart-open" aria-label="Open cart" aria-controls="cart">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6h12l-1 10H5zM7.5 6a2.5 2.5 0 0 1 5 0"/></svg>
+        <em class="badge" id="cart-count"></em>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- Home -->
+    <div class="view" data-view="home" hidden>
+      <section class="hero">
+        <div class="hero__text">
+          <p class="eyebrow">Small-batch stoneware · Porto</p>
+          <h1>Handmade pots for <em>everyday</em> tables.</h1>
+          <p class="lead">Thrown, trimmed and glazed by two people in a small studio by the river. Made to be used every day, not kept for best.</p>
+          <div class="hero__cta">
+            <a class="btn" href="#/shop">Shop the collection</a>
+            <a class="btn btn--line" href="#/p/harbour-mug">Our best seller</a>
+          </div>
+          <ul class="perks">
+            <li>Free delivery over €75</li>
+            <li>30-day returns</li>
+            <li>Dishwasher safe</li>
+          </ul>
+        </div>
+        <div class="hero__art" id="hero-art" aria-hidden="true"></div>
+      </section>
+
+      <section class="section">
+        <div class="section__head">
+          <h2>Shop by kind</h2>
+        </div>
+        <ul class="kinds" id="kinds"></ul>
+      </section>
+
+      <section class="section">
+        <div class="section__head">
+          <h2>New from the kiln</h2>
+          <a class="more" href="#/shop?sort=new">See everything new →</a>
+        </div>
+        <ul class="grid" id="new-grid"></ul>
+      </section>
+
+      <section class="section story" id="story">
+        <div class="story__art" id="story-art" aria-hidden="true"></div>
+        <div>
+          <p class="eyebrow">Our studio</p>
+          <h2>Every piece passes through our hands about forty times.</h2>
+          <p>We wedge the clay, throw it on the wheel, trim it the next day, fire it twice and glaze it in between. Small differences in colour and shape are the point, not a fault.</p>
+          <p>Firings happen every two weeks, so something you order today leaves the studio within three working days if it's in stock.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- Shop -->
+    <div class="view" data-view="shop" hidden>
+      <div class="shop">
+        <div class="shop__head">
+          <h1 id="shop-title">All pieces</h1>
+          <p class="muted" id="shop-count" aria-live="polite"></p>
+          <button class="btn btn--line btn--sm filters-toggle" type="button" id="filters-toggle" aria-expanded="false" aria-controls="filters">Filters</button>
+          <label class="sort">Sort
+            <select id="sort">
+              <option value="featured">Featured</option>
+              <option value="new">Newest</option>
+              <option value="price-asc">Price, low to high</option>
+              <option value="price-desc">Price, high to low</option>
+            </select>
+          </label>
+        </div>
+        <aside class="filters" id="filters" aria-label="Filters">
+          <fieldset>
+            <legend>Kind</legend>
+            <div id="filter-categories"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Glaze</legend>
+            <div class="swatches" id="filter-glazes"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Price</legend>
+            <label class="range-label" for="filter-price">Up to <b id="price-value">€70</b></label>
+            <input type="range" id="filter-price" min="20" max="70" step="2" value="70">
+          </fieldset>
+          <fieldset>
+            <legend class="sr">Availability</legend>
+            <label class="check"><input type="checkbox" id="filter-stock"> In stock only</label>
+            <label class="check"><input type="checkbox" id="filter-saved"> Saved only</label>
+          </fieldset>
+          <button class="link" type="button" id="filters-clear">Clear all filters</button>
+        </aside>
+        <ul class="grid shop__grid" id="shop-grid"></ul>
+      </div>
+    </div>
+
+    <!-- Product -->
+    <div class="view" data-view="product" hidden>
+      <div class="product" id="product"></div>
+      <section class="section">
+        <div class="section__head"><h2>Goes well with</h2></div>
+        <ul class="grid" id="related"></ul>
+      </section>
+    </div>
+
+    <!-- Checkout -->
+    <div class="view" data-view="checkout" hidden>
+      <div class="checkout" id="checkout"></div>
+    </div>
+
+    <!-- Thank you -->
+    <div class="view" data-view="thanks" hidden>
+      <div class="thanks" id="thanks"></div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div>
+      <a class="logo" href="#/">Pebblework</a>
+      <p class="muted">Rua do Rio 14, Porto · hello@pebblework.example</p>
+    </div>
+    <p class="muted small">© 2026 Pebblework is a fictional studio. Products, prices and the address are invented for this concept shop.</p>
+  </footer>
+
+  <!-- Cart drawer -->
+  <dialog class="cart" id="cart" aria-labelledby="cart-title">
+    <div class="cart__inner">
+      <header class="cart__head">
+        <h2 id="cart-title">Your cart</h2>
+        <button class="icon-btn" type="button" id="cart-close" aria-label="Close cart"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
+      </header>
+      <div class="cart__body" id="cart-body"></div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <a class="concept" href="https://zenterrait.com" target="_blank" rel="noopener">
+    <span class="concept__tag">Concept project</span>
+    <span>Designed &amp; built by <b>Zenterra</b></span>
+  </a>
+
+  <script src="products.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

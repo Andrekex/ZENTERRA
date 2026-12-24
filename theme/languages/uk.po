@@ -887,8 +887,20 @@ msgstr "Концепт-проєкти"
 msgid "See how we build"
 msgstr "Подивіться, як ми будуємо"
 
-msgid "Five live demos you can click through. The brands are invented; the design and code are ours."
-msgstr "П’ять живих демо, які можна відкрити й поклацати. Бренди вигадані, дизайн і код наші."
+msgid "Seven live demos you can click through. The brands are invented; the design and code are ours."
+msgstr "Сім живих демо, які можна відкрити й поклацати. Бренди вигадані, дизайн і код наші."
+
+msgid "Online shop"
+msgstr "Інтернет-магазин"
+
+msgid "A shop for a ceramics studio: filters, product pages with colour options, a cart with discount codes and a full checkout."
+msgstr "Магазин для керамічної студії: фільтри, сторінки товарів із вибором кольору, кошик із промокодами й повне оформлення замовлення."
+
+msgid "Web app / MVP"
+msgstr "Вебзастосунок / MVP"
+
+msgid "The working product behind the Loopdesk landing page: AI sorts customer feedback, a roadmap shows the revenue behind each idea, customers vote."
+msgstr "Робочий продукт за лендінгом Loopdesk: ШІ сортує відгуки клієнтів, дорожня карта показує, скільки доходу стоїть за кожною ідеєю, а клієнти голосують."
 
 msgid "Website"
 msgstr "Сайт"

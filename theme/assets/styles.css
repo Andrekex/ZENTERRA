@@ -419,7 +419,7 @@ main, .site-footer { position: relative; z-index: 1; }
 @media (min-width: 901px) and (max-width: 999px) { .nav .nav-work { display: none; } }
 .work-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.25rem; }
 .work-card { grid-column: span 2; display: flex; flex-direction: column; padding: 0; overflow: hidden; color: inherit; text-decoration: none; transition: border-color .3s ease, transform .3s ease; }
-.work-card:nth-child(-n+2) { grid-column: span 3; }
+.work-card:nth-child(-n+2), .work-card:nth-child(n+6) { grid-column: span 3; }
 .work-card img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; background: var(--border); border-bottom: 1px solid var(--border); }
 .work-kind { margin: 1.25rem 1.5rem 0; font: 600 .78rem/1 var(--font-body); text-transform: uppercase; letter-spacing: .08em; color: var(--accent); }
 .work-card h3 { margin: .55rem 1.5rem .4rem; }
@@ -431,7 +431,7 @@ main, .site-footer { position: relative; z-index: 1; }
 .work-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .work-all { margin: 1.75rem 0 0; }
 .work-all a { font-weight: 600; color: var(--accent); }
-@media (max-width: 1000px) { .work-grid { grid-template-columns: 1fr 1fr; } .work-card, .work-card:nth-child(-n+2) { grid-column: auto; } }
+@media (max-width: 1000px) { .work-grid { grid-template-columns: 1fr 1fr; } .work-card, .work-card:nth-child(-n+2), .work-card:nth-child(n+6) { grid-column: auto; } }
 @media (prefers-reduced-motion: reduce) { .work-card, .work-card:hover { transform: none; } }
 
 /* Principles */

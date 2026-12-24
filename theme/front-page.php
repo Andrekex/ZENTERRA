@@ -182,7 +182,7 @@ get_header();
     <div class="section-head">
       <p class="eyebrow"><?php esc_html_e( 'Concept projects', 'zenterra' ); ?></p>
       <h2><?php esc_html_e( 'See how we build', 'zenterra' ); ?></h2>
-      <p class="section-lead"><?php esc_html_e( 'Five live demos you can click through. The brands are invented; the design and code are ours.', 'zenterra' ); ?></p>
+      <p class="section-lead"><?php esc_html_e( 'Seven live demos you can click through. The brands are invented; the design and code are ours.', 'zenterra' ); ?></p>
     </div>
     <div class="work-grid snap-row">
       <a class="card work-card" href="<?php echo esc_url( $zt_demos . 'kiln-coffee/' ); ?>" target="_blank" rel="noopener">
@@ -211,6 +211,20 @@ get_header();
         <span class="work-kind"><?php esc_html_e( 'Mobile app', 'zenterra' ); ?></span>
         <h3><?php esc_html_e( 'Mira mobile', 'zenterra' ); ?></h3>
         <p class="muted"><?php esc_html_e( 'An iOS and Android app for small businesses: bookings with reminders and an AI chat that answers from the business\'s knowledge base.', 'zenterra' ); ?></p>
+        <span class="work-open"><?php esc_html_e( 'Open the demo', 'zenterra' ); ?> <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="card work-card" href="<?php echo esc_url( $zt_demos . 'pebblework-shop/' ); ?>" target="_blank" rel="noopener">
+        <img src="<?php echo esc_url( $zt_demos . 'thumbs/pebblework.jpg' ); ?>" alt="" width="960" height="600" loading="lazy" decoding="async">
+        <span class="work-kind"><?php esc_html_e( 'Online shop', 'zenterra' ); ?></span>
+        <h3>Pebblework</h3>
+        <p class="muted"><?php esc_html_e( 'A shop for a ceramics studio: filters, product pages with colour options, a cart with discount codes and a full checkout.', 'zenterra' ); ?></p>
+        <span class="work-open"><?php esc_html_e( 'Open the demo', 'zenterra' ); ?> <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="card work-card" href="<?php echo esc_url( $zt_demos . 'loopdesk-app/' ); ?>" target="_blank" rel="noopener">
+        <img src="<?php echo esc_url( $zt_demos . 'thumbs/loopdesk-app.jpg' ); ?>" alt="" width="960" height="600" loading="lazy" decoding="async">
+        <span class="work-kind"><?php esc_html_e( 'Web app / MVP', 'zenterra' ); ?></span>
+        <h3>Loopdesk App</h3>
+        <p class="muted"><?php esc_html_e( 'The working product behind the Loopdesk landing page: AI sorts customer feedback, a roadmap shows the revenue behind each idea, customers vote.', 'zenterra' ); ?></p>
         <span class="work-open"><?php esc_html_e( 'Open the demo', 'zenterra' ); ?> <span aria-hidden="true">→</span></span>
       </a>
       <a class="card work-card" href="<?php echo esc_url( $zt_demos . 'loopdesk/' ); ?>" target="_blank" rel="noopener">
