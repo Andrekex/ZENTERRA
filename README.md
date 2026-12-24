@@ -7,7 +7,7 @@ This repo holds only the theme. WordPress core, plugins, uploads and the databas
 ## Layout
 
 ```
-theme/                    → deployed to wp-content/themes/zenterra
+theme/                    → deployed to wp-content/themes/theme
   style.css               theme header (name, version)
   functions.php           setup, scripts and styles, meta tags
   header.php, footer.php  site header and footer
@@ -76,7 +76,7 @@ Every push to `main` runs these steps:
 1. GitHub Actions checks PHP syntax.
 2. It connects to Hostiq over SSH.
 3. It updates the repo copy in `~/repositories/ZENTERRA`.
-4. It runs `deploy.sh`, which swaps in `wp-content/themes/zenterra` in one step.
+4. It runs `deploy.sh`, which swaps in `wp-content/themes/theme` in one step.
 
 The page cache is purged when WP-CLI is available.
 
