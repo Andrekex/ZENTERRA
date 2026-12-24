@@ -299,7 +299,7 @@ get_header();
       </div>
       <div class="psi-measured">
         <p><strong><?php esc_html_e( 'This site, measured in December 2026:', 'zenterra' ); ?></strong> <span><?php esc_html_e( 'Performance', 'zenterra' ); ?> <b>99–100</b></span> <span><?php esc_html_e( 'Accessibility', 'zenterra' ); ?> <b>100</b></span> <span><?php esc_html_e( 'Best Practices', 'zenterra' ); ?> <b>100</b></span> <span>SEO <b>100</b></span></p>
-        <p><strong><?php esc_html_e( 'Our concept demos:', 'zenterra' ); ?></strong> <span><?php esc_html_e( 'Performance', 'zenterra' ); ?> <b>91–100</b></span></p>
+        <p><strong><?php esc_html_e( 'Our concept demos:', 'zenterra' ); ?></strong> <span><?php esc_html_e( 'Performance', 'zenterra' ); ?> <b>86–100</b></span></p>
       </div>
     </div>
     <p class="psi-note small muted"><?php esc_html_e( 'Lighthouse scores, mobile mode. Hosting and scripts added after launch, such as chat widgets or ad trackers, affect the score; if something you need will lower it, we say so before we start.', 'zenterra' ); ?></p>
