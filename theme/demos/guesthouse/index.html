@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Смерекова хата — садиба в Карпатах (концепт-проєкт)</title>
+  <meta name="description" content="Концепт сайту садиби в Карпатах: номери, календар вільних дат, розрахунок вартості й заявка на бронювання. Розробка Zenterra IT.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23234a3a'/%3E%3Cpath d='M16 5l8 13h-5l5 8H8l5-8H8z' fill='%23e9dcc3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../fonts/fonts-5143f742fd.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero" id="top">
+    <svg class="hero__scene" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d9b5"/><stop offset="1" stop-color="#e9b98f"/></linearGradient></defs>
+      <rect width="1440" height="640" fill="url(#sky)"/>
+      <circle cx="1080" cy="210" r="70" fill="#fbecd3"/>
+      <path d="M0 380 L220 230 L380 330 L560 190 L760 340 L940 220 L1140 350 L1300 250 L1440 320 V640 H0Z" fill="#8a9a87"/>
+      <path d="M0 450 L160 340 L330 430 L520 300 L700 440 L880 330 L1080 450 L1260 350 L1440 430 V640 H0Z" fill="#4f6b5a"/>
+      <g fill="#234a3a" id="trees"></g>
+      <path d="M0 560 Q360 500 720 545 T1440 530 V640 H0Z" fill="#1b3a2e"/>
+      <g transform="translate(640 455)"><path d="M0 60 L70 10 L140 60Z" fill="#6b3f2a"/><rect x="14" y="58" width="112" height="56" fill="#a9744f"/><rect x="58" y="78" width="24" height="36" fill="#3b2518"/><rect x="26" y="72" width="20" height="18" fill="#ffd98a"/><rect x="94" y="72" width="20" height="18" fill="#ffd98a"/></g>
+    </svg>
+    <nav class="nav" aria-label="Меню">
+      <a class="logo" href="#top">Смерекова хата</a>
+      <div><a href="#rooms">Номери</a><a href="#book">Бронювання</a><a href="#around">Поруч</a></div>
+    </nav>
+    <div class="hero__text">
+      <p class="eyebrow">Садиба в Карпатах · 900 м над рівнем моря</p>
+      <h1>Тиша, чани й ранкова кава з видом на гори</h1>
+      <a class="btn" href="#book">Перевірити вільні дати</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" id="rooms">
+      <h2>Номери</h2>
+      <ul class="rooms" id="rooms-list"></ul>
+    </section>
+
+    <section class="section book" id="book">
+      <div>
+        <h2>Бронювання</h2>
+        <p class="muted">Оберіть номер і дати заїзду та виїзду в календарі. Мінімум 2 ночі.</p>
+        <div class="picker">
+          <label for="room">Номер</label>
+          <select id="room"></select>
+          <label for="guests">Гостей</label>
+          <select id="guests"></select>
+        </div>
+        <div class="cal">
+          <div class="cal__head">
+            <button type="button" id="prev" aria-label="Попередній місяць">‹</button>
+            <b id="month-label"></b>
+            <button type="button" id="next" aria-label="Наступний місяць">›</button>
+          </div>
+          <div class="cal__grid" id="cal" role="grid" aria-label="Календар"></div>
+          <p class="cal__legend"><span class="lg lg--free"></span>вільно <span class="lg lg--busy"></span>зайнято <span class="lg lg--pick"></span>ваші дати</p>
+        </div>
+      </div>
+      <aside class="quote" aria-live="polite">
+        <h3>Ваше бронювання</h3>
+        <div id="quote"><p class="muted">Оберіть дату заїзду в календарі.</p></div>
+        <form id="book-form" novalidate>
+          <label for="b-name">Ім’я</label><input id="b-name" autocomplete="name" required>
+          <label for="b-phone">Телефон</label><input id="b-phone" type="tel" placeholder="+380 67 123 45 67" required>
+          <p class="error" id="b-error" role="alert"></p>
+          <button class="btn btn--block" type="submit">Надіслати заявку</button>
+          <p class="muted small">Передоплата не потрібна: ми зателефонуємо, щоб підтвердити.</p>
+        </form>
+      </aside>
+    </section>
+
+    <section class="section" id="around">
+      <h2>Що поруч</h2>
+      <ul class="around">
+        <li><b>15 хв</b>пішки до водоспаду</li>
+        <li><b>4 км</b>до гірськолижного підйомника</li>
+        <li><b>2 чани</b>на подвір’ї, гріємо щовечора</li>
+        <li><b>Сніданки</b>з місцевих продуктів, включені</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">© 2026 «Смерекова хата» — вигадана садиба. Ціни та вільні дати створені для концепт-проєкту.</footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <a class="concept" href="https://zenterrait.com/uk/" target="_blank" rel="noopener"><span class="concept__tag">Концепт-проєкт</span><span>Дизайн і розробка <b>Zenterra</b></span></a>
+  <script src="script.js" defer></script>
+</body>
+</html>

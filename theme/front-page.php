@@ -25,7 +25,7 @@ get_header();
   <div class="container hero-inner">
     <p class="eyebrow"><?php esc_html_e( 'AI-powered development studio', 'zenterra' ); ?></p>
     <h1><?php zenterra_hero_title(); ?></h1>
-    <p class="lead"><?php esc_html_e( 'We\'re professional developers with many years of experience behind us. AI makes us faster, but it\'s experience that solves your business problem. Fixed price, honest estimates, and every change reviewed by an experienced developer before it reaches you.', 'zenterra' ); ?></p>
+    <p class="lead"><?php esc_html_e( 'We\'re senior developers who use AI professionally: as a precise tool inside a proven engineering process, in secure business-grade workspaces. It takes the routine off our hands and leaves more time for architecture, testing and detail, so you get higher quality in less time. Fixed price and honest estimates.', 'zenterra' ); ?></p>
     <div class="hero-cta">
       <a href="#contact" class="btn btn-primary"><?php esc_html_e( 'Get a proposal in 48 hours', 'zenterra' ); ?></a>
       <a href="<?php echo esc_url( ZENTERRA_CALENDLY ); ?>" class="btn btn-ghost" target="_blank" rel="noopener"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><?php esc_html_e( 'Book a free 30-min call', 'zenterra' ); ?></a>
@@ -33,8 +33,8 @@ get_header();
     <dl class="stats">
       <div><dt><?php esc_html_e( '1–2 weeks', 'zenterra' ); ?></dt><dd><?php esc_html_e( 'for a typical company website', 'zenterra' ); ?></dd></div>
       <div><dt><?php esc_html_e( 'Fixed price', 'zenterra' ); ?></dt><dd><?php esc_html_e( 'agreed before work starts', 'zenterra' ); ?></dd></div>
-      <div><dt><?php esc_html_e( 'Real experience', 'zenterra' ); ?></dt><dd><?php esc_html_e( 'professional developers, not prompt operators', 'zenterra' ); ?></dd></div>
-      <div><dt><?php esc_html_e( '100% reviewed', 'zenterra' ); ?></dt><dd><?php esc_html_e( 'every pull request, by a human', 'zenterra' ); ?></dd></div>
+      <div><dt><?php esc_html_e( 'Senior developers', 'zenterra' ); ?></dt><dd><?php esc_html_e( 'with many years of commercial experience', 'zenterra' ); ?></dd></div>
+      <div><dt><?php esc_html_e( 'Secure AI', 'zenterra' ); ?></dt><dd><?php esc_html_e( 'business-grade tools, no training on your data', 'zenterra' ); ?></dd></div>
     </dl>
   </div>
 
@@ -54,7 +54,7 @@ get_header();
     <div class="section-head">
       <p class="eyebrow"><?php esc_html_e( 'Why Zenterra', 'zenterra' ); ?></p>
       <h2><?php esc_html_e( 'Agency-grade quality at a freelancer\'s pace', 'zenterra' ); ?></h2>
-      <p class="section-lead"><?php esc_html_e( 'Big agencies are reliable but slow and expensive. Solo freelancers are cheaper but unpredictable. We sit in between: a small team of experienced developers who use AI for speed, with a team lead who answers for quality.', 'zenterra' ); ?></p>
+      <p class="section-lead"><?php esc_html_e( 'Big agencies are reliable but slow and expensive. Solo freelancers are cheaper but unpredictable. We sit in between: a small team of senior developers who use AI professionally to work faster and more thoroughly, with a team lead who answers for quality.', 'zenterra' ); ?></p>
     </div>
     <div class="table-wrap">
       <table class="compare">
@@ -64,8 +64,8 @@ get_header();
         <tbody>
           <tr><th scope="row"><?php esc_html_e( 'Website price', 'zenterra' ); ?></th><td data-label="<?php esc_attr_e( 'Typical agency', 'zenterra' ); ?>"><?php esc_html_e( 'from $1,500–3,500', 'zenterra' ); ?></td><td data-label="<?php esc_attr_e( 'Freelancer', 'zenterra' ); ?>"><?php esc_html_e( 'cheaper', 'zenterra' ); ?></td><td class="hl" data-label="Zenterra"><?php esc_html_e( '$1,300–3,500, fixed', 'zenterra' ); ?></td></tr>
           <tr><th scope="row"><?php esc_html_e( 'Timeline', 'zenterra' ); ?></th><td data-label="<?php esc_attr_e( 'Typical agency', 'zenterra' ); ?>"><?php esc_html_e( 'weeks', 'zenterra' ); ?></td><td data-label="<?php esc_attr_e( 'Freelancer', 'zenterra' ); ?>"><?php esc_html_e( 'unpredictable', 'zenterra' ); ?></td><td class="hl" data-label="Zenterra"><?php esc_html_e( '1–2 weeks for a typical site', 'zenterra' ); ?></td></tr>
-          <tr><th scope="row"><?php esc_html_e( 'Team', 'zenterra' ); ?></th><td data-label="<?php esc_attr_e( 'Typical agency', 'zenterra' ); ?>"><?php esc_html_e( 'seniors + account manager', 'zenterra' ); ?></td><td data-label="<?php esc_attr_e( 'Freelancer', 'zenterra' ); ?>"><?php esc_html_e( 'one person', 'zenterra' ); ?></td><td class="hl" data-label="Zenterra"><?php esc_html_e( 'experienced developers, accelerated by AI', 'zenterra' ); ?></td></tr>
-          <tr><th scope="row"><?php esc_html_e( 'Quality control', 'zenterra' ); ?></th><td data-label="<?php esc_attr_e( 'Typical agency', 'zenterra' ); ?>"><?php esc_html_e( 'senior review', 'zenterra' ); ?></td><td data-label="<?php esc_attr_e( 'Freelancer', 'zenterra' ); ?>"><?php esc_html_e( 'none', 'zenterra' ); ?></td><td class="hl" data-label="Zenterra"><?php esc_html_e( 'every PR reviewed + launch checklist', 'zenterra' ); ?></td></tr>
+          <tr><th scope="row"><?php esc_html_e( 'Team', 'zenterra' ); ?></th><td data-label="<?php esc_attr_e( 'Typical agency', 'zenterra' ); ?>"><?php esc_html_e( 'seniors + account manager', 'zenterra' ); ?></td><td data-label="<?php esc_attr_e( 'Freelancer', 'zenterra' ); ?>"><?php esc_html_e( 'one person', 'zenterra' ); ?></td><td class="hl" data-label="Zenterra"><?php esc_html_e( 'senior developers, powered by AI', 'zenterra' ); ?></td></tr>
+          <tr><th scope="row"><?php esc_html_e( 'Quality control', 'zenterra' ); ?></th><td data-label="<?php esc_attr_e( 'Typical agency', 'zenterra' ); ?>"><?php esc_html_e( 'senior review', 'zenterra' ); ?></td><td data-label="<?php esc_attr_e( 'Freelancer', 'zenterra' ); ?>"><?php esc_html_e( 'none', 'zenterra' ); ?></td><td class="hl" data-label="Zenterra"><?php esc_html_e( 'senior code review + launch checklist', 'zenterra' ); ?></td></tr>
         </tbody>
       </table>
     </div>
@@ -79,7 +79,7 @@ get_header();
         <div class="card principle">
           <span class="principle-n">01</span>
           <h4><?php esc_html_e( 'Experience first, AI second', 'zenterra' ); ?></h4>
-          <p><?php esc_html_e( 'AI is a tool in experienced hands. We were building and shipping software long before AI coding assistants existed, and we know where they help and where they fail.', 'zenterra' ); ?></p>
+          <p><?php esc_html_e( 'AI is a professional tool in senior hands. We were shipping software long before AI assistants existed, so we know where they speed things up, where they don\'t, and how to use them safely.', 'zenterra' ); ?></p>
         </div>
         <div class="card principle">
           <span class="principle-n">02</span>
@@ -182,7 +182,7 @@ get_header();
     <div class="section-head">
       <p class="eyebrow"><?php esc_html_e( 'Concept projects', 'zenterra' ); ?></p>
       <h2><?php esc_html_e( 'See how we build', 'zenterra' ); ?></h2>
-      <p class="section-lead"><?php esc_html_e( 'Seven live demos you can click through. The brands are invented; the design and code are ours.', 'zenterra' ); ?></p>
+      <p class="section-lead"><?php esc_html_e( 'Seven featured demos you can click through, and six quick one-page sites in the full list. The brands are invented; the design and code are ours.', 'zenterra' ); ?></p>
     </div>
     <div class="work-grid snap-row">
       <a class="card work-card" href="<?php echo esc_url( $zt_demos . 'kiln-coffee/' ); ?>" target="_blank" rel="noopener">
@@ -235,7 +235,74 @@ get_header();
         <span class="work-open"><?php esc_html_e( 'Open the demo', 'zenterra' ); ?> <span aria-hidden="true">→</span></span>
       </a>
     </div>
-    <p class="work-all"><a href="<?php echo esc_url( $zt_demos ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'All concept projects, with typical timelines', 'zenterra' ); ?> <span aria-hidden="true">→</span></a></p>
+    <p class="work-all"><a href="<?php echo esc_url( $zt_demos ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'All 13 concept projects, with typical timelines', 'zenterra' ); ?> <span aria-hidden="true">→</span></a></p>
+
+    <div class="build-all">
+      <div class="build-all-copy">
+        <h3><?php esc_html_e( 'Beyond the demos, we build', 'zenterra' ); ?></h3>
+        <p class="muted"><?php esc_html_e( 'Not on the list? Tell us what you need, and we\'ll say honestly whether we\'re the right team.', 'zenterra' ); ?></p>
+        <a href="#contact" class="btn btn-ghost"><?php esc_html_e( 'Describe your project', 'zenterra' ); ?></a>
+      </div>
+      <ul class="chips build-chips">
+        <li><?php esc_html_e( 'WordPress websites', 'zenterra' ); ?></li>
+        <li><?php esc_html_e( 'WooCommerce stores', 'zenterra' ); ?></li>
+        <li><?php esc_html_e( 'Landing pages', 'zenterra' ); ?></li>
+        <li><?php esc_html_e( 'Company websites', 'zenterra' ); ?></li>
+        <li><?php esc_html_e( 'Next.js and React web apps', 'zenterra' ); ?></li>
+        <li><?php esc_html_e( 'SaaS products and MVPs', 'zenterra' ); ?></li>
+        <li><?php esc_html_e( 'iOS and Android apps', 'zenterra' ); ?></li>
+        <li><?php esc_html_e( 'AI chatbots and assistants', 'zenterra' ); ?></li>
+        <li><?php esc_html_e( 'AI automation and integrations', 'zenterra' ); ?></li>
+        <li><?php esc_html_e( 'Custom WordPress plugins', 'zenterra' ); ?></li>
+        <li><?php esc_html_e( 'Backends and APIs', 'zenterra' ); ?></li>
+        <li><?php esc_html_e( 'Redesigns and migrations', 'zenterra' ); ?></li>
+        <li><?php esc_html_e( 'Website support', 'zenterra' ); ?></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Speed -->
+<section class="section section-alt" id="speed">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow"><?php esc_html_e( 'Speed & quality', 'zenterra' ); ?></p>
+      <h2><?php esc_html_e( 'Fast sites, measured before launch', 'zenterra' ); ?></h2>
+      <p class="section-lead"><?php esc_html_e( 'We test every site with Google Lighthouse, the engine behind PageSpeed Insights, in mobile mode, where high scores are hardest to earn. These are the scores we aim for at launch, by type of project.', 'zenterra' ); ?></p>
+    </div>
+    <div class="card psi">
+      <div class="psi-head">
+        <div class="tabs psi-tabs" role="tablist" aria-label="<?php esc_attr_e( 'Type of project', 'zenterra' ); ?>">
+          <button role="tab" id="psi-tab-landing" aria-selected="true" aria-controls="psi-panel" type="button" data-scores="95,95,100,100"><?php esc_html_e( 'Landing page', 'zenterra' ); ?></button>
+          <button role="tab" id="psi-tab-company" aria-selected="false" aria-controls="psi-panel" type="button" tabindex="-1" data-scores="90,95,95,100"><?php esc_html_e( 'Company website', 'zenterra' ); ?></button>
+          <button role="tab" id="psi-tab-app" aria-selected="false" aria-controls="psi-panel" type="button" tabindex="-1" data-scores="85,90,95,95"><?php esc_html_e( 'Online store or web app', 'zenterra' ); ?></button>
+        </div>
+        <span class="psi-target"><?php esc_html_e( 'Our launch target', 'zenterra' ); ?></span>
+      </div>
+      <div class="psi-gauges" id="psi-panel" role="tabpanel" aria-labelledby="psi-tab-landing">
+        <div class="gauge" data-key="perf" style="--v:95">
+          <span class="gauge-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="gauge-track" cx="60" cy="60" r="52" pathLength="100"/><circle class="gauge-arc" cx="60" cy="60" r="52" pathLength="100"/></svg><span class="gauge-num">95+</span></span>
+          <span class="gauge-label"><?php esc_html_e( 'Performance', 'zenterra' ); ?></span>
+        </div>
+        <div class="gauge" data-key="a11y" style="--v:95">
+          <span class="gauge-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="gauge-track" cx="60" cy="60" r="52" pathLength="100"/><circle class="gauge-arc" cx="60" cy="60" r="52" pathLength="100"/></svg><span class="gauge-num">95+</span></span>
+          <span class="gauge-label"><?php esc_html_e( 'Accessibility', 'zenterra' ); ?></span>
+        </div>
+        <div class="gauge" data-key="bp" style="--v:100">
+          <span class="gauge-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="gauge-track" cx="60" cy="60" r="52" pathLength="100"/><circle class="gauge-arc" cx="60" cy="60" r="52" pathLength="100"/></svg><span class="gauge-num">100</span></span>
+          <span class="gauge-label"><?php esc_html_e( 'Best Practices', 'zenterra' ); ?></span>
+        </div>
+        <div class="gauge" data-key="seo" style="--v:100">
+          <span class="gauge-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="gauge-track" cx="60" cy="60" r="52" pathLength="100"/><circle class="gauge-arc" cx="60" cy="60" r="52" pathLength="100"/></svg><span class="gauge-num">100</span></span>
+          <span class="gauge-label"><?php esc_html_e( 'SEO', 'zenterra' ); ?></span>
+        </div>
+      </div>
+      <div class="psi-measured">
+        <p><strong><?php esc_html_e( 'This site, measured in December 2026:', 'zenterra' ); ?></strong> <span><?php esc_html_e( 'Performance', 'zenterra' ); ?> <b>99–100</b></span> <span><?php esc_html_e( 'Accessibility', 'zenterra' ); ?> <b>100</b></span> <span><?php esc_html_e( 'Best Practices', 'zenterra' ); ?> <b>100</b></span> <span>SEO <b>100</b></span></p>
+        <p><strong><?php esc_html_e( 'Our concept demos:', 'zenterra' ); ?></strong> <span><?php esc_html_e( 'Performance', 'zenterra' ); ?> <b>91–100</b></span></p>
+      </div>
+    </div>
+    <p class="psi-note small muted"><?php esc_html_e( 'Lighthouse scores, mobile mode. Hosting and scripts added after launch, such as chat widgets or ad trackers, affect the score; if something you need will lower it, we say so before we start.', 'zenterra' ); ?></p>
   </div>
 </section>
 
@@ -334,7 +401,7 @@ get_header();
       <li><span class="step-n">3</span><div><h3><?php esc_html_e( 'Proposal', 'zenterra' ); ?></h3><p><?php esc_html_e( 'Scope, timeline and fixed price within 24–48 hours.', 'zenterra' ); ?></p></div></li>
       <li><span class="step-n">4</span><div><h3><?php esc_html_e( '50% deposit', 'zenterra' ); ?></h3><p><?php esc_html_e( 'We lock in the schedule and start work.', 'zenterra' ); ?></p></div></li>
       <li><span class="step-n">5</span><div><h3><?php esc_html_e( 'Structure', 'zenterra' ); ?></h3><p><?php esc_html_e( 'Sitemap, sections and design direction in 1–2 days.', 'zenterra' ); ?></p></div></li>
-      <li><span class="step-n">6</span><div><h3><?php esc_html_e( 'Build', 'zenterra' ); ?></h3><p><?php esc_html_e( 'Built by experienced developers with AI assistance, from tested templates, on a staging site, in 3–10 days.', 'zenterra' ); ?></p></div></li>
+      <li><span class="step-n">6</span><div><h3><?php esc_html_e( 'Build', 'zenterra' ); ?></h3><p><?php esc_html_e( 'Built by senior developers who use AI professionally, from tested templates, on a staging site, in 3–10 days.', 'zenterra' ); ?></p></div></li>
       <li><span class="step-n">7</span><div><h3><?php esc_html_e( 'Team lead review', 'zenterra' ); ?></h3><p><?php esc_html_e( 'Every change is checked against our launch checklist.', 'zenterra' ); ?></p></div></li>
       <li><span class="step-n">8</span><div><h3><?php esc_html_e( 'Demo & revisions', 'zenterra' ); ?></h3><p><?php esc_html_e( 'You see the result and we do two rounds of revisions.', 'zenterra' ); ?></p></div></li>
       <li><span class="step-n">9</span><div><h3><?php esc_html_e( 'Launch', 'zenterra' ); ?></h3><p><?php esc_html_e( 'Live on your domain with analytics connected. The remaining 50% is due.', 'zenterra' ); ?></p></div></li>
@@ -348,16 +415,16 @@ get_header();
   <div class="container">
     <div class="section-head">
       <p class="eyebrow"><?php esc_html_e( 'How we build', 'zenterra' ); ?></p>
-      <h2><?php esc_html_e( 'AI does the work. People are accountable for it.', 'zenterra' ); ?></h2>
-      <p class="section-lead"><?php esc_html_e( 'AI makes experienced developers faster. Our process makes that speed safe to rely on.', 'zenterra' ); ?></p>
+      <h2><?php esc_html_e( 'Senior engineering, accelerated by AI.', 'zenterra' ); ?></h2>
+      <p class="section-lead"><?php esc_html_e( 'AI takes the routine work off our hands, which leaves more time for architecture, testing and the details. That\'s how we deliver faster and better at the same time.', 'zenterra' ); ?></p>
     </div>
     <ol class="cycle snap-row">
-      <li><span class="who who-human"><?php esc_html_e( 'Human', 'zenterra' ); ?></span><h3><?php esc_html_e( 'Specification', 'zenterra' ); ?></h3><p><?php esc_html_e( 'Goal, acceptance criteria and what not to do. No spec, no code.', 'zenterra' ); ?></p></li>
-      <li><span class="who who-human"><?php esc_html_e( 'Human', 'zenterra' ); ?></span><h3><?php esc_html_e( 'Context', 'zenterra' ); ?></h3><p><?php esc_html_e( 'Every repository has project conventions, commands and section templates.', 'zenterra' ); ?></p></li>
-      <li><span class="who who-ai"><?php esc_html_e( 'AI', 'zenterra' ); ?></span><h3><?php esc_html_e( 'Implementation', 'zenterra' ); ?></h3><p><?php esc_html_e( 'Plan first, approved by the lead, then small changes.', 'zenterra' ); ?></p></li>
+      <li><span class="who who-human"><?php esc_html_e( 'Developer', 'zenterra' ); ?></span><h3><?php esc_html_e( 'Specification', 'zenterra' ); ?></h3><p><?php esc_html_e( 'Goal, acceptance criteria and what not to do. No spec, no code.', 'zenterra' ); ?></p></li>
+      <li><span class="who who-human"><?php esc_html_e( 'Developer', 'zenterra' ); ?></span><h3><?php esc_html_e( 'Context', 'zenterra' ); ?></h3><p><?php esc_html_e( 'Every repository has project conventions, commands and section templates.', 'zenterra' ); ?></p></li>
+      <li><span class="who who-ai"><?php esc_html_e( 'Developer + AI', 'zenterra' ); ?></span><h3><?php esc_html_e( 'Implementation', 'zenterra' ); ?></h3><p><?php esc_html_e( 'A senior developer plans the change, then builds it with AI in small, tested steps.', 'zenterra' ); ?></p></li>
       <li><span class="who who-ai"><?php esc_html_e( 'Automated', 'zenterra' ); ?></span><h3><?php esc_html_e( 'Checks', 'zenterra' ); ?></h3><p><?php esc_html_e( 'Linters, build, tests, page speed and accessibility checks.', 'zenterra' ); ?></p></li>
-      <li><span class="who who-human"><?php esc_html_e( 'Human', 'zenterra' ); ?></span><h3><?php esc_html_e( 'Review', 'zenterra' ); ?></h3><p><?php esc_html_e( 'Every PR: logic, security, responsiveness and matching the spec.', 'zenterra' ); ?></p></li>
-      <li><span class="who who-human"><?php esc_html_e( 'Human', 'zenterra' ); ?></span><h3><?php esc_html_e( 'Demo', 'zenterra' ); ?></h3><p><?php esc_html_e( 'You see the result; lessons learned feed back into our playbook.', 'zenterra' ); ?></p></li>
+      <li><span class="who who-human"><?php esc_html_e( 'Developer', 'zenterra' ); ?></span><h3><?php esc_html_e( 'Review', 'zenterra' ); ?></h3><p><?php esc_html_e( 'Every change: logic, security, responsiveness and matching the spec.', 'zenterra' ); ?></p></li>
+      <li><span class="who who-human"><?php esc_html_e( 'Developer', 'zenterra' ); ?></span><h3><?php esc_html_e( 'Demo', 'zenterra' ); ?></h3><p><?php esc_html_e( 'You see the result; lessons learned feed back into our playbook.', 'zenterra' ); ?></p></li>
     </ol>
 
     <div class="grid-2 quality-grid snap-row">
@@ -432,7 +499,7 @@ get_header();
         <h2><?php esc_html_e( "Who you'll work with", 'zenterra' ); ?></h2>
         <p class="section-lead"><?php esc_html_e( 'You work directly with our team lead, a senior developer with many years of experience building websites and web apps for international clients, from company sites to MVPs.', 'zenterra' ); ?></p>
       </div>
-      <p><?php esc_html_e( 'We build with AI tools like Claude, Cursor and ChatGPT, and bring in trusted developers when a project needs more hands. The team lead sets the architecture, writes the specifications and personally reviews every change before it goes live.', 'zenterra' ); ?></p>
+      <p><?php esc_html_e( 'We use AI tools like Claude, Cursor and ChatGPT professionally, in secure business workspaces, and bring in trusted developers when a project needs more hands. The team lead sets the architecture, writes the specifications and signs off every change before it goes live.', 'zenterra' ); ?></p>
       <p><?php esc_html_e( "You talk to the person responsible for your project: no account managers, no hand-offs. If something can be done simpler or cheaper, we'll tell you.", 'zenterra' ); ?></p>
       <ul class="checks">
         <li><?php esc_html_e( 'Direct communication in English and Ukrainian', 'zenterra' ); ?></li>
@@ -465,15 +532,19 @@ get_header();
     <div class="faq">
       <details>
         <summary><?php esc_html_e( 'Is it just AI doing the work?', 'zenterra' ); ?></summary>
-        <p><?php esc_html_e( 'No. We\'re professional developers with many years of experience behind us. AI speeds up routine work like boilerplate, first drafts and tests. Architecture, decisions, code review and responsibility for the result stay with people. You get experienced developers who are faster, not a chatbot with a price list.', 'zenterra' ); ?></p>
+        <p><?php esc_html_e( 'No. We\'re senior developers with many years of experience, and AI is one of our professional tools, like a good code editor or test suite. It takes over routine work such as boilerplate, first drafts and tests, which leaves more time for architecture, edge cases and polish. Decisions and responsibility for the result stay with us. You get senior developers who deliver faster and better, not a chatbot with a price list.', 'zenterra' ); ?></p>
       </details>
       <details>
         <summary><?php esc_html_e( 'Why a fixed price instead of hourly?', 'zenterra' ); ?></summary>
         <p><?php esc_html_e( 'You pay for the result, not for time. With AI tools, work that used to take 40 hours might take 15. Hourly billing would hide that. A fixed price gives you a clear number up front and gives us a reason to stay efficient.', 'zenterra' ); ?></p>
       </details>
       <details>
-        <summary><?php esc_html_e( 'Will AI-written code be good enough?', 'zenterra' ); ?></summary>
-        <p><?php esc_html_e( 'Every change goes through automated checks and is then reviewed by our team lead against the spec and our launch checklist. AI speeds up the work, and an experienced developer is responsible for the quality.', 'zenterra' ); ?></p>
+        <summary><?php esc_html_e( 'Does AI make the code worse?', 'zenterra' ); ?></summary>
+        <p><?php esc_html_e( 'Used professionally, it makes it better. A senior developer plans every feature and stays in control, while AI speeds up the routine parts. Every change then passes automated checks and a senior code review against the spec and our launch checklist. The time AI saves goes into testing and detail.', 'zenterra' ); ?></p>
+      </details>
+      <details>
+        <summary><?php esc_html_e( 'Is it safe to use AI on my project?', 'zenterra' ); ?></summary>
+        <p><?php esc_html_e( 'Yes. Your code and data are handled only in business-grade AI workspaces where training on your data is switched off, never in free consumer tools. Access is separate for every project and revoked when it ends, and an NDA is available on request.', 'zenterra' ); ?></p>
       </details>
       <details>
         <summary><?php esc_html_e( 'Who owns the website and code?', 'zenterra' ); ?></summary>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Гараж 42 — СТО з калькулятором вартості ремонту (концепт-проєкт)</title>
+  <meta name="description" content="Концепт сайту станції техобслуговування: послуги, калькулятор вартості ремонту, запис на сервіс. Розробка Zenterra IT.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ffc629'/%3E%3Ctext x='16' y='22' font-size='15' font-weight='900' text-anchor='middle' font-family='Arial'%3E42%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../fonts/fonts-6606859688.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <a class="logo" href="#top"><span>42</span>Гараж</a>
+    <nav aria-label="Меню">
+      <a href="#services">Послуги</a>
+      <a href="#calc">Калькулятор</a>
+      <a href="#book">Запис</a>
+    </nav>
+    <a class="phone" href="tel:+380320000042">+380 32 000 00 42</a>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div>
+        <p class="tag">СТО · Львів, Сихів · Пн–Сб 8:00–20:00</p>
+        <h1>Ремонт без сюрпризів у чеку</h1>
+        <p class="lead">Порахуйте вартість ремонту ще до приїзду. Погоджуємо кожну додаткову роботу з вами, а стару деталь віддаємо в руки.</p>
+        <div class="cta">
+          <a class="btn" href="#calc">Порахувати вартість</a>
+          <a class="btn btn--line" href="#book">Записатися</a>
+        </div>
+      </div>
+      <ul class="facts">
+        <li><b>12</b><span>років працюємо</span></li>
+        <li><b>6</b><span>підйомників</span></li>
+        <li><b>1 рік</b><span>гарантії на роботи</span></li>
+      </ul>
+    </section>
+
+    <section class="section" id="services">
+      <h2>Що ми робимо</h2>
+      <ul class="services" id="services-list"></ul>
+    </section>
+
+    <section class="section calc" id="calc">
+      <div class="calc__left">
+        <h2>Калькулятор ремонту</h2>
+        <fieldset>
+          <legend>Тип авто</legend>
+          <div class="seg" id="car-class"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Роботи</legend>
+          <div class="works" id="works"></div>
+        </fieldset>
+        <label class="toggle"><input type="checkbox" id="parts"> Запчастини від нас (оригінал або перевірений аналог)</label>
+      </div>
+      <aside class="calc__result" aria-live="polite">
+        <p class="muted">Орієнтовна вартість</p>
+        <p class="total" id="total">0 грн</p>
+        <p class="muted" id="total-note">Оберіть роботи зліва.</p>
+        <ul class="breakdown" id="breakdown"></ul>
+        <a class="btn btn--block" href="#book" id="calc-book">Записатися з цим розрахунком</a>
+        <p class="muted small">Точну ціну скаже майстер після огляду. Ціни ілюстративні.</p>
+      </aside>
+    </section>
+
+    <section class="section book" id="book">
+      <h2>Запис на сервіс</h2>
+      <form id="book-form" class="form" novalidate>
+        <div><label for="f-car">Марка й модель</label><input id="f-car" placeholder="Напр., Škoda Octavia 2017" required></div>
+        <div><label for="f-date">Бажаний день</label><input id="f-date" type="date" required></div>
+        <div><label for="f-name">Ім’я</label><input id="f-name" autocomplete="given-name" required></div>
+        <div><label for="f-phone">Телефон</label><input id="f-phone" type="tel" placeholder="+380 67 123 45 67" required></div>
+        <div class="form__wide"><label for="f-note">Що турбує</label><textarea id="f-note" rows="3" placeholder="Стукіт спереду справа на нерівностях…"></textarea></div>
+        <p class="error form__wide" id="f-error" role="alert"></p>
+        <button class="btn form__wide" type="submit">Надіслати заявку</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">© 2026 «Гараж 42» — вигадана СТО. Ціни, адреса й телефон створені для концепт-проєкту.</footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <a class="concept" href="https://zenterrait.com/uk/" target="_blank" rel="noopener"><span class="concept__tag">Концепт-проєкт</span><span>Дизайн і розробка <b>Zenterra</b></span></a>
+  <script src="script.js" defer></script>
+</body>
+</html>

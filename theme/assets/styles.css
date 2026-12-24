@@ -1,12 +1,12 @@
 /* ---------- Tokens ---------- */
 /* Colours follow the logo: a grey (#B9B9B9) to violet (#5C16FF) gradient. */
 :root {
-  --bg: #f7f7f9;
-  --bg-alt: #efeef4;
+  --bg: #e4e3ea;
+  --bg-alt: #d9d8e2;
   --surface: #ffffff;
   --text: #16141f;
-  --muted: #5e5b6e;
-  --border: #e1dfe8;
+  --muted: #55526a;
+  --border: #d2d0dc;
   --accent: #5c16ff;
   --accent-strong: #4a0fd4;
   --accent-soft: #ece5ff;
@@ -459,6 +459,52 @@ main, .site-footer { position: relative; z-index: 1; }
 .chips { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .6rem; }
 .chips li { padding: .55rem 1rem; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); font-size: .95rem; }
 
+/* ---------- Beyond the demos ---------- */
+.build-all {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: center;
+  margin-top: clamp(2.5rem, 5vw, 3.5rem); padding: clamp(1.4rem, 3vw, 2.25rem);
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.build-all h3 { font-size: clamp(1.4rem, 2.4vw, 1.85rem); margin-bottom: .5rem; }
+.build-all .muted { margin-bottom: 1.25rem; }
+.build-chips li { background: var(--bg-alt); border-color: transparent; font-weight: 500; transition: background-color .2s ease, color .2s ease; }
+.build-chips li:hover { background: var(--accent-soft); color: var(--accent-strong); }
+@media (max-width: 820px) { .build-all { grid-template-columns: 1fr; } .build-chips { gap: .45rem; } .build-chips li { padding: .45rem .85rem; font-size: .88rem; } }
+
+/* ---------- Speed: PageSpeed-style score gauges ---------- */
+.psi { padding: clamp(1.25rem, 3.5vw, 2.5rem); }
+.psi-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: clamp(1.75rem, 4vw, 2.75rem); }
+.psi .psi-tabs { margin-bottom: 0; background: var(--bg-alt); border-color: transparent; }
+.psi-target { display: inline-flex; align-items: center; gap: .6rem; font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.psi-target::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); animation: psi-pulse 2.4s ease-in-out infinite; }
+@keyframes psi-pulse { 50% { box-shadow: 0 0 0 7px transparent; } }
+.psi-gauges { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 2.5rem); }
+.gauge { display: grid; justify-items: center; align-content: start; gap: .9rem; text-align: center; }
+.gauge-ring { position: relative; display: block; width: min(100%, 150px); aspect-ratio: 1; }
+.gauge svg { display: block; width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
+.gauge circle { fill: none; stroke-width: 8; }
+.gauge .gauge-track { stroke: var(--accent-soft); fill: color-mix(in srgb, var(--accent-soft) 40%, transparent); }
+.gauge .gauge-arc {
+  stroke: var(--accent); stroke-linecap: round; stroke-dasharray: 100 100;
+  stroke-dashoffset: calc(100 - var(--v)); transition: stroke-dashoffset 1.2s cubic-bezier(.2, .7, .1, 1);
+  filter: drop-shadow(0 2px 6px color-mix(in srgb, var(--accent) 35%, transparent));
+}
+.gauge-num { position: absolute; inset: 0; display: grid; place-items: center; font: 600 clamp(1.7rem, 3.4vw, 2.5rem)/1 var(--font-head); letter-spacing: -.03em; color: var(--accent-strong); font-variant-numeric: tabular-nums; }
+.gauge-label { font-weight: 600; font-size: 1rem; }
+.psi-measured { margin: clamp(1.75rem, 4vw, 2.5rem) 0 0; padding-top: 1.25rem; border-top: 1px solid var(--border); font-size: .93rem; color: var(--muted); }
+.psi-measured p { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1.25rem; margin: 0; }
+.psi-measured p + p { margin-top: .5rem; }
+.psi-measured strong { color: var(--text); font-weight: 600; }
+.psi-measured b { color: var(--accent-strong); font-weight: 600; font-variant-numeric: tabular-nums; }
+.psi-note { margin: 1rem 0 0; max-width: 62em; }
+@media (max-width: 720px) {
+  .psi-gauges { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.75rem; }
+  .psi-head { flex-direction: column-reverse; align-items: flex-start; }
+  .psi .psi-tabs { display: flex; flex-wrap: wrap; border-radius: 18px; width: 100%; }
+  .psi .psi-tabs button { flex: 1 1 auto; border-radius: 14px; }
+  .gauge-ring { width: min(100%, 128px); }
+}
+
 /* ---------- Pricing ---------- */
 .tabs { display: inline-flex; padding: 4px; gap: 4px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); margin-bottom: 2rem; }
 .tabs button {
@@ -795,6 +841,7 @@ main, .site-footer { position: relative; z-index: 1; }
   .reveal.principle:not(.is-visible) > *,
   .reveal.price:not(.is-visible) > :not(.badge) { opacity: 0; transform: translateY(10px); }
   .reveal:not(.is-visible) .checks li { transform: translateX(-14px); }
+  .psi.reveal:not(.is-visible) .gauge-arc { stroke-dashoffset: 100; transition-duration: 0s; }
   .reveal:not(.is-visible) dd { transform: translateY(8px) scale(.85); }
   .reveal.is-visible :is(.checks li, dd),
   .reveal.principle.is-visible > *,

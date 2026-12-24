@@ -49,7 +49,7 @@ document.querySelectorAll('.snap-row').forEach((row) => {
 });
 
 // ---------- Pricing tabs ----------
-const tabs = [...document.querySelectorAll('[role="tab"]')];
+const tabs = [...document.querySelectorAll('#pricing [role="tab"]')];
 
 const selectTab = (tab) => {
   tabs.forEach((t) => {
@@ -69,6 +69,52 @@ tabs.forEach((tab, i) => {
     next.focus();
   });
 });
+
+// ---------- Speed scores: tabs per type of project, gauges count up ----------
+const psi = document.querySelector('.psi');
+const psiGauges = psi ? [...psi.querySelectorAll('.gauge')] : [];
+
+function setGauges(values, animate) {
+  psiGauges.forEach((g, i) => {
+    const num = g.querySelector('.gauge-num');
+    const to = values ? values[i] : Number(g.style.getPropertyValue('--v'));
+    const from = animate === 'zero' ? 0 : Number(g.style.getPropertyValue('--v')) || 0;
+    g.style.setProperty('--v', to);
+    const label = (n) => (n >= 100 ? '100' : `${n}+`);
+    if (!animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { num.textContent = label(to); return; }
+    const start = performance.now() + i * 90;
+    const step = (now) => {
+      const p = Math.max(0, Math.min(1, (now - start) / 1100));
+      const n = Math.round(from + (to - from) * (1 - Math.pow(1 - p, 3)));
+      num.textContent = p < 1 ? String(n) : label(to);
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
+}
+
+if (psi) {
+  const psiTabs = [...psi.querySelectorAll('[role="tab"]')];
+  const panel = document.getElementById('psi-panel');
+  const selectPsi = (tab) => {
+    psiTabs.forEach((t) => {
+      const selected = t === tab;
+      t.setAttribute('aria-selected', String(selected));
+      t.tabIndex = selected ? 0 : -1;
+    });
+    panel.setAttribute('aria-labelledby', tab.id);
+    setGauges(tab.dataset.scores.split(',').map(Number), true);
+  };
+  psiTabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => selectPsi(tab));
+    tab.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const next = psiTabs[(i + (e.key === 'ArrowRight' ? 1 : -1) + psiTabs.length) % psiTabs.length];
+      selectPsi(next);
+      next.focus();
+    });
+  });
+}
 
 // ---------- Contact form (homepage only) ----------
 const form = document.getElementById('contact-form');
@@ -142,6 +188,8 @@ const REVEAL = [
   ['.principle', 'tilt'],
   ['.service', ['left', 'up', 'right']],
   ['.work-card', ['left', 'up', 'right']],
+  ['.build-all', 'up'],
+  ['.psi', 'zoom'],
   ['.audiences h3', 'left'],
   ['.chips li', 'pop'],
   ['.stack h3', 'left'],
@@ -207,6 +255,7 @@ function countUp(card) {
 // Called whenever a revealed element comes into view
 function onShown(el) {
   if (el.classList.contains('price')) countUp(el);
+  if (el.classList.contains('psi')) setGauges(null, 'zero');
 }
 
 // Replay the reveal on a group that is already on screen (used by the pricing tabs)

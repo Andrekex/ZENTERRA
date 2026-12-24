@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ліра — студія краси у Львові (концепт-проєкт)</title>
+  <meta name="description" content="Концепт сайту студії краси з онлайн-записом: послуги й ціни, майстри, вибір дня та часу. Розробка Zenterra IT.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23a8566b'/%3E%3Cpath d='M11 22V10M11 22h10' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../fonts/fonts-0c5480169f.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <a class="logo" href="#top">Ліра<span>студія краси</span></a>
+    <nav aria-label="Меню">
+      <a href="#services">Послуги</a>
+      <a href="#team">Майстри</a>
+      <a href="#contacts">Контакти</a>
+    </nav>
+    <a class="btn btn--sm" href="#booking">Записатися</a>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero__text">
+        <p class="eyebrow">Львів · щодня з 9:00 до 21:00</p>
+        <h1>Час, який ви <em>присвячуєте собі</em></h1>
+        <p class="lead">Стрижки, фарбування, манікюр і догляд за обличчям. Запишіться онлайн за хвилину: оберіть послугу, майстра й зручний час.</p>
+        <div class="hero__cta">
+          <a class="btn" href="#booking">Записатися онлайн</a>
+          <a class="btn btn--ghost" href="#services">Ціни на послуги</a>
+        </div>
+      </div>
+      <div class="hero__art" aria-hidden="true">
+        <span class="blob blob--a"></span><span class="blob blob--b"></span><span class="blob blob--c"></span>
+        <p class="hero__quote">«Краса — це коли вам добре у власному відображенні»</p>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <h2>Послуги та ціни</h2>
+      <div class="tabs" role="tablist" aria-label="Категорії послуг" id="tabs"></div>
+      <ul class="prices" id="prices" role="tabpanel"></ul>
+    </section>
+
+    <section class="section" id="team">
+      <h2>Наші майстри</h2>
+      <ul class="team" id="team-list"></ul>
+    </section>
+
+    <section class="section booking" id="booking">
+      <div class="booking__intro">
+        <h2>Онлайн-запис</h2>
+        <p class="muted">Оберіть послугу, майстра, день і час. Адміністратор підтвердить запис дзвінком.</p>
+      </div>
+      <form class="booking__form" id="booking-form" novalidate>
+        <div class="step">
+          <label for="b-service"><b>1</b> Послуга</label>
+          <select id="b-service" required></select>
+        </div>
+        <fieldset class="step">
+          <legend><b>2</b> Майстер</legend>
+          <div class="chips" id="b-masters"></div>
+        </fieldset>
+        <fieldset class="step">
+          <legend><b>3</b> День</legend>
+          <div class="chips chips--days" id="b-days"></div>
+        </fieldset>
+        <fieldset class="step">
+          <legend><b>4</b> Час</legend>
+          <div class="chips" id="b-times"><p class="muted small">Спершу оберіть день.</p></div>
+        </fieldset>
+        <div class="step step--row">
+          <div>
+            <label for="b-name">Ім’я</label>
+            <input id="b-name" autocomplete="given-name" required>
+          </div>
+          <div>
+            <label for="b-phone">Телефон</label>
+            <input id="b-phone" type="tel" autocomplete="tel" placeholder="+380 67 123 45 67" required>
+          </div>
+        </div>
+        <p class="error" id="b-error" role="alert"></p>
+        <div class="summary" id="b-summary" aria-live="polite"></div>
+        <button class="btn btn--block" type="submit">Підтвердити запис</button>
+      </form>
+    </section>
+
+    <section class="section contacts" id="contacts">
+      <div>
+        <h2>Контакти</h2>
+        <p>вул. Вигадана, 7, Львів</p>
+        <p><a href="tel:+380320000000">+380 32 000 00 00</a></p>
+        <p class="muted">Пн–Сб 9:00–21:00 · Нд 10:00–18:00</p>
+      </div>
+      <div class="map" aria-label="Схема проїзду (ілюстрація)">
+        <span class="map__pin"></span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">© 2026 «Ліра» — вигадана студія. Імена, ціни й адреса створені для концепт-проєкту.</footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <a class="concept" href="https://zenterrait.com/uk/" target="_blank" rel="noopener"><span class="concept__tag">Концепт-проєкт</span><span>Дизайн і розробка <b>Zenterra</b></span></a>
+  <script src="script.js" defer></script>
+</body>
+</html>

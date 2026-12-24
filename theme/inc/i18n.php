@@ -196,8 +196,8 @@ add_action( 'wp_head', function () {
 		$title = __( 'Privacy Policy', 'zenterra' ) . ' — Zenterra IT';
 		$og    = $desc;
 	} else {
-		$desc  = __( 'Experienced developers + AI: company websites in 1–2 weeks, AI chatbots and automations. Fixed price upfront, every line of code reviewed by a human.', 'zenterra' );
-		$title = __( 'Zenterra IT — Experienced developers, powered by AI', 'zenterra' );
+		$desc  = __( 'Senior developers powered by AI: company websites in 1–2 weeks, online stores, web and mobile apps, AI chatbots and automation. Fixed price upfront.', 'zenterra' );
+		$title = __( 'Zenterra IT — Senior developers, powered by AI', 'zenterra' );
 		$og    = __( 'Websites, AI solutions and MVPs for small businesses, startups and agencies. Fixed price, every line reviewed.', 'zenterra' );
 	}
 	$image = get_template_directory_uri() . '/assets/og-image-' . ( $uk ? 'uk' : 'en' ) . '.png';
@@ -319,9 +319,9 @@ function zenterra_lang_switcher() {
  * Hero headline split into words for the entrance animation.
  */
 function zenterra_hero_title() {
-	$words = preg_split( '/\s+/u', trim( __( 'Experienced developers, powered by AI.', 'zenterra' ) ) );
+	$words = preg_split( '/\s+/u', trim( __( 'Senior developers, powered by AI.', 'zenterra' ) ) );
 	foreach ( $words as $word ) {
 		printf( '<span class="w"><span>%s</span></span> ', esc_html( $word ) );
 	}
-	printf( '<br><span class="w accent-w"><span class="accent">%s</span></span>', esc_html__( 'Every line reviewed.', 'zenterra' ) );
+	printf( '<br><span class="w accent-w"><span class="accent">%s</span></span>', esc_html__( 'Faster delivery. Higher quality.', 'zenterra' ) );
 }

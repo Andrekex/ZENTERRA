@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clearbook — accounting for small businesses (concept project)</title>
+  <meta name="description" content="A concept accounting-firm site: services, an instant monthly fee calculator and a consultation form. Built by Zenterra IT.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23145a4a'/%3E%3Cpath d='M9 17l5 5 9-11' stroke='white' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../fonts/fonts-26d2782180.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#145a4a"/><path d="M9 17l5 5 9-11" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>Clearbook</a>
+    <nav aria-label="Main"><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+    <a class="btn btn--sm" href="#contact">Book a free call</a>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div>
+        <h1>Bookkeeping and tax, <em>done before you think of it.</em></h1>
+        <p class="lead">For sole traders and small companies. A named accountant, monthly books, VAT and year-end accounts, for one fixed monthly fee.</p>
+        <a class="btn" href="#pricing">See your price in 30 seconds</a>
+      </div>
+      <div class="hero__card" aria-hidden="true">
+        <p class="muted small">March overview</p>
+        <p class="big">£18,420 <span>income</span></p>
+        <div class="bars"><i style="--h:40%"></i><i style="--h:55%"></i><i style="--h:48%"></i><i style="--h:70%"></i><i style="--h:62%"></i><i style="--h:84%"></i></div>
+        <ul><li><span>VAT return</span><b class="ok">Filed ✓</b></li><li><span>Payroll</span><b class="ok">Paid ✓</b></li><li><span>Receipts to check</span><b>3</b></li></ul>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <h2>What we take off your plate</h2>
+      <ul class="services">
+        <li><b>Monthly bookkeeping</b><span>Bank feeds reconciled, receipts matched, a clear monthly report.</span></li>
+        <li><b>VAT returns</b><span>Prepared, checked and filed on time, every quarter.</span></li>
+        <li><b>Payroll</b><span>Payslips, pensions and filings for you and your team.</span></li>
+        <li><b>Year-end accounts</b><span>Annual accounts and corporation tax, with a plan to pay less legally.</span></li>
+        <li><b>Self-assessment</b><span>Your personal tax return, included for directors.</span></li>
+        <li><b>A real accountant</b><span>One named person who answers email the same working day.</span></li>
+      </ul>
+    </section>
+
+    <section class="section calc" id="pricing">
+      <div>
+        <h2>Your monthly fee</h2>
+        <p class="muted">Move the sliders. The price updates as you go; no email needed to see it.</p>
+        <div class="field">
+          <span class="field__label">Business type</span>
+          <div class="seg" id="biz"></div>
+        </div>
+        <label class="field">
+          <span class="field__label">Annual turnover <b id="turnover-label"></b></span>
+          <input type="range" id="turnover" min="0" max="6" step="1" value="2">
+        </label>
+        <label class="field">
+          <span class="field__label">Employees on payroll <b id="staff-label"></b></span>
+          <input type="range" id="staff" min="0" max="25" step="1" value="0">
+        </label>
+        <label class="check"><input type="checkbox" id="vat" checked> VAT registered</label>
+        <label class="check"><input type="checkbox" id="catchup"> I’m behind and need catch-up bookkeeping</label>
+      </div>
+      <aside class="quote" aria-live="polite">
+        <p class="muted">Fixed monthly fee</p>
+        <p class="fee" id="fee"></p>
+        <ul class="lines" id="lines"></ul>
+        <p class="muted small" id="once"></p>
+        <a class="btn btn--block" href="#contact" id="quote-cta">Get started at this price</a>
+      </aside>
+    </section>
+
+    <section class="section" id="faq">
+      <h2>Questions</h2>
+      <div class="faq">
+        <details><summary>Can I switch from my current accountant?</summary><p>Yes. We contact them for your records and handle the handover; most switches take two weeks.</p></details>
+        <details><summary>Which software do you use?</summary><p>Whatever you already use. If you have nothing yet, we set up cloud bookkeeping and train you in one call.</p></details>
+        <details><summary>Is there a contract?</summary><p>Monthly, with one month’s notice. The price only changes if your business does.</p></details>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div><h2>Book a free 20-minute call</h2><p class="muted">We’ll look at your situation and confirm the price. No obligation.</p></div>
+      <form id="contact-form" novalidate>
+        <label for="c-name">Name</label><input id="c-name" autocomplete="name" required>
+        <label for="c-email">Email</label><input id="c-email" type="email" autocomplete="email" required>
+        <label for="c-msg">Anything we should know?</label><textarea id="c-msg" rows="3"></textarea>
+        <p class="error" id="c-error" role="alert"></p>
+        <button class="btn" type="submit">Request a call</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">© 2026 Clearbook is a fictional firm. Services, prices and figures are invented for this concept project.</footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <a class="concept" href="https://zenterrait.com" target="_blank" rel="noopener"><span class="concept__tag">Concept project</span><span>Designed &amp; built by <b>Zenterra</b></span></a>
+  <script src="script.js" defer></script>
+</body>
+</html>

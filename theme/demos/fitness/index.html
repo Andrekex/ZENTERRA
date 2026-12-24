@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pulse Studio — class timetable and booking (concept project)</title>
+  <meta name="description" content="A concept fitness-studio site: weekly class timetable with filters, spot booking and membership plans. Built by Zenterra IT.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23d7ff3a'/%3E%3Cpath d='M4 17h6l3-7 5 13 3-6h7' stroke='%23101010' stroke-width='2.6' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../fonts/fonts-7c9bf02fe4.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 17h6l3-7 5 13 3-6h7" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linejoin="round"/></svg>PULSE</a>
+    <nav aria-label="Main"><a href="#timetable">Timetable</a><a href="#plans">Membership</a></nav>
+    <a class="btn btn--sm" href="#plans">First class free</a>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <h1><span>Sweat.</span><span>Breathe.</span><span class="hl">Repeat.</span></h1>
+      <div class="hero__side">
+        <p class="lead">Small-group classes in a bright studio: strength, cycle, yoga and boxing. Book your spot in two taps; cancel up to 2 hours before.</p>
+        <ul class="stats"><li><b>42</b>classes a week</li><li><b>14</b>people max per class</li><li><b>6:30</b>first class every weekday</li></ul>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true"><div>STRENGTH · CYCLE · YOGA · BOXING · HIIT · MOBILITY · STRENGTH · CYCLE · YOGA · BOXING · HIIT · MOBILITY ·</div></div>
+
+    <section class="section" id="timetable">
+      <div class="tt-head">
+        <h2>This week</h2>
+        <div class="filters" role="group" aria-label="Class type" id="filters"></div>
+      </div>
+      <div class="days" role="tablist" aria-label="Day" id="days"></div>
+      <ul class="classes" id="classes" aria-live="polite"></ul>
+      <p class="muted small" id="my-count"></p>
+    </section>
+
+    <section class="section" id="plans">
+      <h2>Membership</h2>
+      <ul class="plans">
+        <li class="plan"><h3>Drop-in</h3><p class="plan__price">£14<small>/class</small></p><p class="muted">Pay as you go. No commitment.</p><button class="btn btn--line" type="button" data-plan="Drop-in">Choose</button></li>
+        <li class="plan plan--hot"><span class="plan__tag">Most popular</span><h3>Unlimited</h3><p class="plan__price">£79<small>/month</small></p><p class="muted">Every class, every day. Pause any month.</p><button class="btn" type="button" data-plan="Unlimited">Choose</button></li>
+        <li class="plan"><h3>10-class pack</h3><p class="plan__price">£115</p><p class="muted">Use within 3 months. Share with a friend.</p><button class="btn btn--line" type="button" data-plan="10-class pack">Choose</button></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">© 2026 Pulse Studio is fictional. Classes, coaches and prices are invented for this concept project.</footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <a class="concept" href="https://zenterrait.com" target="_blank" rel="noopener"><span class="concept__tag">Concept project</span><span>Designed &amp; built by <b>Zenterra</b></span></a>
+  <script src="script.js" defer></script>
+</body>
+</html>
