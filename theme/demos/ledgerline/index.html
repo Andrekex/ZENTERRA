@@ -30,12 +30,17 @@
       <!-- 1. Document -->
       <section class="panel" aria-labelledby="doc-h">
         <h2 id="doc-h"><span class="step">1</span> Choose a document</h2>
-        <div class="samples" id="samples" role="list"></div>
+        <!-- Same as renderSamples() in app.js draws, so nothing moves when the script starts. -->
+        <div class="samples" id="samples" role="list">
+          <button type="button" class="sample" role="listitem" aria-pressed="false"><img src="samples/uk-agency.svg" alt=""><div><b>UK design studio invoice</b><span>Clean invoice, 20% VAT. Every check should pass.</span></div></button>
+          <button type="button" class="sample" role="listitem" aria-pressed="false"><img src="samples/us-freight.svg" alt=""><div><b>US freight invoice</b><span>Contains a deliberate arithmetic error in one line. Watch the checks.</span></div></button>
+          <button type="button" class="sample" role="listitem" aria-pressed="false"><img src="samples/de-print.svg" alt=""><div><b>German print-shop invoice (Rechnung)</b><span>German document, 19% VAT, comma decimals. Fields come back in one standard shape.</span></div></button>
+        </div>
 
         <label class="drop" id="drop" for="file">
           <input type="file" id="file" accept="application/pdf,image/png,image/jpeg,image/webp" hidden>
           <span class="drop-title">Or drop your own PDF or photo here</span>
-          <span class="drop-note" id="drop-note">PDF, PNG or JPEG, up to 3 MB.</span>
+          <span class="drop-note" id="drop-note">Your own files need live mode, which runs on a server with an API key. The samples work right now.</span>
         </label>
 
         <figure class="preview" id="preview" hidden>

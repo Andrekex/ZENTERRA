@@ -113,6 +113,7 @@ function zenterra_handle_contact() {
 		$goal,
 		'',
 		'Sites they like: ' . ( $examples ?: '—' ),
+		'Sent from: ' . esc_url_raw( $back ),
 	) );
 
 	$sent = wp_mail(

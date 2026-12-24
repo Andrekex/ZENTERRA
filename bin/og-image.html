@@ -1,0 +1,29 @@
+<!doctype html>
+<!-- Source of theme/assets/og-image-en.png and og-image-uk.png (link previews), 1200 x 630.
+     Open bin/og-image.html#en or #uk in a 1200 x 630 window and take a screenshot. -->
+<html lang="en">
+<meta charset="utf-8">
+<style>
+@font-face { font-family: SG; src: url(../theme/assets/fonts/space-grotesk-latin.woff2); font-weight: 300 700; }
+@font-face { font-family: MR; src: url(../theme/assets/fonts/manrope-cyrillic.woff2); font-weight: 200 800; unicode-range: U+0400-04FF; }
+@font-face { font-family: MR; src: url(../theme/assets/fonts/manrope-latin.woff2); font-weight: 200 800; }
+* { box-sizing: border-box; margin: 0; }
+body { width: 1200px; height: 630px; padding: 78px 72px 0; position: relative; overflow: hidden; color: #f3f2f8; font-family: SG, sans-serif;
+  background: radial-gradient(circle at 100% 88%, #2a1166 0, transparent 52%), #0b0b10; }
+body.uk { font-family: MR, sans-serif; }
+img { display: block; height: 62px; margin-left: -9px; }
+h1 { margin-top: 62px; font-size: 66px; line-height: 1.14; letter-spacing: -.02em; font-weight: 700; }
+h1 span { background: linear-gradient(90deg, #b9b9b9, #8f6bff 60%, #6a2bff); -webkit-background-clip: text; color: transparent; }
+p { margin-top: 34px; font-size: 28px; color: #b3b0c4; }
+b { position: absolute; left: 72px; bottom: 58px; font-size: 27px; font-weight: 600; }
+i { position: absolute; left: 72px; right: 72px; bottom: 42px; height: 3px; background: linear-gradient(90deg, #b9b9b9, #5c16ff); }
+</style>
+<body>
+<img src="../theme/assets/logo.svg" alt="">
+<h1></h1><p></p><b>zenterrait.com</b><i></i>
+<script>
+const uk = location.hash === '#uk';
+document.body.className = uk ? 'uk' : '';
+document.querySelector('h1').innerHTML = uk ? 'Senior-розробка,<br>підсилена ШІ.<br><span>Фіксована ціна.</span>' : 'Senior-led development,<br>powered by AI.<br><span>Fixed price.</span>';
+document.querySelector('p').textContent = uk ? 'Сайти · Інтернет-магазини · ШІ-рішення · Застосунки' : 'Websites · Online stores · AI solutions · Apps';
+</script>

@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="robots" content="noindex">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Гараж 42 — СТО з калькулятором вартості ремонту (концепт-проєкт)</title>
-  <meta name="description" content="Концепт сайту станції техобслуговування: послуги, калькулятор вартості ремонту, запис на сервіс. Розробка Zenterra IT.">
+  <title>Гараж 42 — СТО з калькулятором, онлайн-записом і статусом ремонту (концепт-проєкт)</title>
+  <meta name="description" content="Концепт сайту станції техобслуговування: калькулятор вартості ремонту, запис на вільний час, статус ремонту онлайн, план техобслуговування за пробігом, прайс. Розробка Zenterra IT.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ffc629'/%3E%3Ctext x='16' y='22' font-size='15' font-weight='900' text-anchor='middle' font-family='Arial'%3E42%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="../fonts/fonts-6606859688.css">
   <link rel="stylesheet" href="styles.css">
@@ -16,7 +16,10 @@
     <nav aria-label="Меню">
       <a href="#services">Послуги</a>
       <a href="#calc">Калькулятор</a>
+      <a href="#status">Статус ремонту</a>
+      <a href="#planner">Техобслуговування</a>
       <a href="#book">Запис</a>
+      <a href="#contacts">Контакти</a>
     </nav>
     <a class="phone" href="tel:+380320000042">+380 32 000 00 42</a>
   </header>
@@ -24,24 +27,37 @@
   <main id="top">
     <section class="hero">
       <div>
-        <p class="tag">СТО · Львів, Сихів · Пн–Сб 8:00–20:00</p>
+        <p class="tag"><span class="dot" id="open-dot"></span><span id="open-now">СТО · Львів, Сихів · Пн–Сб 8:00–20:00</span></p>
         <h1>Ремонт без сюрпризів у чеку</h1>
-        <p class="lead">Порахуйте вартість ремонту ще до приїзду. Погоджуємо кожну додаткову роботу з вами, а стару деталь віддаємо в руки.</p>
+        <p class="lead">Порахуйте вартість ремонту ще до приїзду, запишіться на вільний час і стежте за ремонтом онлайн. Кожну додаткову роботу погоджуємо з вами, а стару деталь віддаємо в руки.</p>
         <div class="cta">
           <a class="btn" href="#calc">Порахувати вартість</a>
-          <a class="btn btn--line" href="#book">Записатися</a>
+          <a class="btn btn--line" href="#status">Статус мого авто</a>
         </div>
       </div>
       <ul class="facts">
         <li><b>12</b><span>років працюємо</span></li>
-        <li><b>6</b><span>підйомників</span></li>
+        <li><b>6</b><span>підйомників, без черг на завтра</span></li>
         <li><b>1 рік</b><span>гарантії на роботи</span></li>
       </ul>
     </section>
 
     <section class="section" id="services">
-      <h2>Що ми робимо</h2>
+      <div class="head-row">
+        <h2>Що ми робимо</h2>
+        <a class="link" href="#prices">Повний прайс →</a>
+      </div>
       <ul class="services" id="services-list"></ul>
+    </section>
+
+    <section class="section" id="how">
+      <h2>Як проходить ремонт</h2>
+      <ol class="steps">
+        <li><b>01</b><h3>Запис онлайн</h3><p>Обираєте день і вільну годину. Підтвердження приходить одразу.</p></li>
+        <li><b>02</b><h3>Діагностика</h3><p>Майстер оглядає авто й надсилає список робіт з цінами та фото.</p></li>
+        <li><b>03</b><h3>Ви погоджуєте</h3><p>Нічого не робимо без вашого «так»: прямо на сторінці статусу ремонту.</p></li>
+        <li><b>04</b><h3>Видача й гарантія</h3><p>Стару деталь віддаємо, на роботи даємо рік гарантії.</p></li>
+      </ol>
     </section>
 
     <section class="section calc" id="calc">
@@ -67,21 +83,131 @@
       </aside>
     </section>
 
+    <section class="section" id="status">
+      <h2>Статус ремонту</h2>
+      <div class="status">
+        <form class="status__form" id="status-form" novalidate>
+          <p class="muted">Номер замовлення є в SMS після запису. Для демо введіть <button type="button" class="chip-code" id="demo-code">Г42-1187</button></p>
+          <div class="inline">
+            <label class="sr" for="order">Номер замовлення</label>
+            <input id="order" placeholder="Г42-0000" autocomplete="off">
+            <button class="btn" type="submit">Перевірити</button>
+          </div>
+          <p class="error" id="status-error" role="alert"></p>
+        </form>
+        <div class="status__card" id="status-card" hidden>
+          <div class="status__top">
+            <div><p class="muted small" id="st-order"></p><h3 id="st-car"></h3></div>
+            <p class="pill" id="st-eta"></p>
+          </div>
+          <ol class="timeline" id="timeline"></ol>
+          <div class="approve" id="approve">
+            <p><b>Майстер пропонує додаткову роботу</b></p>
+            <p class="muted">Під час заміни колодок помітили, що передні гальмівні диски зношені нижче норми (фото в SMS). Заміна пари дисків: <b>2 900 грн</b> разом із роботою, плюс 1 година.</p>
+            <div class="cta">
+              <button class="btn" type="button" id="approve-yes">Погоджую</button>
+              <button class="btn btn--line" type="button" id="approve-no">Не зараз</button>
+            </div>
+          </div>
+          <div class="bill">
+            <p class="muted">Сума до сплати</p>
+            <p class="bill__sum" id="st-sum"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="planner">
+      <h2>План техобслуговування</h2>
+      <div class="planner">
+        <form class="planner__form" id="planner-form">
+          <div><label for="p-km">Пробіг зараз, км</label><input id="p-km" type="number" inputmode="numeric" min="0" step="1000" value="86000"></div>
+          <div><label for="p-year">Рік випуску</label><input id="p-year" type="number" inputmode="numeric" min="1995" max="2026" value="2017"></div>
+          <div><label for="p-oil">Останнє ТО (масло) на пробігу, км</label><input id="p-oil" type="number" inputmode="numeric" min="0" step="1000" value="78000"></div>
+          <p class="muted small">Інтервали типові для бензинових авто. Точний регламент залежить від моделі.</p>
+        </form>
+        <div>
+          <ul class="plan" id="plan" aria-live="polite"></ul>
+          <button class="btn" type="button" id="plan-add">Додати потрібне в калькулятор</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="prices">
+      <h2>Прайс</h2>
+      <div class="price-tools">
+        <input id="price-search" type="search" placeholder="Пошук: колодки, масло, фари…" aria-label="Пошук у прайсі">
+        <div class="chips" id="price-cats" role="group" aria-label="Категорії"></div>
+      </div>
+      <ul class="price-list" id="price-rows"></ul>
+      <p class="muted small" id="price-empty" hidden>Нічого не знайшли. Напишіть нам, і ми скажемо ціну.</p>
+      <p class="muted small">Ціна за роботу для седана, без запчастин. Ціни ілюстративні.</p>
+    </section>
+
     <section class="section book" id="book">
       <h2>Запис на сервіс</h2>
       <form id="book-form" class="form" novalidate>
+        <div class="form__wide">
+          <p class="label">Оберіть день</p>
+          <div class="days" id="days" role="group" aria-label="День"></div>
+        </div>
+        <div class="form__wide">
+          <p class="label">Вільний час <span class="muted small" id="slot-note"></span></p>
+          <div class="slots" id="slots" role="group" aria-label="Час"></div>
+        </div>
         <div><label for="f-car">Марка й модель</label><input id="f-car" placeholder="Напр., Škoda Octavia 2017" required></div>
-        <div><label for="f-date">Бажаний день</label><input id="f-date" type="date" required></div>
+        <div><label for="f-plate">Держномер (необов’язково)</label><input id="f-plate" placeholder="ВС 1234 АА"></div>
         <div><label for="f-name">Ім’я</label><input id="f-name" autocomplete="given-name" required></div>
         <div><label for="f-phone">Телефон</label><input id="f-phone" type="tel" placeholder="+380 67 123 45 67" required></div>
         <div class="form__wide"><label for="f-note">Що турбує</label><textarea id="f-note" rows="3" placeholder="Стукіт спереду справа на нерівностях…"></textarea></div>
+        <fieldset class="form__wide wait">
+          <legend class="label">Поки ремонтуємо</legend>
+          <label class="radio"><input type="radio" name="wait" value="wait" checked> Чекатиму на місці (кава й Wi‑Fi)</label>
+          <label class="radio"><input type="radio" name="wait" value="leave"> Залишу авто, заберу ввечері</label>
+        </fieldset>
         <p class="error form__wide" id="f-error" role="alert"></p>
-        <button class="btn form__wide" type="submit">Надіслати заявку</button>
+        <button class="btn form__wide" type="submit">Записатися</button>
       </form>
+    </section>
+
+    <section class="section" id="faq">
+      <h2>Питання</h2>
+      <div class="faq">
+        <details><summary>Можна приїхати зі своїми запчастинами?</summary><p>Так. Ставимо ваші деталі, але гарантія тоді лише на роботу, не на саму деталь. У калькуляторі вимкніть «Запчастини від нас», щоб побачити ціну тільки за роботу.</p></details>
+        <details><summary>Скільки триває діагностика?</summary><p>Комп’ютерна діагностика — близько 30 хвилин, огляд ходової — ще 20. Результат з фото надсилаємо в SMS і на сторінку статусу ремонту.</p></details>
+        <details><summary>Що, якщо під час ремонту знайдуть ще щось?</summary><p>Майстер надішле опис, фото й ціну. Ви погоджуєте або відмовляєтесь прямо на сторінці статусу. Без вашої згоди нічого понад погоджене не робимо.</p></details>
+        <details><summary>Яка гарантія?</summary><p>Рік на роботи без обмеження пробігу. На запчастини від нас — гарантія виробника, зазвичай від 6 до 24 місяців.</p></details>
+        <details><summary>Як оплатити?</summary><p>Карткою, готівкою або за рахунком для ФОП і компаній. Рахунок і акт виконаних робіт надсилаємо на пошту.</p></details>
+      </div>
+    </section>
+
+    <section class="section contacts" id="contacts">
+      <div>
+        <h2>Як нас знайти</h2>
+        <p class="lead">вул. Вигадана, 42, Львів (Сихів). Заїзд з боку автомийки, парковка для клієнтів.</p>
+        <ul class="hours" id="hours"></ul>
+        <div class="cta">
+          <a class="btn" href="tel:+380320000042">Подзвонити</a>
+          <a class="btn btn--line" href="#book">Записатися онлайн</a>
+        </div>
+      </div>
+      <div class="map" aria-hidden="true">
+        <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+          <rect width="400" height="300" fill="#1a1c1f"/>
+          <path d="M-10 210 L410 150" stroke="#2f3338" stroke-width="26"/>
+          <path d="M120 -10 L180 310" stroke="#2f3338" stroke-width="18"/>
+          <path d="M300 -10 L260 310" stroke="#2f3338" stroke-width="12"/>
+          <path d="M-10 70 L410 40" stroke="#23262a" stroke-width="10"/>
+          <rect x="196" y="96" width="46" height="34" rx="4" fill="#23262a"/>
+          <rect x="30" y="230" width="70" height="44" rx="4" fill="#23262a"/>
+          <rect x="300" y="190" width="80" height="60" rx="4" fill="#23262a"/>
+        </svg>
+        <span class="pin"><span>42</span></span>
+      </div>
     </section>
   </main>
 
-  <footer class="footer">© 2026 «Гараж 42» — вигадана СТО. Ціни, адреса й телефон створені для концепт-проєкту.</footer>
+  <footer class="footer">© 2026 «Гараж 42» — вигадана СТО. Ціни, адреса, номер замовлення й телефон створені для концепт-проєкту.</footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <a class="concept" href="https://zenterrait.com/uk/" target="_blank" rel="noopener"><span class="concept__tag">Концепт-проєкт</span><span>Дизайн і розробка <b>Zenterra</b></span></a>
   <script src="script.js" defer></script>

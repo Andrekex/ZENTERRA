@@ -53,8 +53,8 @@ msgstr "Мова"
 msgid "AI-powered development studio"
 msgstr "Студія розробки з ШІ"
 
-msgid "Senior developers, powered by AI."
-msgstr "Senior-розробники, підсилені ШІ."
+msgid "Senior-led development, powered by AI."
+msgstr "Senior-розробка, підсилена ШІ."
 
 msgid "Experienced developers, powered by AI"
 msgstr "Досвідчені розробники, підсилені ШІ"
@@ -62,8 +62,8 @@ msgstr "Досвідчені розробники, підсилені ШІ"
 msgid "Faster delivery. Higher quality."
 msgstr "Швидший запуск. Вища якість."
 
-msgid "We're senior developers who use AI professionally: as a precise tool inside a proven engineering process, in secure business-grade workspaces. It takes the routine off our hands and leaves more time for architecture, testing and detail, so you get higher quality in less time. Fixed price and honest estimates."
-msgstr "Ми — senior-розробники, які професійно працюють зі ШІ: як із точним інструментом у перевіреному інженерному процесі та в захищених бізнес-середовищах. Він бере на себе рутину й звільняє час на архітектуру, тестування та деталі, тож ви отримуєте вищу якість за менший час. Фіксована ціна й чесні оцінки."
+msgid "A senior engineer leads every project from the first call to launch: plans the architecture, builds with AI as a precise tool in secure business-grade workspaces, and reviews every change before it ships. AI takes the routine off our hands, so you get higher quality in less time. Fixed price and honest estimates."
+msgstr "Кожен проєкт від першого дзвінка до запуску веде senior-інженер: планує архітектуру, працює зі ШІ як із точним інструментом у захищених бізнес-середовищах і перевіряє кожну зміну перед запуском. ШІ бере на себе рутину, тож ви отримуєте вищу якість за менший час. Фіксована ціна й чесні оцінки."
 
 msgid "Get a proposal in 48 hours"
 msgstr "Отримати пропозицію за 48 годин"
@@ -80,11 +80,11 @@ msgstr "Фіксована ціна"
 msgid "agreed before work starts"
 msgstr "погоджуємо до початку роботи"
 
-msgid "Senior developers"
-msgstr "Senior-розробники"
+msgid "Senior-led"
+msgstr "Senior-інженер"
 
-msgid "with many years of commercial experience"
-msgstr "з багаторічним комерційним досвідом"
+msgid "one senior engineer answers for your project"
+msgstr "веде ваш проєкт і відповідає за нього"
 
 msgid "Secure AI"
 msgstr "Безпечний ШІ"
@@ -128,8 +128,8 @@ msgstr "Чому Zenterra"
 msgid "Agency-grade quality at a freelancer's pace"
 msgstr "Якість агенції в темпі фрилансера"
 
-msgid "Big agencies are reliable but slow and expensive. Solo freelancers are cheaper but unpredictable. We sit in between: a small team of senior developers who use AI professionally to work faster and more thoroughly, with a team lead who answers for quality."
-msgstr "Великі агенції надійні, але повільні й дорогі. Фрилансери-одинаки дешевші, але непередбачувані. Ми — посередині: невелика команда senior-розробників, які професійно використовують ШІ, щоб працювати швидше й ретельніше, і тімлід, який відповідає за якість."
+msgid "Big agencies are reliable but slow and expensive. Solo freelancers are cheaper but unpredictable. We sit in between: a small studio where a senior engineer leads every project, uses AI professionally to work faster and more thoroughly, and answers for the result."
+msgstr "Великі агенції надійні, але повільні й дорогі. Фрилансери-одинаки дешевші, але непередбачувані. Ми — посередині: невелика студія, де кожен проєкт веде senior-інженер, який професійно використовує ШІ, щоб працювати швидше й ретельніше, і відповідає за результат."
 
 msgid "Typical agency"
 msgstr "Типова агенція"
@@ -170,8 +170,8 @@ msgstr "сеньйори + менеджер"
 msgid "one person"
 msgstr "одна людина"
 
-msgid "senior developers, powered by AI"
-msgstr "senior-розробники, підсилені ШІ"
+msgid "senior-led, powered by AI"
+msgstr "веде senior-інженер, підсилений ШІ"
 
 msgid "Quality control"
 msgstr "Контроль якості"
@@ -452,8 +452,8 @@ msgstr "Карта сайту, секції й напрям дизайну за 
 msgid "Build"
 msgstr "Розробка"
 
-msgid "Built by senior developers who use AI professionally, from tested templates, on a staging site, in 3–10 days."
-msgstr "Senior-розробники, які професійно працюють зі ШІ, на перевірених шаблонах, на тестовому сервері, за 3–10 днів."
+msgid "Led by a senior engineer who uses AI professionally, from tested templates, on a staging site, in 3–10 days."
+msgstr "Під керівництвом senior-інженера, який професійно працює зі ШІ, на перевірених шаблонах, на тестовому сервері, за 3–10 днів."
 
 msgid "Team lead review"
 msgstr "Рев’ю тімліда"
@@ -608,8 +608,8 @@ msgstr "Поширені питання"
 msgid "Is it just AI doing the work?"
 msgstr "Невже всю роботу робить ШІ?"
 
-msgid "No. We're senior developers with many years of experience, and AI is one of our professional tools, like a good code editor or test suite. It takes over routine work such as boilerplate, first drafts and tests, which leaves more time for architecture, edge cases and polish. Decisions and responsibility for the result stay with us. You get senior developers who deliver faster and better, not a chatbot with a price list."
-msgstr "Ні. Ми — senior-розробники з багаторічним досвідом, а ШІ — один із наших професійних інструментів, як хороший редактор коду чи набір тестів. Він бере на себе рутину: шаблонний код, перші чернетки, тести — і звільняє час на архітектуру, крайні випадки та шліфування. Рішення й відповідальність за результат лишаються за нами. Ви отримуєте senior-розробників, які працюють швидше і якісніше, а не чат-бот із прайсом."
+msgid "No. A senior engineer leads every project, and AI is one of our professional tools, like a good code editor or test suite. It takes over routine work such as boilerplate, first drafts and tests, which leaves more time for architecture, edge cases and polish. Decisions and responsibility for the result stay with us. You get senior engineering, delivered faster and better, not a chatbot with a price list."
+msgstr "Ні. Кожен проєкт веде senior-інженер, а ШІ — один із наших професійних інструментів, як хороший редактор коду чи набір тестів. Він бере на себе рутину: шаблонний код, перші чернетки, тести — і звільняє час на архітектуру, крайні випадки та шліфування. Рішення й відповідальність за результат лишаються за нами. Ви отримуєте senior-інженерію, швидшу і якіснішу, а не чат-бот із прайсом."
 
 msgid "Why a fixed price instead of hourly?"
 msgstr "Чому фіксована ціна, а не погодинна?"
@@ -809,14 +809,14 @@ msgstr "Політикою конфіденційності"
 msgid "By sending this form, you agree to %s. We reply within 24–48 hours."
 msgstr "Надсилаючи форму, ви погоджуєтеся з %s. Відповідаємо протягом 24–48 годин."
 
-msgid "Zenterra IT — AI-Powered Web Development, Fixed Price"
-msgstr "Zenterra IT — сайти та AI-рішення за фіксованою ціною"
+msgid "Web Development Studio: Senior-Led, Fixed Price | Zenterra IT"
+msgstr "Розробка сайтів і ШІ-рішень у Львові | Zenterra IT"
 
-msgid "Zenterra IT — Senior developers, powered by AI"
-msgstr "Zenterra IT — senior-розробники, підсилені ШІ"
+msgid "Zenterra IT — Senior-led development, powered by AI"
+msgstr "Zenterra IT — senior-розробка, підсилена ШІ"
 
-msgid "Senior developers powered by AI: company websites in 1–2 weeks, online stores, web and mobile apps, AI chatbots and automation. Fixed price upfront."
-msgstr "Senior-розробники, підсилені ШІ: сайт компанії за 1–2 тижні, інтернет-магазини, веб- і мобільні застосунки, AI-чат-боти й автоматизація. Фіксована ціна наперед."
+msgid "Senior-led development powered by AI: company websites in 1–2 weeks, online stores, web and mobile apps, AI chatbots and automation. Fixed price upfront."
+msgstr "Розробка сайтів для бізнесу у Львові та по Україні: сайт компанії за 1–2 тижні, інтернет-магазини, застосунки, ШІ-чат-боти. Веде senior-інженер, ціна фіксована."
 
 msgid "Websites, AI solutions and MVPs for small businesses, startups and agencies. Fixed price, every line reviewed."
 msgstr "Сайти, AI-рішення та MVP для бізнесу, стартапів і агенцій. Фіксована ціна, кожен рядок перевірено."
@@ -935,8 +935,8 @@ msgstr "Лендінг SaaS-продукту з анімованою панел�
 msgid "Open the demo"
 msgstr "Відкрити демо"
 
-msgid "All 13 concept projects, with typical timelines"
-msgstr "Усі 13 концепт-проєктів із типовими термінами"
+msgid "All 13 concept projects: the problem, timeline and price"
+msgstr "Усі 13 концепт-проєктів: завдання, строк і ціна"
 
 msgid "Developer + AI"
 msgstr "Розробник + ШІ"
@@ -1021,3 +1021,132 @@ msgstr "Цей сайт, вимірювання в грудні 2026:"
 
 msgid "Our concept demos:"
 msgstr "Наші концепт-демо:"
+
+msgid "Breadcrumb"
+msgstr "Шлях до сторінки"
+
+msgid "See the concept projects"
+msgstr "Переглянути концепт-проєкти"
+
+msgid "Calculate the price"
+msgstr "Порахувати вартість"
+
+msgid "Problem"
+msgstr "Завдання"
+
+msgid "What we built"
+msgstr "Що ми зробили"
+
+msgid "A similar project"
+msgstr "Схожий проєкт"
+
+msgid "What it costs"
+msgstr "Скільки це коштує"
+
+msgid "One price agreed in writing before work starts. Two rounds of revisions are included."
+msgstr "Одна ціна, письмово погоджена до початку роботи. Два раунди правок уже враховано."
+
+msgid "Calculate the price of your project"
+msgstr "Порахувати вартість вашого проєкту"
+
+msgid "See also"
+msgstr "Дивіться також"
+
+msgid "quoted after a short call"
+msgstr "ціна після короткої розмови"
+
+msgid "How white-label work goes"
+msgstr "Як працює white-label"
+
+msgid "Pages"
+msgstr "Сторінки"
+
+msgid "By type of business"
+msgstr "За типом бізнесу"
+
+msgid "Prices and examples"
+msgstr "Ціни та приклади"
+
+msgid "Search engines"
+msgstr "Пошукові системи"
+
+msgid "Google Search Console code"
+msgstr "Код Google Search Console"
+
+msgid "Bing Webmaster Tools code"
+msgstr "Код Bing Webmaster Tools"
+
+msgid "Paste the whole meta tag or just the code from it."
+msgstr "Вставте весь метатег або лише код із нього."
+
+msgid "plus"
+msgstr "плюс"
+
+msgid "Online store"
+msgstr "Інтернет-магазин"
+
+msgid "Several languages, animations or integrations make it an advanced website, so that price is shown."
+msgstr "Кілька мов, анімації чи інтеграції — це вже складний сайт, тому показано його ціну."
+
+msgid "On a landing page we price these extras individually, in the proposal."
+msgstr "Для лендінгу такі доповнення рахуємо окремо, у пропозиції."
+
+msgid "More than 8 unique pages are priced individually, so treat this as a starting point."
+msgstr "Понад 8 унікальних сторінок рахуємо окремо, тож це лише відправна точка."
+
+msgid "Estimate from the calculator:"
+msgstr "Розрахунок із калькулятора:"
+
+msgid "Total"
+msgstr "Разом"
+
+msgid "Extras"
+msgstr "Додатково"
+
+msgid "More than 8 pages"
+msgstr "Понад 8 сторінок"
+
+msgid "One page, one goal"
+msgstr "Одна сторінка, одна мета"
+
+msgid "5–8 pages with an editor"
+msgstr "5–8 сторінок з адмінкою"
+
+msgid "Catalogue, cart, payment"
+msgstr "Каталог, кошик, оплата"
+
+msgid "You already have a site"
+msgstr "Сайт у вас уже є"
+
+msgid "Several languages"
+msgstr "Кілька мов"
+
+msgid "Custom animations"
+msgstr "Анімації"
+
+msgid "Integrations: CRM, booking, payment"
+msgstr "Інтеграції: CRM, запис, оплата"
+
+msgid "How many different pages?"
+msgstr "Скільки різних сторінок?"
+
+msgid "Up to 8"
+msgstr "До 8"
+
+msgid "More than 8"
+msgstr "Понад 8"
+
+msgid "Anything extra?"
+msgstr "Потрібне щось іще?"
+
+msgid "Add to the project"
+msgstr "Додати до проєкту"
+
+msgid "Your estimate"
+msgstr "Ваш розрахунок"
+
+msgid "Send this estimate to us"
+msgstr "Надіслати нам цей розрахунок"
+
+msgid "The exact fixed price comes in writing within 24–48 hours, after a short brief. Domain, hosting and paid services are separate."
+msgstr "Точну фіксовану ціну надсилаємо письмово за 24–48 годин після короткого брифу. Домен, хостинг і платні сервіси окремо."

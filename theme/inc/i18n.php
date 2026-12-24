@@ -1,9 +1,10 @@
 <?php
 /**
- * English / Ukrainian versions of the homepage and the privacy policy.
+ * English / Ukrainian versions of the homepage, the landing pages and the privacy policy.
  *
  * English lives at / and /privacy-policy/, Ukrainian at /uk/ and /uk/privacy-policy/
- * (or ?zt_lang=uk / ?zt_page=privacy when pretty permalinks are off).
+ * (or ?zt_lang=uk / ?zt_page=privacy when pretty permalinks are off). The landing pages
+ * and their addresses are listed in inc/pages.php.
  * Strings use the standard "zenterra" text domain; translations are in languages/uk.po.
  */
 
@@ -34,22 +35,34 @@ function zenterra_lang() {
 }
 
 /**
- * URL of a theme page ('' = homepage, 'privacy' = privacy policy) in a language.
+ * URL of a theme page ('' = homepage, 'privacy' = privacy policy, or a key of zenterra_pages())
+ * in a language.
  */
 function zenterra_url( $lang, $page = '' ) {
 	$uk = 'uk' === $lang;
 	if ( get_option( 'permalink_structure' ) ) {
-		$path = ( $uk ? '/uk' : '' ) . ( 'privacy' === $page ? '/privacy-policy' : '' ) . '/';
-		return home_url( $path );
+		$slug = zenterra_page_slug( $lang, $page );
+		return home_url( ( $uk ? '/uk' : '' ) . ( '' !== $slug ? '/' . $slug : '' ) . '/' );
 	}
 	$args = array();
 	if ( $uk ) {
 		$args['zt_lang'] = 'uk';
 	}
-	if ( 'privacy' === $page ) {
-		$args['zt_page'] = 'privacy';
+	if ( '' !== $page ) {
+		$args['zt_page'] = $page;
 	}
 	return add_query_arg( $args, home_url( '/' ) );
+}
+
+/**
+ * Address of a theme page without the language part ('' for the homepage).
+ */
+function zenterra_page_slug( $lang, $page ) {
+	if ( 'privacy' === $page ) {
+		return 'privacy-policy';
+	}
+	$pages = zenterra_pages();
+	return isset( $pages[ $page ] ) ? $pages[ $page ][ 'uk' === $lang ? 'uk' : 'en' ] : '';
 }
 
 /**
@@ -67,10 +80,12 @@ function zenterra_privacy_url() {
 }
 
 /**
- * The theme page being shown: 'privacy' or '' (homepage / regular WordPress content).
+ * The theme page being shown: 'privacy', a key of zenterra_pages(), or '' (homepage /
+ * regular WordPress content).
  */
 function zenterra_page() {
-	return 'privacy' === get_query_var( 'zt_page' ) ? 'privacy' : '';
+	$page = (string) get_query_var( 'zt_page' );
+	return 'privacy' === $page || array_key_exists( $page, zenterra_pages() ) ? $page : '';
 }
 
 /**
@@ -101,7 +116,7 @@ add_action( 'after_setup_theme', function () {
 	load_theme_textdomain( 'zenterra', get_template_directory() . '/languages' );
 }, 0 );
 
-// /uk/ → Ukrainian homepage; /privacy-policy/ and /uk/privacy-policy/ → privacy policy.
+// /uk/ → Ukrainian homepage; /privacy-policy/, /uk/privacy-policy/ and the landing pages.
 add_filter( 'query_vars', function ( $vars ) {
 	$vars[] = 'zt_lang';
 	$vars[] = 'zt_page';
@@ -109,13 +124,18 @@ add_filter( 'query_vars', function ( $vars ) {
 } );
 
 add_action( 'init', function () {
-	add_rewrite_rule( '^uk/?$', 'index.php?zt_lang=uk', 'top' );
-	add_rewrite_rule( '^privacy-policy/?$', 'index.php?zt_page=privacy', 'top' );
-	add_rewrite_rule( '^uk/privacy-policy/?$', 'index.php?zt_page=privacy&zt_lang=uk', 'top' );
+	$own = array( '^uk/?$' => 'index.php?zt_lang=uk' );
+	foreach ( array_merge( array( 'privacy' ), array_keys( zenterra_pages() ) ) as $page ) {
+		$own[ '^' . zenterra_page_slug( 'en', $page ) . '/?$' ]    = 'index.php?zt_page=' . $page;
+		$own[ '^uk/' . zenterra_page_slug( 'uk', $page ) . '/?$' ] = 'index.php?zt_page=' . $page . '&zt_lang=uk';
+	}
+	foreach ( $own as $regex => $query ) {
+		add_rewrite_rule( $regex, $query, 'top' );
+	}
 
 	// Register the rules once after the theme is deployed, without a manual "Save permalinks".
 	$rules = get_option( 'rewrite_rules' );
-	if ( get_option( 'permalink_structure' ) && is_array( $rules ) && ! isset( $rules['^uk/privacy-policy/?$'] ) ) {
+	if ( get_option( 'permalink_structure' ) && is_array( $rules ) && array_diff_key( $own, $rules ) ) {
 		flush_rewrite_rules( false );
 	}
 } );
@@ -123,11 +143,11 @@ add_action( 'init', function () {
 add_action( 'after_switch_theme', 'flush_rewrite_rules' );
 
 add_filter( 'template_include', function ( $template ) {
-	if ( 'privacy' === zenterra_page() ) {
+	if ( '' !== zenterra_page() ) {
 		global $wp_query;
 		$wp_query->is_404 = false;
 		status_header( 200 );
-		return get_template_directory() . '/tpl-privacy.php';
+		return get_template_directory() . ( 'privacy' === zenterra_page() ? '/tpl-privacy.php' : '/tpl-page.php' );
 	}
 	if ( 'uk' === get_query_var( 'zt_lang' ) ) {
 		global $wp_query;
@@ -144,8 +164,8 @@ add_filter( 'redirect_canonical', function ( $redirect ) {
 } );
 
 add_filter( 'body_class', function ( $classes ) {
-	if ( 'privacy' === zenterra_page() ) {
-		$classes[] = 'zt-privacy';
+	if ( '' !== zenterra_page() ) {
+		$classes[] = 'privacy' === zenterra_page() ? 'zt-privacy' : 'zt-page zt-page-' . zenterra_page();
 	}
 	return $classes;
 } );
@@ -157,8 +177,12 @@ function zenterra_theme_title() {
 	if ( 'privacy' === zenterra_page() ) {
 		return __( 'Privacy Policy', 'zenterra' ) . ' — Zenterra IT';
 	}
+	if ( '' !== zenterra_page() ) {
+		$data = zenterra_page_data( zenterra_page() );
+		return $data['title'];
+	}
 	if ( zenterra_is_home_view() ) {
-		return __( 'Zenterra IT — AI-Powered Web Development, Fixed Price', 'zenterra' );
+		return __( 'Web Development Studio: Senior-Led, Fixed Price | Zenterra IT', 'zenterra' );
 	}
 	return '';
 }
@@ -180,7 +204,7 @@ add_action( 'wp_head', function () {
 	// the English page (Chrome in Ukrainian would otherwise show it in Ukrainian).
 	echo '<meta name="google" content="notranslate">' . "\n";
 	$page = zenterra_page();
-	if ( 'privacy' !== $page && ! zenterra_is_home_view() ) {
+	if ( '' === $page && ! zenterra_is_home_view() ) {
 		return;
 	}
 	printf( '<link rel="alternate" hreflang="en" href="%s">' . "\n", esc_url( zenterra_url( 'en', $page ) ) );
@@ -195,9 +219,14 @@ add_action( 'wp_head', function () {
 		$desc  = __( 'How Zenterra IT collects, uses and protects your personal data.', 'zenterra' );
 		$title = __( 'Privacy Policy', 'zenterra' ) . ' — Zenterra IT';
 		$og    = $desc;
+	} elseif ( '' !== $page ) {
+		$data  = zenterra_page_data( $page );
+		$desc  = $data['desc'];
+		$title = $data['h1'];
+		$og    = $desc;
 	} else {
-		$desc  = __( 'Senior developers powered by AI: company websites in 1–2 weeks, online stores, web and mobile apps, AI chatbots and automation. Fixed price upfront.', 'zenterra' );
-		$title = __( 'Zenterra IT — Senior developers, powered by AI', 'zenterra' );
+		$desc  = __( 'Senior-led development powered by AI: company websites in 1–2 weeks, online stores, web and mobile apps, AI chatbots and automation. Fixed price upfront.', 'zenterra' );
+		$title = __( 'Zenterra IT — Senior-led development, powered by AI', 'zenterra' );
 		$og    = __( 'Websites, AI solutions and MVPs for small businesses, startups and agencies. Fixed price, every line reviewed.', 'zenterra' );
 	}
 	$image = get_template_directory_uri() . '/assets/og-image-' . ( $uk ? 'uk' : 'en' ) . '.png';
@@ -213,18 +242,11 @@ add_action( 'wp_head', function () {
 	echo '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">' . "\n";
 	echo '<meta name="twitter:card" content="summary_large_image">' . "\n";
 
-	if ( '' === $page ) {
-		$org = array(
-			'@context'  => 'https://schema.org',
-			'@type'     => 'Organization',
-			'name'      => 'Zenterra IT',
-			'legalName' => 'LLC ZENTERRA',
-			'url'       => home_url( '/' ),
-			'logo'      => get_template_directory_uri() . '/assets/zenterra-mark-1024.png',
-			'email'     => zenterra_contact_email(),
-			'sameAs'    => array( ZENTERRA_LINKEDIN, 'https://t.me/' . ZENTERRA_TELEGRAM ),
-		);
-		echo '<script type="application/ld+json">' . wp_json_encode( $org, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>' . "\n";
+	$graph = '' === $page
+		? array( zenterra_org_schema(), array( '@type' => 'WebSite', 'name' => 'Zenterra IT', 'url' => home_url( '/' ), 'inLanguage' => array( 'en', 'uk' ) ) )
+		: ( 'privacy' === $page ? array() : zenterra_page_schema( $page ) );
+	if ( $graph ) {
+		echo '<script type="application/ld+json">' . wp_json_encode( array( '@context' => 'https://schema.org', '@graph' => $graph ), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG ) . '</script>' . "\n";
 	}
 }, 2 );
 
@@ -243,10 +265,10 @@ add_action( 'wp_head', function () {
 	echo '<title>' . esc_html( $title ) . '</title>' . "\n";
 }, 0 );
 add_filter( 'wpseo_frontend_presenters', function ( $presenters ) {
-	return ( 'privacy' === zenterra_page() || zenterra_is_home_view() ) ? array() : $presenters;
+	return ( '' !== zenterra_page() || zenterra_is_home_view() ) ? array() : $presenters;
 } );
 
-// Sitemap: the theme's pages (both homepages, both privacy pages) for Google Search Console.
+// WordPress's own sitemap: the theme's pages. With Rank Math on, see inc/pages.php instead.
 add_action( 'wp_sitemaps_init', function ( $sitemaps ) {
 	$sitemaps->registry->add_provider( 'zenterra', new class() extends WP_Sitemaps_Provider {
 		public function __construct() {
@@ -254,13 +276,9 @@ add_action( 'wp_sitemaps_init', function ( $sitemaps ) {
 			$this->object_type = 'zenterra';
 		}
 		public function get_url_list( $page_num, $object_subtype = '' ) {
-			$urls = array();
-			foreach ( array( '', 'privacy' ) as $page ) {
-				foreach ( array( 'en', 'uk' ) as $lang ) {
-					$urls[] = array( 'loc' => zenterra_url( $lang, $page ) );
-				}
-			}
-			return $urls;
+			return array_map( function ( $url ) {
+				return array( 'loc' => $url );
+			}, zenterra_all_urls() );
 		}
 		public function get_max_num_pages( $object_subtype = '' ) {
 			return 1;
@@ -308,7 +326,7 @@ function zenterra_lang_switcher() {
 		if ( $code === $current ) {
 			printf( '<span class="is-current" aria-current="true" title="%s">%s</span>', esc_attr( $label[1] ), esc_html( $label[0] ) );
 		} else {
-			// Same page in the other language (the policy links to the policy, everything else to the homepage)
+			// Same page in the other language (theme pages link to their own translation, everything else to the homepage)
 			printf( '<a href="%s" hreflang="%s" lang="%s" title="%s">%s</a>', esc_url( zenterra_url( $code, zenterra_page() ) ), esc_attr( $code ), esc_attr( $code ), esc_attr( $label[1] ), esc_html( $label[0] ) );
 		}
 	}
@@ -319,7 +337,7 @@ function zenterra_lang_switcher() {
  * Hero headline split into words for the entrance animation.
  */
 function zenterra_hero_title() {
-	$words = preg_split( '/\s+/u', trim( __( 'Senior developers, powered by AI.', 'zenterra' ) ) );
+	$words = preg_split( '/\s+/u', trim( __( 'Senior-led development, powered by AI.', 'zenterra' ) ) );
 	foreach ( $words as $word ) {
 		printf( '<span class="w"><span>%s</span></span> ', esc_html( $word ) );
 	}

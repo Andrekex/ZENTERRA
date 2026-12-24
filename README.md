@@ -15,15 +15,22 @@ theme/                    → deployed to wp-content/themes/theme
   index.php               posts, pages, archives, 404
   inc/contact.php         contact form handler (sends via wp_mail)
   inc/i18n.php            English / Ukrainian routing, switcher, hreflang, SEO tags
+  inc/pages.php           landing pages: addresses, structured data, sitemap, verification codes
+  inc/pages/en.php, uk.php  texts of the landing pages
+  inc/demos.php           the 13 concept projects (kind, problem, scope, price)
+  inc/rank-math-sitemap.php  adds the theme's pages to Rank Math's sitemap
+  tpl-page.php            landing page template
+  parts/contact.php       contact section; parts/calculator.php: price calculator
   inc/prices.php          prices per language (USD / UAH), used by the pricing cards
   inc/privacy/en.html, uk.html  privacy policy text (/privacy-policy/, /uk/privacy-policy/)
   tpl-privacy.php         privacy policy page template
   assets/fonts/           self-hosted fonts (no requests to Google)
   languages/uk.po         Ukrainian translation (edit this)
   languages/uk.mo, .l10n.php  compiled by bin/build-translations.py
-  assets/                 styles.css, main.js, favicon.svg
+  assets/                 styles.css, main.js, calculator.js, favicon.svg
 bin/build-translations.py compiles languages/*.po
 bin/build-assets.py       minifies assets/styles.css into styles.min.css
+bin/og-image.html         source of the link-preview images (assets/og-image-*.png)
 deploy.sh                 runs on the server, installs theme/
 .github/workflows/        CI: PHP lint on every push and PR; deploy on main
 ```
@@ -40,6 +47,16 @@ Set these in wp-admin:
 - **Appearance → Customize → Site Identity:** Site Icon. If none is set, the theme's favicon is used.
 
 On shared hosting, `wp_mail` delivery is more reliable with an SMTP plugin such as WP Mail SMTP.
+
+## Landing pages and search engines
+
+Ten pages per language live at their own addresses: services, trades, the price calculator and the concept projects. The list with both slugs is `zenterra_pages()` in `theme/inc/pages.php`; the texts are in `theme/inc/pages/en.php` and `uk.php` under the same keys. The two languages are written separately, not translated line by line, but must keep the same sections.
+
+To add a page: add a line to `zenterra_pages()`, an entry to both text files, and it appears in the footer, the sitemap and the language switch by itself. Never type a price into the texts: write `{landing}`, `{company}` and so on, and it is filled in from `inc/prices.php`. The addresses are registered automatically after a deploy.
+
+- Sitemap: `/sitemap_index.xml` (Rank Math), with the theme's pages in `/zenterra-sitemap.xml`.
+- Search Console and Bing: paste the verification code in **Appearance → Customize → Search engines**.
+- The price calculator only adds up `inc/prices.php`; its rules are at the top of `assets/calculator.js`.
 
 ## Styles and performance
 

@@ -1,8 +1,24 @@
 <footer class="site-footer">
+	<div class="container">
+		<nav class="footer-pages" aria-label="<?php esc_attr_e( 'Pages', 'zenterra' ); ?>">
+			<?php
+			foreach ( array( 'service' => __( 'Services', 'zenterra' ), 'trade' => __( 'By type of business', 'zenterra' ), 'tool' => __( 'Prices and examples', 'zenterra' ) ) as $group => $heading ) :
+				?>
+				<div>
+					<h2><?php echo esc_html( $heading ); ?></h2>
+					<ul>
+						<?php foreach ( zenterra_page_links( $group ) as $link ) : ?>
+							<li><a href="<?php echo esc_url( $link[0] ); ?>"><?php echo esc_html( $link[1] ); ?></a></li>
+						<?php endforeach; ?>
+					</ul>
+				</div>
+			<?php endforeach; ?>
+		</nav>
+	</div>
 	<div class="container footer-inner">
 		<div>
 			<?php zenterra_logo( 'footer' ); ?>
-			<p class="muted small"><?php esc_html_e( 'Senior developers, powered by AI.', 'zenterra' ); ?><br><?php esc_html_e( 'Working with clients in Europe and internationally.', 'zenterra' ); ?></p>
+			<p class="muted small"><?php esc_html_e( 'Senior-led development, powered by AI.', 'zenterra' ); ?><br><?php esc_html_e( 'Working with clients in Europe and internationally.', 'zenterra' ); ?></p>
 			<p class="footer-contacts small">
 				<a href="mailto:<?php echo esc_attr( antispambot( zenterra_contact_email() ) ); ?>"><?php echo esc_html( antispambot( zenterra_contact_email() ) ); ?></a>
 				<a href="<?php echo esc_url( 'https://t.me/' . ZENTERRA_TELEGRAM ); ?>" target="_blank" rel="noopener">Telegram @<?php echo esc_html( ZENTERRA_TELEGRAM ); ?></a>

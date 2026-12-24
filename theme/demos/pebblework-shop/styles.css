@@ -76,7 +76,8 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
 .badge { position: absolute; top: 3px; right: 1px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: var(--accent); color: #fff; font: 600 11px/18px var(--sans); font-style: normal; text-align: center; }
 .badge:empty { display: none; }
 
-main { outline: none; }
+/* Tall from the start, so the footer does not jump when the first view is drawn. */
+main { outline: none; min-height: 100vh; }
 
 /* ---------- Home ---------- */
 .hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(24px, 4vw, 64px); align-items: center; max-width: var(--max); margin: 0 auto; padding: clamp(36px, 6vw, 80px) var(--pad); }

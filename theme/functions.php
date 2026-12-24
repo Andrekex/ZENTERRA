@@ -12,6 +12,8 @@ define( 'ZENTERRA_VERSION', wp_get_theme()->get( 'Version' ) );
 require get_template_directory() . '/inc/i18n.php';
 require get_template_directory() . '/inc/contact.php';
 require get_template_directory() . '/inc/prices.php';
+require get_template_directory() . '/inc/pages.php';
+require get_template_directory() . '/inc/demos.php';
 require get_template_directory() . '/inc/hardening.php';
 
 add_action( 'after_setup_theme', function () {
@@ -117,3 +119,10 @@ add_action( 'do_faviconico', function () {
 // Don't advertise the WordPress version (page head and feeds).
 remove_action( 'wp_head', 'wp_generator' );
 add_filter( 'the_generator', '__return_empty_string' );
+
+// Every current browser draws emoji itself; skip WordPress's detection script and its styles.
+remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
+remove_action( 'wp_print_styles', 'print_emoji_styles' );
+add_action( 'wp_enqueue_scripts', function () {
+	remove_action( 'wp_enqueue_scripts', 'wp_enqueue_emoji_styles' );
+}, 1 );

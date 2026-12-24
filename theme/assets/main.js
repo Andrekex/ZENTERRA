@@ -116,7 +116,7 @@ if (psi) {
   });
 }
 
-// ---------- Contact form (homepage only) ----------
+// ---------- Contact form (homepage and landing pages) ----------
 const form = document.getElementById('contact-form');
 
 if (form) {
@@ -209,6 +209,8 @@ const REVEAL = [
   ['.contact-inner > div', 'left'],
   ['.contact-inner .form', 'right'],
   ['.entry', 'up'],
+  ['.page-card', ['left', 'up', 'right']],
+  ['.workrow', 'up'],
 ];
 
 function stagger(el) {
@@ -337,7 +339,7 @@ if (bg && !reduceMotion.matches) {
 
 // ---------- Spotlight border on cards (fine pointers) ----------
 if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-  document.querySelectorAll('.card:not(.form), .steps li, .cycle li, .stack-grid > div').forEach((el) => {
+  document.querySelectorAll('.card:not(.form):not(.calc-result), .steps li, .cycle li, .stack-grid > div').forEach((el) => {
     el.classList.add('spot');
     el.addEventListener('pointermove', (e) => {
       const r = el.getBoundingClientRect();
