@@ -318,7 +318,7 @@ return array(
 		'Developer + AI' => 'Розробник + ШІ',
 		'Is it safe to use AI on my project?' => 'Чи безпечно використовувати ШІ в моєму проєкті?',
 		'Yes. Your code and data are handled only in business-grade AI workspaces where training on your data is switched off, never in free consumer tools. Access is separate for every project and revoked when it ends, and an NDA is available on request.' => 'Так. Ваш код і дані обробляються лише в бізнес-середовищах ШІ, де навчання на ваших даних вимкнене, і ніколи — в безкоштовних споживчих сервісах. Доступи окремі для кожного проєкту й відкликаються після його завершення, а NDA доступна на запит.',
-		'Beyond the demos, we build' => 'Окрім демо, ми створюємо',
+		'What we build for clients' => 'Що ми розробляємо для клієнтів',
 		'Not on the list? Tell us what you need, and we\'ll say honestly whether we\'re the right team.' => 'Немає у списку? Розкажіть, що вам потрібно, і ми чесно скажемо, чи підходимо для цього.',
 		'Describe your project' => 'Описати проєкт',
 		'WordPress websites' => 'Сайти на WordPress',

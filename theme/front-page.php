@@ -239,7 +239,7 @@ get_header();
 
     <div class="build-all">
       <div class="build-all-copy">
-        <h3><?php esc_html_e( 'Beyond the demos, we build', 'zenterra' ); ?></h3>
+        <h3><?php esc_html_e( 'What we build for clients', 'zenterra' ); ?></h3>
         <p class="muted"><?php esc_html_e( 'Not on the list? Tell us what you need, and we\'ll say honestly whether we\'re the right team.', 'zenterra' ); ?></p>
         <a href="#contact" class="btn btn-ghost"><?php esc_html_e( 'Describe your project', 'zenterra' ); ?></a>
       </div>
