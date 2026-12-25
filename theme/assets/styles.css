@@ -930,18 +930,6 @@ main, .site-footer { position: relative; z-index: 1; }
   }
 }
 
-@property --zt-angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
-@media (prefers-reduced-motion: no-preference) {
-  .price.featured {
-    border-color: transparent;
-    box-shadow: var(--shadow);
-    background:
-      linear-gradient(var(--surface), var(--surface)) padding-box,
-      conic-gradient(from var(--zt-angle), var(--accent), var(--brand-start), var(--accent-soft), var(--accent)) border-box;
-    animation: zt-spin 6s linear infinite;
-  }
-}
-
 @keyframes zt-settle { from { transform: translateY(16px); } to { transform: none; } }
 @keyframes zt-rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
 @keyframes zt-underline { to { transform: scaleX(1); } }
@@ -953,7 +941,6 @@ main, .site-footer { position: relative; z-index: 1; }
 @keyframes zt-marquee { to { transform: translateX(-50%); } }
 @keyframes zt-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
 @keyframes zt-nudge { 0%, 70%, 100% { transform: translate(0, -50%); opacity: .5; } 35% { transform: translate(4px, -50%); opacity: 1; color: var(--accent); } }
-@keyframes zt-spin { to { --zt-angle: 360deg; } }
 
 /* 3D tilt toward the cursor, with a soft glare (class and --rx/--ry/--mx/--my set by main.js) */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
@@ -1274,8 +1261,8 @@ main, .site-footer { position: relative; z-index: 1; }
 .checker .btn[disabled] { opacity: .6; cursor: progress; }
 .checker > p { margin: .75rem 0 0; }
 .checker .checker-status { text-align: left; font-weight: 600; }
-.checker.is-busy .checker-status::before { content: ""; display: inline-block; width: 14px; height: 14px; margin-right: .6rem; vertical-align: -2px; border: 2px solid var(--accent); border-right-color: transparent; border-radius: 50%; animation: zt-spin .8s linear infinite; }
-@keyframes zt-spin { to { transform: rotate(360deg); } }
+.checker.is-busy .checker-status::before { content: ""; display: inline-block; width: 14px; height: 14px; margin-right: .6rem; vertical-align: -2px; border: 2px solid var(--accent); border-right-color: transparent; border-radius: 50%; animation: zt-loader .8s linear infinite; }
+@keyframes zt-loader { to { transform: rotate(360deg); } }
 .report { margin-top: 2.5rem; scroll-margin-top: 90px; outline: none; }
 .report-head h2 { font-size: clamp(1.4rem, 3vw, 2rem); overflow-wrap: anywhere; }
 .report ul { list-style: none; margin: 0; padding: 0; }

@@ -17,6 +17,11 @@ ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'theme',
 SRC, OUT = os.path.join(ASSETS, 'styles.css'), os.path.join(ASSETS, 'styles.min.css')
 
 css = open(SRC, encoding='utf-8').read()
+# Two animations with one name: the last one silently replaces the first everywhere.
+names = re.findall(r'@keyframes\s+([\w-]+)', css)
+clash = sorted({n for n in names if names.count(n) > 1})
+if clash:
+    raise SystemExit('Same @keyframes name used twice in styles.css: ' + ', '.join(clash))
 # Split into protected chunks (strings, url(...)) and plain CSS.
 parts = re.split(r'("(?:[^"\\]|\\.)*"|\'(?:[^\'\\]|\\.)*\'|url\([^)"\']*\))', css)
 out = []
