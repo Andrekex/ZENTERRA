@@ -1,6 +1,7 @@
 <?php
 /**
- * Search landing pages: services, trades, the price calculator and the list of concept projects.
+ * Search landing pages: services, trades, the price calculator, the website check and the
+ * list of concept projects.
  *
  * Each page has its own address in English and Ukrainian (see zenterra_pages()). The long
  * texts live in inc/pages/en.php and inc/pages/uk.php, one entry per page, because they are
@@ -24,10 +25,15 @@ function zenterra_pages() {
 		'chatbot'     => array( 'en' => 'ai-chatbot-development', 'uk' => 'chat-bot-dlia-biznesu', 'group' => 'service', 'prices' => array( 'audit', 'chatbot', 'automation' ), 'topic' => 'AI chatbot / assistant' ),
 		'white-label' => array( 'en' => 'white-label-web-development', 'uk' => 'white-label-rozrobka', 'group' => 'service', 'prices' => array(), 'topic' => 'White-label partnership' ),
 		'cost'        => array( 'en' => 'website-cost-calculator', 'uk' => 'skilky-koshtuie-sait', 'group' => 'tool', 'prices' => array(), 'topic' => 'Company website' ),
+		'check'       => array( 'en' => 'website-check', 'uk' => 'perevirka-saitu', 'group' => 'tool', 'prices' => array(), 'topic' => 'Redesign / migration' ),
 		'work'        => array( 'en' => 'concept-projects', 'uk' => 'kontsept-proiekty', 'group' => 'tool', 'prices' => array(), 'topic' => 'Company website' ),
 		'car-service' => array( 'en' => 'car-service-website', 'uk' => 'sait-dlia-sto', 'group' => 'trade', 'prices' => array( 'landing', 'company', 'advanced' ), 'topic' => 'Company website' ),
 		'salon'       => array( 'en' => 'beauty-salon-website', 'uk' => 'sait-dlia-salonu-krasy', 'group' => 'trade', 'prices' => array( 'landing', 'company', 'advanced' ), 'topic' => 'Company website' ),
 		'clinic'      => array( 'en' => 'clinic-website', 'uk' => 'sait-dlia-kliniky', 'group' => 'trade', 'prices' => array( 'company', 'advanced', 'chatbot' ), 'topic' => 'Company website' ),
+		'guesthouse'  => array( 'en' => 'hotel-guesthouse-website', 'uk' => 'sait-dlia-hoteliu', 'group' => 'trade', 'prices' => array( 'landing', 'company', 'advanced' ), 'topic' => 'Company website' ),
+		'gym'         => array( 'en' => 'gym-website', 'uk' => 'sait-dlia-fitnes-klubu', 'group' => 'trade', 'prices' => array( 'landing', 'company', 'advanced' ), 'topic' => 'Company website' ),
+		'estate-agent' => array( 'en' => 'estate-agent-website', 'uk' => 'sait-dlia-ahentsii-nerukhomosti', 'group' => 'trade', 'prices' => array( 'company', 'advanced', 'support' ), 'topic' => 'Company website' ),
+		'accounting'  => array( 'en' => 'accountant-website', 'uk' => 'sait-dlia-bukhhaltera', 'group' => 'trade', 'prices' => array( 'landing', 'company', 'support' ), 'topic' => 'Company website' ),
 	);
 }
 

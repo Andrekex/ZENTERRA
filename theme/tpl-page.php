@@ -43,7 +43,7 @@ get_header();
 		</nav>
 		<h1><?php echo esc_html( $data['h1'] ); ?></h1>
 		<p class="lead"><?php echo esc_html( $data['lead'] ); ?></p>
-		<?php if ( 'cost' !== $key ) : ?>
+		<?php if ( ! in_array( $key, array( 'cost', 'check' ), true ) ) : ?>
 		<div class="hero-cta">
 			<a href="#contact" class="btn btn-primary"><?php esc_html_e( 'Get a proposal in 48 hours', 'zenterra' ); ?></a>
 			<?php if ( 'white-label' === $key ) : ?>
@@ -147,6 +147,11 @@ foreach ( $data['sections'] as $s ) :
 
 	elseif ( 'calculator' === $type ) :
 		get_template_part( 'parts/calculator' );
+		$alt = true;
+		continue;
+
+	elseif ( 'checker' === $type ) :
+		get_template_part( 'parts/checker', null, array( 'ui' => $data['ui'] ) );
 		$alt = true;
 		continue;
 	endif;

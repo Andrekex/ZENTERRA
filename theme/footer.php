@@ -2,7 +2,7 @@
 	<div class="container">
 		<nav class="footer-pages" aria-label="<?php esc_attr_e( 'Pages', 'zenterra' ); ?>">
 			<?php
-			foreach ( array( 'service' => __( 'Services', 'zenterra' ), 'trade' => __( 'By type of business', 'zenterra' ), 'tool' => __( 'Prices and examples', 'zenterra' ) ) as $group => $heading ) :
+			foreach ( array( 'service' => __( 'Services', 'zenterra' ), 'trade' => __( 'By type of business', 'zenterra' ), 'tool' => __( 'Tools and examples', 'zenterra' ) ) as $group => $heading ) :
 				?>
 				<div>
 					<h2><?php echo esc_html( $heading ); ?></h2>

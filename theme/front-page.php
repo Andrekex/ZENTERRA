@@ -307,6 +307,7 @@ get_header();
         <p><strong><?php esc_html_e( 'Our concept demos:', 'zenterra' ); ?></strong> <span><?php esc_html_e( 'Performance', 'zenterra' ); ?> <b>97–100</b></span></p>
       </div>
     </div>
+    <p class="work-all"><a href="<?php echo esc_url( zenterra_url( zenterra_lang(), 'check' ) ); ?>"><?php esc_html_e( 'Check your own website for free', 'zenterra' ); ?> <span aria-hidden="true">→</span></a></p>
     <p class="psi-note small muted"><?php esc_html_e( 'Lighthouse scores, mobile mode. Hosting and scripts added after launch, such as chat widgets or ad trackers, affect the score; if something you need will lower it, we say so before we start.', 'zenterra' ); ?></p>
   </div>
 </section>

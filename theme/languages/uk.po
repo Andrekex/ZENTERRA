@@ -1064,8 +1064,11 @@ msgstr "Сторінки"
 msgid "By type of business"
 msgstr "За типом бізнесу"
 
-msgid "Prices and examples"
-msgstr "Ціни та приклади"
+msgid "Tools and examples"
+msgstr "Інструменти й приклади"
+
+msgid "Check your own website for free"
+msgstr "Безкоштовно перевірте свій сайт"
 
 msgid "Search engines"
 msgstr "Пошукові системи"

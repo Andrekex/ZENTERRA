@@ -14,6 +14,7 @@ require get_template_directory() . '/inc/contact.php';
 require get_template_directory() . '/inc/prices.php';
 require get_template_directory() . '/inc/pages.php';
 require get_template_directory() . '/inc/demos.php';
+require get_template_directory() . '/inc/check.php';
 require get_template_directory() . '/inc/hardening.php';
 
 add_action( 'after_setup_theme', function () {

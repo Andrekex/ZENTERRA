@@ -15,6 +15,7 @@ theme/                    → deployed to wp-content/themes/theme
   index.php               posts, pages, archives, 404
   inc/contact.php         contact form handler (sends via wp_mail)
   inc/i18n.php            English / Ukrainian routing, switcher, hreflang, SEO tags
+  inc/check.php           free website check: fetches the visitor's address safely and reads it
   inc/pages.php           landing pages: addresses, structured data, sitemap, verification codes
   inc/pages/en.php, uk.php  texts of the landing pages
   inc/demos.php           the 13 concept projects (kind, problem, scope, price)
@@ -50,7 +51,7 @@ On shared hosting, `wp_mail` delivery is more reliable with an SMTP plugin such 
 
 ## Landing pages and search engines
 
-Ten pages per language live at their own addresses: services, trades, the price calculator and the concept projects. The list with both slugs is `zenterra_pages()` in `theme/inc/pages.php`; the texts are in `theme/inc/pages/en.php` and `uk.php` under the same keys. The two languages are written separately, not translated line by line, but must keep the same sections.
+Fifteen pages per language live at their own addresses: services, trades, the price calculator, the website check and the concept projects. The list with both slugs is `zenterra_pages()` in `theme/inc/pages.php`; the texts are in `theme/inc/pages/en.php` and `uk.php` under the same keys. The two languages are written separately, not translated line by line, but must keep the same sections.
 
 To add a page: add a line to `zenterra_pages()`, an entry to both text files, and it appears in the footer, the sitemap and the language switch by itself. Never type a price into the texts: write `{landing}`, `{company}` and so on, and it is filled in from `inc/prices.php`. The addresses are registered automatically after a deploy.
 
