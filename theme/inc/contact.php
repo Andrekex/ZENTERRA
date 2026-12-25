@@ -31,7 +31,7 @@ function zenterra_contact_budgets( $lang = 'en' ) {
 
 define( 'ZENTERRA_DEFAULT_EMAIL', 'administration@zenterrait.com' );
 define( 'ZENTERRA_TELEGRAM', 'zenterrait' );
-define( 'ZENTERRA_CALENDLY', 'https://calendly.com/andriikostinwork/30min' );
+define( 'ZENTERRA_CALENDLY', 'https://calendly.com/zenterrait/30min' );
 define( 'ZENTERRA_LINKEDIN', 'https://www.linkedin.com/company/zenterrait/' );
 
 /**
