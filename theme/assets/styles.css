@@ -198,9 +198,12 @@ a:hover { color: var(--accent-strong); }
           backdrop-filter: saturate(1.4) blur(12px);
 }
 /* Keep the sticky header below the WordPress admin bar */
+/* Where sticky blocks stop under the header. Signed-in users also have the WordPress bar above it. */
+:root { --sticky-top: 96px; }
+.admin-bar { --sticky-top: 128px; }
 .admin-bar .site-header { top: 32px; }
-@media (max-width: 782px) { .admin-bar .site-header { top: 46px; } }
-@media (max-width: 600px) { .admin-bar .site-header { top: 0; } }
+@media (max-width: 782px) { .admin-bar { --sticky-top: 142px; } .admin-bar .site-header { top: 46px; } }
+@media (max-width: 600px) { .admin-bar { --sticky-top: 96px; } .admin-bar .site-header { top: 0; } }
 
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 68px; }
 .logo { display: inline-flex; align-items: center; gap: .55rem; text-decoration: none; }
@@ -1234,7 +1237,7 @@ main, .site-footer { position: relative; z-index: 1; }
 .calc-opt input:checked + span { border-color: var(--accent); background: var(--accent-soft); }
 .calc-opt input:checked + span::before { border-color: var(--accent); background: var(--accent); box-shadow: inset 0 0 0 3px var(--accent-soft); }
 .calc-opt input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 3px; }
-.calc-result { position: sticky; top: 96px; }
+.calc-result { position: sticky; top: var(--sticky-top); }
 .calc-total { margin: 0 0 1rem; font: 700 clamp(1.8rem, 3vw, 2.3rem)/1.15 var(--font-head); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 .calc-total small { display: block; margin-top: .35rem; font: 500 1rem/1.4 var(--font-body); letter-spacing: 0; color: var(--muted); }
 .calc-lines { list-style: none; margin: 0 0 1rem; padding: 0; border-top: 1px solid var(--border); }
@@ -1317,7 +1320,7 @@ main, .site-footer { position: relative; z-index: 1; }
 .post-hero h1 { max-width: 24ch; font-size: clamp(1.9rem, 4.2vw, 3rem); }
 .post-hero .post-meta { margin: 0 0 1rem; }
 .post { display: grid; grid-template-columns: 250px minmax(0, 740px); justify-content: space-between; align-items: start; gap: 2.5rem; padding-bottom: clamp(3rem, 7vw, 5rem); }
-.post-contents { position: sticky; top: 92px; font-size: .92rem; }
+.post-contents { position: sticky; top: var(--sticky-top); max-height: calc(100vh - var(--sticky-top) - 1.5rem); overflow-y: auto; scrollbar-width: thin; font-size: .92rem; }
 .post-contents summary { margin-bottom: .75rem; font: 600 .95rem/1.3 var(--font-body); cursor: pointer; }
 .post-contents ol { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--border); }
 .post-contents a { display: block; margin-left: -2px; padding: .4rem 0 .4rem 1rem; border-left: 2px solid transparent; color: var(--muted); line-height: 1.35; text-decoration: none; }
@@ -1357,7 +1360,7 @@ main, .site-footer { position: relative; z-index: 1; }
 .post-links { margin-top: 2.5rem; }
 @media (max-width: 1000px) {
   .post { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
-  .post-contents { position: static; padding: 1rem 1.2rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+  .post-contents { position: static; max-height: none; overflow: visible; padding: 1rem 1.2rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
   .post-contents details:not([open]) summary { margin-bottom: 0; }
 }
 @media (max-width: 640px) {
