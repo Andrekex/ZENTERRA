@@ -18,6 +18,9 @@ theme/                    → deployed to wp-content/themes/theme
   inc/check.php           free website check: fetches the visitor's address safely and reads it
   inc/pages.php           landing pages: addresses, structured data, sitemap, verification codes
   inc/pages/en.php, uk.php  texts of the landing pages
+  inc/blog.php            blog: list of articles, addresses, dates; texts in inc/blog/en and uk
+  inc/stats.php           visit counting without cookies, report in wp-admin → Dashboard → Visits
+  tpl-blog.php, tpl-post.php  list of articles and article templates
   inc/demos.php           the 13 concept projects (kind, problem, scope, price)
   inc/rank-math-sitemap.php  adds the theme's pages to Rank Math's sitemap
   tpl-page.php            landing page template
@@ -58,6 +61,14 @@ To add a page: add a line to `zenterra_pages()`, an entry to both text files, an
 - Sitemap: `/sitemap_index.xml` (Rank Math), with the theme's pages in `/zenterra-sitemap.xml`.
 - Search Console and Bing: paste the verification code in **Appearance → Customize → Search engines**.
 - The price calculator only adds up `inc/prices.php`; its rules are at the top of `assets/calculator.js`.
+
+## Blog
+
+To add an article: add a line to `zenterra_posts()` in `theme/inc/blog.php` and a file with the same key to `theme/inc/blog/en/` and `theme/inc/blog/uk/`. It appears in the list, the sitemap and on its related landing pages by itself. With a date in the future it stays hidden until that day (logged-in editors can open it), so several articles can go out from one upload. The blocks available in the text are described at the top of `inc/blog.php`.
+
+## Visit counting
+
+`assets/main.js` reports page views and clicks to `/wp-json/zenterra/v1/seen`; `inc/stats.php` stores daily totals only. The report is in wp-admin → Dashboard → Visits. Mark links in ads and posts with `?utm_source=linkedin&utm_campaign=january` to see them as separate sources. Changing what is counted means updating the privacy policy too.
 
 ## Styles and performance
 

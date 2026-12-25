@@ -44,6 +44,7 @@ list( $status_class, $status_text ) = isset( $statuses[ $status ] )
 
     <form class="card form" id="contact-form" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" novalidate>
       <input type="hidden" name="action" value="zenterra_contact">
+      <input type="hidden" name="came" value="">
       <input type="hidden" name="lang" value="<?php echo esc_attr( zenterra_lang() ); ?>">
       <div class="hp" aria-hidden="true">
         <input name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">

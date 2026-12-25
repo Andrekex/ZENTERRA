@@ -61,6 +61,9 @@ function zenterra_check_request( $request ) {
 	}
 
 	$result = zenterra_check_site( $target['host'], $target['path'] );
+	if ( ! isset( $result['error'] ) ) {
+		zenterra_stats_add( 'act', 'checked|other' );
+	}
 	set_transient( $cache_key, $result, isset( $result['error'] ) ? MINUTE_IN_SECONDS : 15 * MINUTE_IN_SECONDS );
 	return $answer( $result );
 }

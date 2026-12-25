@@ -93,6 +93,7 @@ function zenterra_handle_contact() {
 	$goal     = sanitize_textarea_field( $field( 'goal' ) );
 	$examples = sanitize_text_field( $field( 'examples' ) );
 	$deadline = sanitize_text_field( $field( 'deadline' ) );
+	$came     = substr( sanitize_text_field( $field( 'came' ) ), 0, 120 );
 	$topic    = in_array( $field( 'topic' ), zenterra_contact_topics(), true ) ? $field( 'topic' ) : 'Something else';
 	$lang     = 'uk' === $field( 'lang' ) ? 'uk' : 'en';
 	$budget   = in_array( $field( 'budget' ), zenterra_contact_budgets( $lang ), true ) ? $field( 'budget' ) : 'Not sure yet';
@@ -114,6 +115,7 @@ function zenterra_handle_contact() {
 		'',
 		'Sites they like: ' . ( $examples ?: '—' ),
 		'Sent from: ' . esc_url_raw( $back ),
+		'Came from: ' . ( $came ?: '—' ),
 	) );
 
 	$sent = wp_mail(
@@ -124,5 +126,6 @@ function zenterra_handle_contact() {
 	);
 
 	set_transient( $rate_key, $count + 1, HOUR_IN_SECONDS );
+	zenterra_stats_add( 'act', ( $sent ? 'sent' : 'failed' ) . '|' . zenterra_stats_page( $back ) );
 	$done( $sent ? 'sent' : 'error' );
 }

@@ -10,6 +10,9 @@
 						<?php foreach ( zenterra_page_links( $group ) as $link ) : ?>
 							<li><a href="<?php echo esc_url( $link[0] ); ?>"><?php echo esc_html( $link[1] ); ?></a></li>
 						<?php endforeach; ?>
+						<?php if ( 'tool' === $group ) : ?>
+							<li><a href="<?php echo esc_url( zenterra_url( zenterra_lang(), 'blog' ) ); ?>"><?php esc_html_e( 'Blog', 'zenterra' ); ?></a></li>
+						<?php endif; ?>
 					</ul>
 				</div>
 			<?php endforeach; ?>

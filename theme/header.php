@@ -24,11 +24,12 @@
 		<?php zenterra_logo(); ?>
 		<nav class="nav" id="nav" aria-label="<?php esc_attr_e( 'Main', 'zenterra' ); ?>">
 			<a href="<?php echo esc_url( zenterra_section_url( 'services' ) ); ?>"><?php esc_html_e( 'Services', 'zenterra' ); ?></a>
-			<a href="<?php echo esc_url( zenterra_section_url( 'work' ) ); ?>" class="nav-work"><?php esc_html_e( 'Work', 'zenterra' ); ?></a>
+			<a href="<?php echo esc_url( zenterra_section_url( 'work' ) ); ?>" class="nav-extra"><?php esc_html_e( 'Work', 'zenterra' ); ?></a>
 			<a href="<?php echo esc_url( zenterra_section_url( 'pricing' ) ); ?>"><?php esc_html_e( 'Pricing', 'zenterra' ); ?></a>
-			<a href="<?php echo esc_url( zenterra_section_url( 'process' ) ); ?>"><?php esc_html_e( 'Process', 'zenterra' ); ?></a>
+			<a href="<?php echo esc_url( zenterra_section_url( 'process' ) ); ?>" class="nav-extra"><?php esc_html_e( 'Process', 'zenterra' ); ?></a>
 			<a href="<?php echo esc_url( zenterra_section_url( 'agencies' ) ); ?>"><?php esc_html_e( 'For agencies', 'zenterra' ); ?></a>
 			<a href="<?php echo esc_url( zenterra_section_url( 'faq' ) ); ?>"><?php esc_html_e( 'FAQ', 'zenterra' ); ?></a>
+			<a href="<?php echo esc_url( zenterra_url( zenterra_lang(), 'blog' ) ); ?>"><?php esc_html_e( 'Blog', 'zenterra' ); ?></a>
 			<a href="<?php echo esc_url( zenterra_section_url( 'contact' ) ); ?>" class="btn btn-sm btn-primary nav-cta"><?php esc_html_e( 'Start a project', 'zenterra' ); ?></a>
 		</nav>
 		<div class="header-actions">

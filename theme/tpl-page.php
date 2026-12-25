@@ -179,6 +179,16 @@ foreach ( $data['faq'] as $qa ) {
 }
 echo '</div>';
 
+$articles = zenterra_posts_about( $key );
+if ( $articles ) :
+	?>
+	<div class="page-articles">
+		<h2 class="h-small"><?php esc_html_e( 'From the blog', 'zenterra' ); ?></h2>
+		<div class="page-demos page-demos-2"><?php array_map( 'zenterra_post_card', array_slice( $articles, 0, 2 ) ); ?></div>
+	</div>
+	<?php
+endif;
+
 $related = array_merge(
 	zenterra_page_links( 'trade' === $page['group'] ? 'trade' : 'service', $key ),
 	'websites' === $key ? zenterra_page_links( 'trade' ) : array(),

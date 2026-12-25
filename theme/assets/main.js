@@ -399,3 +399,52 @@ document.querySelectorAll('.faq details').forEach((d) => {
     }
   });
 });
+
+// ---------- Visit counting (inc/stats.php): daily totals, nothing kept on the device ----------
+{
+  const params = new URLSearchParams(location.search);
+  let off = navigator.globalPrivacyControl || navigator.doNotTrack === '1';
+  // ?zt_count=off leaves this browser out, for the site's owners; ?zt_count=on undoes it.
+  try {
+    if (params.get('zt_count') === 'off') localStorage.setItem('zt-count', 'off');
+    if (params.get('zt_count') === 'on') localStorage.removeItem('zt-count');
+    off = off || localStorage.getItem('zt-count') === 'off';
+  } catch (e) {}
+
+  const fromSite = document.referrer && new URL(document.referrer).host === location.host;
+  const source = params.get('utm_source') || '';
+  const campaign = params.get('utm_campaign') || '';
+  const ad = params.has('gclid') || params.has('gbraid') || params.has('wbraid');
+  const send = (data) => {
+    if (off || !window.ZT_COUNT || !navigator.sendBeacon) return;
+    navigator.sendBeacon(window.ZT_COUNT, new Blob([JSON.stringify({ p: location.pathname, ...data })], { type: 'application/json' }));
+  };
+
+  // Tell us in the enquiry itself where the person came from.
+  if (form && !fromSite) {
+    form.elements.came.value = [source, campaign].filter(Boolean).join(' / ') || (ad ? 'Google Ads' : '') || (document.referrer ? new URL(document.referrer).host : '');
+  }
+
+  // Coming back from the contact form is the same page again, not another view.
+  if (!params.has('contact')) {
+    const view = () => send({ r: document.referrer, s: source, c: campaign, g: ad ? '1' : '' });
+    if (document.prerendering) document.addEventListener('prerenderingchange', view, { once: true });
+    else view();
+  }
+
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href]');
+    if (!link) return;
+    const demo = link.pathname.match(/\/demos\/([a-z0-9-]+)\//);
+    const action = demo ? `demo:${demo[1]}`
+      : link.protocol === 'mailto:' ? 'email'
+      : link.host === 'calendly.com' ? 'call'
+      : link.host === 't.me' ? 'telegram'
+      : link.host === 'www.linkedin.com' ? 'linkedin' : '';
+    if (action) send({ a: action });
+  });
+  Object.entries({ calc: 'calculator', commission: 'commission' }).forEach(([id, action]) => {
+    const tool = document.getElementById(id);
+    if (tool) tool.addEventListener('input', () => send({ a: action }), { once: true });
+  });
+}

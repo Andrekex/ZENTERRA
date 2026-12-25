@@ -176,11 +176,22 @@ add_action( 'wp_enqueue_scripts', function () {
 /* ---------- Sitemap ---------- */
 
 /**
+ * Every page the theme serves, '' being the homepage. Articles that aren't out yet are left
+ * out unless $scheduled is true.
+ */
+function zenterra_url_keys( $scheduled = false ) {
+	$posts = array_map( function ( $key ) {
+		return 'post-' . $key;
+	}, array_keys( $scheduled ? zenterra_posts() : zenterra_live_posts( false ) ) );
+	return array_merge( array( '' ), array_keys( zenterra_pages() ), array( 'blog' ), $posts, array( 'privacy' ) );
+}
+
+/**
  * Every address the theme serves, both languages.
  */
 function zenterra_all_urls() {
 	$urls = array();
-	foreach ( array_merge( array( '' ), array_keys( zenterra_pages() ), array( 'privacy' ) ) as $page ) {
+	foreach ( zenterra_url_keys() as $page ) {
 		foreach ( array( 'en', 'uk' ) as $lang ) {
 			$urls[] = zenterra_url( $lang, $page );
 		}

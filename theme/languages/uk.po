@@ -1153,3 +1153,155 @@ msgstr "Надіслати нам цей розрахунок"
 
 msgid "The exact fixed price comes in writing within 24–48 hours, after a short brief. Domain, hosting and paid services are separate."
 msgstr "Точну фіксовану ціну надсилаємо письмово за 24–48 годин після короткого брифу. Домен, хостинг і платні сервіси окремо."
+
+# Blog and visit counting
+
+msgid "Blog"
+msgstr "Блог"
+
+msgid "From the blog"
+msgstr "З блогу"
+
+msgid "Articles"
+msgstr "Статті"
+
+msgid "Read next"
+msgstr "Читайте далі"
+
+msgid "In this article"
+msgstr "У цій статті"
+
+msgid "Read the article"
+msgstr "Читати статтю"
+
+msgid "%d min read"
+msgstr "%d хв читання"
+
+msgid "Scheduled, visible only to you"
+msgstr "Заплановано, бачите лише ви"
+
+msgid "Blog: Websites That Bring Enquiries | Zenterra IT"
+msgstr "Блог: сайти, які приводять клієнтів | Zenterra IT"
+
+msgid "Practical articles for owners of small businesses: what a website should do, what to check yourself, what it costs and where you can manage without us."
+msgstr "Практичні статті для власників малого бізнесу: що має робити сайт, що перевірити самому, скільки це коштує і де можна обійтися без нас."
+
+msgid "How to get more from your website"
+msgstr "Як отримувати від сайту більше"
+
+msgid "Check your website for free"
+msgstr "Перевірте свій сайт безкоштовно"
+
+msgid "Check"
+msgstr "Перевірити"
+
+msgid "Mobile, enquiries, search, speed and trust. No email needed."
+msgstr "Мобільна версія, заявки, пошук, швидкість і довіра. Email не потрібен."
+
+msgid "Average price of a night, UAH"
+msgstr "Середня ціна ночі, грн"
+
+msgid "Average price of a night"
+msgstr "Середня ціна ночі"
+
+msgid "Nights sold through platforms, a month"
+msgstr "Ночей через майданчики за місяць"
+
+msgid "Commission, %"
+msgstr "Комісія, %"
+
+msgid "Of ten such guests, how many could book direct?"
+msgstr "Скільки з десяти таких гостей забронюють напряму?"
+
+msgid "Commission a year"
+msgstr "Комісія за рік"
+
+msgid "Stays with you if they book direct"
+msgstr "Лишиться у вас, якщо бронюють напряму"
+
+msgid "The starting numbers are an example. Put in your own."
+msgstr "Початкові числа — лише приклад. Підставте свої."
+
+msgid "Sent the contact form"
+msgstr "Надіслали форму"
+
+msgid "Form failed to send"
+msgstr "Форма не надіслалася"
+
+msgid "Opened the call calendar"
+msgstr "Відкрили календар дзвінків"
+
+msgid "Opened Telegram"
+msgstr "Відкрили Telegram"
+
+msgid "Clicked the email address"
+msgstr "Натиснули на email"
+
+msgid "Opened LinkedIn"
+msgstr "Відкрили LinkedIn"
+
+msgid "Checked a website"
+msgstr "Перевірили сайт"
+
+msgid "Used the price calculator"
+msgstr "Рахували ціну"
+
+msgid "Used the commission calculator"
+msgstr "Рахували комісію"
+
+msgid "Opened a demo"
+msgstr "Відкрили демо"
+
+msgid "Visits"
+msgstr "Відвідування"
+
+msgid "Other pages"
+msgstr "Інші сторінки"
+
+msgid "Page views"
+msgstr "Перегляди сторінок"
+
+msgid "Enquiries sent"
+msgstr "Надіслані заявки"
+
+msgid "Clicks on contacts"
+msgstr "Натискання на контакти"
+
+msgid "Nothing yet."
+msgstr "Поки порожньо."
+
+msgid "%d days"
+msgstr "%d днів"
+
+msgid "Enquiries that could not be sent by email: %d. Check the mail settings of the hosting."
+msgstr "Заявок, які не вдалося надіслати поштою: %d. Перевірте налаштування пошти на хостингу."
+
+msgid "before that: %s"
+msgstr "до того: %s"
+
+msgid "Visits by day"
+msgstr "Відвідування за днями"
+
+msgid "busiest day: %s"
+msgstr "найбільше за день: %s"
+
+msgid "Where visits come from"
+msgstr "Звідки приходять"
+
+msgid "Direct or unknown"
+msgstr "Напряму або невідомо"
+
+msgid "Webmail"
+msgstr "З пошти"
+
+msgid "What people did"
+msgstr "Що робили"
+
+msgid "First page of a visit"
+msgstr "Перша сторінка візиту"
+
+msgid "Most viewed pages"
+msgstr "Найпопулярніші сторінки"
+
+msgid "Only daily totals are stored: no cookies, no IP addresses. People who asked their browser not to be tracked are not counted, and neither are you while you are logged in. To leave out your phone, open the site on it once with ?zt_count=off at the end of the address."
+msgstr "Зберігаються лише підсумки за день, без cookie та IP-адрес. Не рахуємо тих, чий браузер просить не відстежувати, і вас, поки ви увійшли в адмінку. Щоб не рахувати свій телефон, один раз відкрийте на ньому сайт, додавши в кінець адреси ?zt_count=off."
