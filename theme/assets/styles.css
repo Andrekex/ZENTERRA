@@ -1380,6 +1380,8 @@ main, .site-footer { position: relative; z-index: 1; }
 .lead-photo::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(200deg, rgb(92 22 255 / 0) 45%, rgb(92 22 255 / .28)); }
 .lead-name { font-family: var(--font-head); font-size: clamp(1.9rem, 4vw, 2.6rem); font-weight: 600; line-height: 1.1; margin: .6rem 0 .15rem; }
 .lead-role { color: var(--accent); font-weight: 600; margin-bottom: 1rem; }
+.lead-quote { margin: 0 0 1.1rem; padding-left: 1.1rem; border-left: 3px solid var(--accent); font-size: 1.12rem; font-weight: 500; line-height: 1.55; }
+.lead-quote p { margin: 0; color: var(--text); }
 .lead-text .checks { margin: 1.25rem 0 1.75rem; }
 .post-lead { display: flex; gap: 1.1rem; align-items: center; margin-top: 2.5rem; padding: 1.25rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
 .post-lead p { margin: 0; }

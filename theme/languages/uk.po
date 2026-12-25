@@ -1342,11 +1342,11 @@ msgstr "Посилання для запису на дзвінок"
 msgid "For the \"Book a free 30-min call\" buttons. Leave empty to use the default link."
 msgstr "Для кнопок «Безкоштовний дзвінок на 30 хв». Залиште порожнім, щоб використати стандартне посилання."
 
-msgid "%s is young and already tested by difficult projects, tense situations and demanding clients. If your project gets complicated, you get a clear plan, not excuses."
-msgstr "%s молодий, але вже загартований складними проєктами, напруженими ситуаціями й вимогливими клієнтами. Якщо ваш проєкт ускладниться, ви отримаєте чіткий план дій, а не виправдання."
+msgid "“I’m young, but already tested by difficult projects, tense situations and demanding clients. If your project gets complicated, you’ll get a clear plan from me, not excuses.”"
+msgstr "«Я молодий, але вже загартований складними проєктами, напруженими ситуаціями й вимогливими клієнтами. Якщо ваш проєкт ускладниться, ви отримаєте від мене чіткий план дій, а не виправдання»."
 
-msgid "He joins your first call, plans how the project is built and reviews every change before it ships. You ask the person who knows the answer, with no account manager in between."
-msgstr "Він бере участь у першому дзвінку, планує, як буде побудовано проєкт, і перевіряє кожну зміну перед запуском. Ви питаєте в людини, яка знає відповідь, без менеджерів-посередників."
+msgid "%s joins your first call, plans how the project is built and reviews every change before it ships. You ask the person who knows the answer, with no account manager in between."
+msgstr "%s бере участь у першому дзвінку, планує, як буде побудовано проєкт, і перевіряє кожну зміну перед запуском. Ви питаєте в людини, яка знає відповідь, без менеджерів-посередників."
 
 msgid "One contact from the first call to launch"
 msgstr "Один контакт від першого дзвінка до запуску"

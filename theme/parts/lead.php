@@ -17,12 +17,10 @@ $photo = zenterra_lead_photo( 'large', '(max-width: 760px) 88vw, 360px' );
 		<h3 class="h-small"><?php esc_html_e( 'Who leads your project', 'zenterra' ); ?></h3>
 		<p class="lead-name"><?php echo esc_html( $name ); ?></p>
 		<p class="lead-role"><?php echo esc_html( zenterra_lead_role() ); ?></p>
+		<blockquote class="lead-quote"><p><?php esc_html_e( '“I’m young, but already tested by difficult projects, tense situations and demanding clients. If your project gets complicated, you’ll get a clear plan from me, not excuses.”', 'zenterra' ); ?></p></blockquote>
 		<p><?php
 			/* translators: %s: first name */
-			printf( esc_html__( '%s is young and already tested by difficult projects, tense situations and demanding clients. If your project gets complicated, you get a clear plan, not excuses.', 'zenterra' ), esc_html( $name ) );
-		?></p>
-		<p><?php
-			esc_html_e( 'He joins your first call, plans how the project is built and reviews every change before it ships. You ask the person who knows the answer, with no account manager in between.', 'zenterra' );
+			printf( esc_html__( '%s joins your first call, plans how the project is built and reviews every change before it ships. You ask the person who knows the answer, with no account manager in between.', 'zenterra' ), esc_html( $name ) );
 		?></p>
 		<ul class="checks">
 			<li><?php esc_html_e( 'One contact from the first call to launch', 'zenterra' ); ?></li>
