@@ -211,6 +211,9 @@ const REVEAL = [
   ['.entry', 'up'],
   ['.page-card', ['left', 'up', 'right']],
   ['.workrow', 'up'],
+  ['.lead-photo', 'left'],
+  ['.lead-text', 'right'],
+  ['.lead-card-plain', 'up'],
 ];
 
 function stagger(el) {

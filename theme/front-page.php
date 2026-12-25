@@ -15,7 +15,7 @@ get_header();
     <p class="lead"><?php esc_html_e( 'A senior engineer leads every project from the first call to launch: plans the architecture, builds with AI as a precise tool in secure business-grade workspaces, and reviews every change before it ships. AI takes the routine off our hands, so you get higher quality in less time. Fixed price and honest estimates.', 'zenterra' ); ?></p>
     <div class="hero-cta">
       <a href="#contact" class="btn btn-primary"><?php esc_html_e( 'Get a proposal in 48 hours', 'zenterra' ); ?></a>
-      <a href="<?php echo esc_url( ZENTERRA_CALENDLY ); ?>" class="btn btn-ghost" target="_blank" rel="noopener"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><?php esc_html_e( 'Book a free 30-min call', 'zenterra' ); ?></a>
+      <a href="<?php echo esc_url( zenterra_call_url() ); ?>" class="btn btn-ghost" target="_blank" rel="noopener"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><?php esc_html_e( 'Book a free 30-min call', 'zenterra' ); ?></a>
     </div>
     <dl class="stats">
       <div><dt><?php esc_html_e( '1–2 weeks', 'zenterra' ); ?></dt><dd><?php esc_html_e( 'for a typical company website', 'zenterra' ); ?></dd></div>
@@ -85,6 +85,8 @@ get_header();
         </div>
       </div>
     </div>
+
+    <?php get_template_part( 'parts/lead' ); ?>
   </div>
 </section>
 

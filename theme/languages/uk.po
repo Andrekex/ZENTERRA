@@ -1305,3 +1305,63 @@ msgstr "Найпопулярніші сторінки"
 
 msgid "Only daily totals are stored: no cookies, no IP addresses. People who asked their browser not to be tracked are not counted, and neither are you while you are logged in. To leave out your phone, open the site on it once with ?zt_count=off at the end of the address."
 msgstr "Зберігаються лише підсумки за день, без cookie та IP-адрес. Не рахуємо тих, чий браузер просить не відстежувати, і вас, поки ви увійшли в адмінку. Щоб не рахувати свій телефон, один раз відкрийте на ньому сайт, додавши в кінець адреси ?zt_count=off."
+
+msgid "Who leads the project"
+msgstr "Хто веде проєкт"
+
+msgid "Shown on the homepage and under articles. Leave the name empty to hide it."
+msgstr "Показується на головній і під статтями. Щоб приховати, залиште ім'я порожнім."
+
+msgid "First name, English page"
+msgstr "Ім'я для англійської сторінки"
+
+msgid "First name, Ukrainian page"
+msgstr "Ім'я для української сторінки"
+
+msgid "Photo"
+msgstr "Фото"
+
+msgid "Portrait, 4:5, for example 1200 × 1500. Optional."
+msgstr "Вертикальне, 4:5, наприклад 1200 × 1500. Необов'язково."
+
+msgid "Who leads your project"
+msgstr "Хто веде ваш проєкт"
+
+msgid "Founder & CTO at Zenterra IT"
+msgstr "Засновник і CTO Zenterra IT"
+
+msgid "Title, English page (empty: Founder & CTO at Zenterra IT)"
+msgstr "Посада для англійської сторінки (порожньо: Founder & CTO at Zenterra IT)"
+
+msgid "Title, Ukrainian page (empty: Засновник і CTO Zenterra IT)"
+msgstr "Посада для української сторінки (порожньо: Засновник і CTO Zenterra IT)"
+
+msgid "Booking link"
+msgstr "Посилання для запису на дзвінок"
+
+msgid "For the \"Book a free 30-min call\" buttons. Leave empty to use the default link."
+msgstr "Для кнопок «Безкоштовний дзвінок на 30 хв». Залиште порожнім, щоб використати стандартне посилання."
+
+msgid "%s is young and already tested by difficult projects, tense situations and demanding clients. If your project gets complicated, you get a clear plan, not excuses."
+msgstr "%s молодий, але вже загартований складними проєктами, напруженими ситуаціями й вимогливими клієнтами. Якщо ваш проєкт ускладниться, ви отримаєте чіткий план дій, а не виправдання."
+
+msgid "He joins your first call, plans how the project is built and reviews every change before it ships. You ask the person who knows the answer, with no account manager in between."
+msgstr "Він бере участь у першому дзвінку, планує, як буде побудовано проєкт, і перевіряє кожну зміну перед запуском. Ви питаєте в людини, яка знає відповідь, без менеджерів-посередників."
+
+msgid "One contact from the first call to launch"
+msgstr "Один контакт від першого дзвінка до запуску"
+
+msgid "A fixed price agreed before work starts"
+msgstr "Фіксована ціна, погоджена до початку робіт"
+
+msgid "An honest \"you don't need this\" when a simpler tool will do"
+msgstr "Чесне «вам це не потрібно», якщо вистачить простішого рішення"
+
+msgid "Tell us about your project"
+msgstr "Розкажіть про свій проєкт"
+
+msgid "Not sure how this applies to your website? Ask, and you'll get a straight answer."
+msgstr "Не впевнені, як це стосується вашого сайту? Запитайте, і отримаєте пряму відповідь."
+
+msgid "Ask a question"
+msgstr "Поставити запитання"

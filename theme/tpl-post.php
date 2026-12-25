@@ -42,6 +42,7 @@ get_header();
 		<div class="post-body">
 			<div class="post-cover"><?php zenterra_post_image( $key, '(max-width: 1000px) 92vw, 740px', true ); ?></div>
 			<?php zenterra_post_body( $key ); ?>
+			<?php get_template_part( 'parts/post-lead' ); ?>
 			<ul class="chips post-links">
 				<?php
 				foreach ( $post_settings['related'] as $page ) :

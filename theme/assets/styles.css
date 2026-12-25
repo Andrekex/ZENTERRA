@@ -1381,3 +1381,24 @@ main, .site-footer { position: relative; z-index: 1; }
   .post-table td { display: block; padding: .1rem 0; border: 0 !important; }
   .post-table td:last-child { color: var(--muted); }
 }
+
+/* ---------- Who leads the project ---------- */
+.lead-card { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: clamp(1.75rem, 5vw, 4rem); align-items: center; margin-top: 4rem; }
+.lead-card-plain { display: block; max-width: 720px; }
+.lead-photo { position: relative; aspect-ratio: 4 / 5; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+.lead-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; display: block; filter: saturate(.8) contrast(1.04); }
+.lead-photo::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(200deg, rgb(92 22 255 / 0) 45%, rgb(92 22 255 / .28)); }
+.lead-name { font-family: var(--font-head); font-size: clamp(1.9rem, 4vw, 2.6rem); font-weight: 600; line-height: 1.1; margin: .6rem 0 .15rem; }
+.lead-role { color: var(--accent); font-weight: 600; margin-bottom: 1rem; }
+.lead-text .checks { margin: 1.25rem 0 1.75rem; }
+.post-lead { display: flex; gap: 1.1rem; align-items: center; margin-top: 2.5rem; padding: 1.25rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+.post-lead p { margin: 0; }
+.post-lead-name { margin-bottom: .25rem !important; }
+.post-lead-photo { flex: 0 0 88px; height: 88px; border-radius: var(--radius-sm); overflow: hidden; }
+.post-lead-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; display: block; filter: saturate(.8); }
+@media (max-width: 760px) {
+  .lead-card { grid-template-columns: 1fr; margin-top: 3rem; }
+  .lead-photo { aspect-ratio: 1; }
+  .lead-text .btn { width: 100%; justify-content: center; }
+}
+@media (max-width: 420px) { .post-lead { align-items: flex-start; } .post-lead-photo { flex-basis: 64px; height: 64px; } }

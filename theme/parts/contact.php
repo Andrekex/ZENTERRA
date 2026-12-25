@@ -38,7 +38,7 @@ list( $status_class, $status_text ) = isset( $statuses[ $status ] )
       </ul>
       <div class="call-cta">
         <p class="muted"><?php esc_html_e( 'Prefer to talk first? Pick a time that suits you.', 'zenterra' ); ?></p>
-        <a href="<?php echo esc_url( ZENTERRA_CALENDLY ); ?>" class="btn btn-ghost" target="_blank" rel="noopener"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><?php esc_html_e( 'Book a free 30-min call', 'zenterra' ); ?></a>
+        <a href="<?php echo esc_url( zenterra_call_url() ); ?>" class="btn btn-ghost" target="_blank" rel="noopener"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><?php esc_html_e( 'Book a free 30-min call', 'zenterra' ); ?></a>
       </div>
     </div>
 

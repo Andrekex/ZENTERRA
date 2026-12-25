@@ -43,6 +43,11 @@ function zenterra_contact_email() {
 	return is_email( $email ) ? $email : ZENTERRA_DEFAULT_EMAIL;
 }
 
+/** Booking link for the call buttons. Can be overridden in the same place. */
+function zenterra_call_url() {
+	return get_theme_mod( 'zenterra_call_url', '' ) ?: ZENTERRA_CALENDLY;
+}
+
 add_action( 'customize_register', function ( $wp_customize ) {
 	$wp_customize->add_section( 'zenterra_contact', array(
 		'title'    => __( 'Contact form', 'zenterra' ),
@@ -57,6 +62,16 @@ add_action( 'customize_register', function ( $wp_customize ) {
 		'description' => __( 'Also shown on the page. Leave empty to use administration@zenterrait.com.', 'zenterra' ),
 		'section'     => 'zenterra_contact',
 		'type'        => 'email',
+	) );
+	$wp_customize->add_setting( 'zenterra_call_url', array(
+		'default'           => '',
+		'sanitize_callback' => 'esc_url_raw',
+	) );
+	$wp_customize->add_control( 'zenterra_call_url', array(
+		'label'       => __( 'Booking link', 'zenterra' ),
+		'description' => __( 'For the "Book a free 30-min call" buttons. Leave empty to use the default link.', 'zenterra' ),
+		'section'     => 'zenterra_contact',
+		'type'        => 'url',
 	) );
 } );
 

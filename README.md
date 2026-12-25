@@ -47,7 +47,8 @@ Contact details (email default, Telegram, Calendly booking link, LinkedIn page) 
 
 Set these in wp-admin:
 - **Settings → General:** site title and tagline, which make up the browser tab title.
-- **Appearance → Customize → Contact form:** where requests are sent. The default is the admin email.
+- **Appearance → Customize → Contact form:** where requests are sent (the default is the admin email) and the booking link.
+- **Appearance → Customize → Who leads the project:** first name, title and photo for the homepage and articles. Hidden while the name is empty.
 - **Appearance → Customize → Site Identity:** Site Icon. If none is set, the theme's favicon is used.
 
 On shared hosting, `wp_mail` delivery is more reliable with an SMTP plugin such as WP Mail SMTP.
