@@ -141,12 +141,26 @@ add_action( 'init', function () {
 		add_rewrite_rule( $regex, $query, 'top' );
 	}
 
-	// Register the rules once after the theme is deployed, without a manual "Save permalinks".
-	$rules = get_option( 'rewrite_rules' );
-	if ( get_option( 'permalink_structure' ) && is_array( $rules ) && array_diff_key( $own, $rules ) ) {
+} );
+
+// Save the rules once after the theme is deployed, without a manual "Save permalinks". Runs
+// after the plugins have added theirs. A request that loads WordPress without its plugins (as
+// hosting tools do) would save the list without the SEO plugin's sitemap, so a missing sitemap
+// rule is restored here as well.
+add_action( 'init', function () {
+	global $wp_rewrite;
+	$saved = get_option( 'rewrite_rules' );
+	if ( ! get_option( 'permalink_structure' ) || ! is_array( $saved ) ) {
+		return;
+	}
+	$missing = array_filter( array_keys( array_diff_key( $wp_rewrite->extra_rules_top, $saved ) ), function ( $regex ) use ( $wp_rewrite ) {
+		return false !== strpos( $regex, 'sitemap' ) || false !== strpos( $wp_rewrite->extra_rules_top[ $regex ], 'zt_' );
+	} );
+	if ( $missing && ! get_transient( 'zenterra_rules_saved' ) ) {
+		set_transient( 'zenterra_rules_saved', 1, MINUTE_IN_SECONDS );
 		flush_rewrite_rules( false );
 	}
-} );
+}, 99 );
 
 add_action( 'after_switch_theme', 'flush_rewrite_rules' );
 
