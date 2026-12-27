@@ -1,6 +1,7 @@
 /* Гараж 42 — concept project by Zenterra IT */
 :root { --bg: #111214; --panel: #1a1c1f; --panel-2: #23262a; --line: #2f3338; --text: #f2f2ef; --muted: #9a9da3; --yellow: #ffc629; --display: "Unbounded", system-ui, sans-serif; --sans: "Golos Text", system-ui, sans-serif; --pad: clamp(16px, 4vw, 48px); }
 *, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 400 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
 h1, h2, h3, p, ul, ol, fieldset { margin: 0; padding: 0; } ul, ol { list-style: none; } fieldset { border: 0; min-width: 0; }

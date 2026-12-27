@@ -256,7 +256,7 @@ function zenterra_check_analyse( $html, $facts ) {
 	};
 
 	// Speed
-	$add( 'time', $facts['ms'] < 800 ? 'good' : ( $facts['ms'] < 2000 ? 'warn' : 'bad' ), round( $facts['ms'] / 1000, 1 ) );
+	$add( 'time', $facts['ms'] < 800 ? 'good' : ( $facts['ms'] < 2000 ? 'warn' : 'bad' ), $facts['ms'] < 100 ? max( 0.01, round( $facts['ms'] / 1000, 2 ) ) : round( $facts['ms'] / 1000, 1 ) );
 	$add( 'gzip', '' !== $facts['encoding'] ? 'good' : 'warn' );
 	$blocking = $count( '//head//script[@src and not(@defer) and not(@async) and not(@type="module")]' )
 		+ $count( '//head//link[contains(concat(" ", translate(@rel, "STYLEHE", "stylehe"), " "), " stylesheet ") and not(@media="print") and not(contains(@rel, "alternate"))]' );
